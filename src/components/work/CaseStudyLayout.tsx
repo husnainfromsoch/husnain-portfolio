@@ -7,38 +7,38 @@ import type { Project } from "@/content/projects/types";
 import { projectStats } from "@/content/projects/stats";
 import { workPage } from "@/content/site";
 import { Button, Container, Eyebrow } from "@/components/ui";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Sparkle } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Sparkle } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
 import CaseGallery from "@/components/work/CaseGallery";
 
-/* One editorial row: small numbered label on the left, content on the right,
-   separated from the row above by a hairline. */
-function StoryRow({ n, label, children }: { n: string; label: string; children: ReactNode }) {
-  return (
-    <Reveal className="grid gap-4 border-t border-line py-9 sm:py-11 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
-      <p className="flex items-baseline gap-3">
-        <span className="font-display text-sm font-bold text-accent-text">{n}</span>
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">{label}</span>
-      </p>
-      <div className="min-w-0">{children}</div>
-    </Reveal>
-  );
+/** "https://www.site.com/" -> "site.com" */
+function domainOf(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 }
 
-/* Numbered list in the same editorial style */
-function RuledList({ items }: { items: string[] }) {
+/** "Title: description" -> ["Title", "Description"]; no short title -> [text, ""] */
+function splitFeature(text: string): [string, string] {
+  const i = text.indexOf(":");
+  if (i <= 0 || i > 60) return [text, ""];
+  const rest = text.slice(i + 1).trim();
+  return [text.slice(0, i), rest.charAt(0).toUpperCase() + rest.slice(1)];
+}
+
+/* One part of the story: number + short accent rule, a real heading, then content.
+   Parts after the first get a hairline above them. */
+function StoryPart({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
-    <ul>
-      {items.map((item, i) => (
-        <li key={item} className="flex gap-5 border-b border-line py-4 first:pt-0 last:border-b-0 last:pb-0">
-          <span className="w-6 shrink-0 pt-0.5 font-display text-sm font-bold text-accent-text">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <p className="text-base leading-relaxed text-ink/80 sm:text-lg">{item}</p>
-        </li>
-      ))}
-    </ul>
+    <Reveal className="border-t border-line pt-10 first:border-t-0 first:pt-0 sm:pt-12">
+      <div className="flex items-center gap-3">
+        <span className="font-display text-sm font-bold text-accent-text">{n}</span>
+        <span className="h-px w-8 bg-accent" aria-hidden="true" />
+      </div>
+      <h2 className="mt-3 font-display text-[1.7rem] font-bold leading-tight tracking-[-0.03em] sm:text-[2rem]">
+        {title}
+      </h2>
+      <div className="mt-6">{children}</div>
+    </Reveal>
   );
 }
 
@@ -169,41 +169,102 @@ export default function CaseStudyLayout({ project, next }: { project: Project; n
       <TagMarquee items={tags} />
 
       {/* ------------------------------- STORY ------------------------------- */}
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-24">
         <Container>
-          {/* Info bar */}
-          <Reveal>
-            <dl className="grid grid-cols-2 gap-y-7 pb-10 lg:grid-cols-[1fr_1fr_1.3fr_1.5fr_1.3fr] lg:gap-y-0 lg:divide-x lg:divide-line">
-              {[
-                { dt: "Client", dd: project.client },
-                { dt: "Market", dd: project.market },
-                { dt: "Industry", dd: project.industry },
-                { dt: "My role", dd: project.role },
-                { dt: workPage.stackLabel, dd: project.stack.join(", ") },
-              ].map((row, i) => (
-                <div
-                  key={row.dt}
-                  className={`pr-6 lg:px-7 lg:first:pl-0 lg:last:pr-0 ${i >= 3 ? "col-span-2 lg:col-span-1" : ""}`}
-                >
-                  <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">{row.dt}</dt>
-                  <dd className="mt-2 text-[15px] font-semibold leading-snug text-ink">{row.dd}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+            {/* Sidebar: project details, sticky on desktop */}
+            <aside className="lg:col-span-4">
+              <Reveal className="lg:sticky lg:top-28">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
+                  {workPage.detailsLabel}
+                </p>
+                <dl className="mt-5 border-t border-line">
+                  {[
+                    { dt: "Client", dd: project.client },
+                    { dt: "Market", dd: project.market },
+                    { dt: "Industry", dd: project.industry },
+                    { dt: "My role", dd: project.role },
+                  ].map((row) => (
+                    <div key={row.dt} className="border-b border-line py-4">
+                      <dt className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{row.dt}</dt>
+                      <dd className="mt-1.5 text-[15px] font-semibold leading-snug text-ink">{row.dd}</dd>
+                    </div>
+                  ))}
+                  <div className="border-b border-line py-4">
+                    <dt className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{workPage.stackLabel}</dt>
+                    <dd className="mt-3 flex flex-wrap gap-2">
+                      {project.stack.map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded-full border border-line bg-card px-3 py-1 text-xs font-semibold text-ink"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink"
+                  >
+                    <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent-text">
+                      {domainOf(project.liveUrl)}
+                    </span>
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </Reveal>
+            </aside>
 
-          <StoryRow n="01" label={workPage.problemLabel}>
-            <p className="text-lg leading-relaxed text-ink/85 sm:text-xl">{project.problem}</p>
-          </StoryRow>
-          <StoryRow n="02" label={workPage.solutionLabel}>
-            <p className="text-lg leading-relaxed text-ink/85 sm:text-xl">{project.solution}</p>
-          </StoryRow>
-          <StoryRow n="03" label={workPage.featuresLabel}>
-            <RuledList items={project.keyFeatures} />
-          </StoryRow>
-          <StoryRow n="04" label={workPage.resultsLabel}>
-            <RuledList items={project.results} />
-          </StoryRow>
+            {/* The story */}
+            <div className="space-y-12 lg:col-span-8 sm:space-y-14">
+              <StoryPart n="01" title={workPage.problemLabel}>
+                <p className="border-l-2 border-accent pl-5 font-display text-xl font-medium leading-[1.5] tracking-[-0.01em] text-ink sm:pl-6 sm:text-[1.45rem]">
+                  {project.problem}
+                </p>
+              </StoryPart>
+
+              <StoryPart n="02" title={workPage.solutionLabel}>
+                <p className="text-lg leading-relaxed text-ink/75 sm:text-[1.15rem]">{project.solution}</p>
+              </StoryPart>
+
+              <StoryPart n="03" title={workPage.featuresLabel}>
+                <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">
+                  {project.keyFeatures.map((feature) => {
+                    const [title, desc] = splitFeature(feature);
+                    return (
+                      <li key={feature} className="flex gap-4">
+                        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-text">
+                          <Check className="size-4" />
+                        </span>
+                        <div>
+                          <p className={`leading-snug text-ink ${desc ? "font-semibold" : "font-medium"}`}>{title}</p>
+                          {desc && <p className="mt-1.5 text-[15px] leading-relaxed text-ink/65">{desc}</p>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </StoryPart>
+
+              <StoryPart n="04" title={workPage.resultsLabel}>
+                <ul className="space-y-5">
+                  {project.results.map((result) => (
+                    <li key={result} className="flex gap-4">
+                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent">
+                        <Check className="size-4" />
+                      </span>
+                      <p className="text-lg font-medium leading-relaxed text-ink">{result}</p>
+                    </li>
+                  ))}
+                </ul>
+              </StoryPart>
+            </div>
+          </div>
         </Container>
       </section>
 

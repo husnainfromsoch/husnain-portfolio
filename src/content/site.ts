@@ -371,6 +371,7 @@ export const workPage = {
   backLabel: "All case studies",
   problemLabel: "The challenge",
   solutionLabel: "What I built",
+  detailsLabel: "Project details",
   featuresLabel: "What shipped",
   resultsLabel: "The outcome",
   galleryLabel: "Selected screens",
