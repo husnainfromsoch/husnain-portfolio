@@ -374,10 +374,7 @@ export const workPage = {
   resultsLabel: "Results and impact",
   nextLabel: "Next project",
   cardCta: "Read case study",
-  overviewEyebrow: "The project",
-  overviewHeading: "Where it started, and what I built",
   stackLabel: "Built with",
-  liveLabel: "See it live",
 };
 
 /* ------------------------------ TESTIMONIALS ----------------------------- */
