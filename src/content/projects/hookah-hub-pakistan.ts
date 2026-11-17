@@ -33,33 +33,25 @@ const project: Project = {
   closing:
     "Hookah Hub shows what I like to build most: a store that sells, and a system behind it that saves the team time on every order.",
   cover: {
-    src: "/images/work/covers/hookah-hub-pakistan.jpg",
-    alt: "Hookah with smoke in a warmly lit lounge",
+    src: "/images/work/covers/hookah-hub-pakistan-hero.jpg",
+    alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
   },
   images: [
     {
-      src: "/images/work/hookah-hub-pakistan-home.jpg",
-      alt: "Hookah Hub Pakistan Shopify homepage with a featured premium hookah",
+      src: "/images/work/hookah-hub-pakistan-product-page.jpg",
+      alt: "Hookah Hub Pakistan product page with colour options, add to cart and buy now",
     },
     {
-      src: "/images/work/hookah-hub-pakistan-product.jpg",
-      alt: "Hookah Hub Pakistan product page for a premium hookah",
+      src: "/images/work/hookah-hub-pakistan-collection.jpg",
+      alt: "Premium hookahs collection grid on the Hookah Hub Pakistan homepage, under a trust bar",
     },
     {
-      src: "/images/work/stock/hookah-hub-pakistan-stock-1.jpg",
-      alt: "Placeholder visual — real project screenshot coming soon",
+      src: "/images/work/hookah-hub-pakistan-reviews.jpg",
+      alt: "Customer reviews section with verified buyer cards from cities across Pakistan",
     },
     {
-      src: "/images/work/stock/hookah-hub-pakistan-stock-2.jpg",
-      alt: "Placeholder visual — real project screenshot coming soon",
-    },
-    {
-      src: "/images/work/stock/hookah-hub-pakistan-stock-3.jpg",
-      alt: "Placeholder visual — real project screenshot coming soon",
-    },
-    {
-      src: "/images/work/stock/hookah-hub-pakistan-stock-4.jpg",
-      alt: "Placeholder visual — real project screenshot coming soon",
+      src: "/images/work/hookah-hub-pakistan-social-feed.jpg",
+      alt: "Customer video feed section showing real hookah setups from the community",
     },
   ],
   featured: true,
