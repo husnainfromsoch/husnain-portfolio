@@ -10,7 +10,6 @@ import { projectStats } from "@/content/projects/stats";
 import { Button, Container, Eyebrow } from "@/components/ui";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Grid } from "@/components/icons";
 import Reveal from "@/components/Reveal";
-import TiltCard from "@/components/TiltCard";
 import CountUp from "@/components/about/CountUp";
 import { WordsReveal, LinesReveal } from "@/components/TextReveal";
 
@@ -86,13 +85,11 @@ export default function CaseStudyLayout({
   });
 
   const stats = projectStats(project);
-  /* Vertical hero image: a dedicated tall image if the project has one, else the cover */
-  const hero = project.heroImage ?? project.cover;
 
   return (
     <>
       {/* ------------------------------- HERO -------------------------------- */}
-      <section className="overflow-hidden pb-20 pt-28 sm:pb-24 sm:pt-36">
+      <section className="overflow-hidden pb-20 pt-24 sm:pb-24 sm:pt-32">
         <Container>
           <Reveal>
             <Link
@@ -104,7 +101,7 @@ export default function CaseStudyLayout({
             </Link>
           </Reveal>
 
-          <div className="mt-6 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <div className="mt-6 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             {/* ------------------------------ Left: words ----------------------- */}
             <div>
               <Reveal>
@@ -173,21 +170,37 @@ export default function CaseStudyLayout({
               </Reveal>
             </div>
 
-            {/* ------------- Right: one tall, vertical image ------------- */}
+            {/* ------------- Right: one tall, vertical image, starting level with the text -------------
+                A project's own heroImage is shown whole at its real shape (nothing cropped);
+                projects without one show their cover in a tall frame. No tilt, so screenshots stay sharp. */}
             <Reveal delay={0.15}>
-              <TiltCard strength={4}>
-                <div className="relative mx-auto aspect-[6/7] w-full max-w-[560px] overflow-hidden rounded-card border border-line bg-accent-soft shadow-[0_30px_60px_rgba(14,14,14,0.12)] lg:mr-0">
+              <div className="mx-auto w-full max-w-[560px] lg:mr-0">
+                {project.heroImage ? (
                   <Image
-                    src={hero.src}
-                    alt={hero.alt}
-                    fill
+                    src={project.heroImage.src}
+                    alt={project.heroImage.alt}
+                    width={project.heroImage.width ?? 1600}
+                    height={project.heroImage.height ?? 2000}
                     sizes="(min-width: 1024px) 560px, 100vw"
+                    quality={90}
                     priority
-                    style={{ objectPosition: hero.position ?? "center" }}
-                    className="object-cover"
+                    className="block h-auto w-full rounded-btn border border-line shadow-[0_24px_50px_rgba(14,14,14,0.12)]"
                   />
-                </div>
-              </TiltCard>
+                ) : (
+                  <div className="relative aspect-[6/7] w-full overflow-hidden rounded-btn border border-line bg-accent-soft shadow-[0_24px_50px_rgba(14,14,14,0.12)]">
+                    <Image
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      fill
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      quality={90}
+                      priority
+                      style={{ objectPosition: project.cover.position ?? "center" }}
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+              </div>
             </Reveal>
           </div>
         </Container>

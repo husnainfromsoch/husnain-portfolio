@@ -46,7 +46,8 @@ const project: Project = {
   heroImage: {
     src: "/images/work/hookah-hub-pakistan-tall.jpg",
     alt: "Hookah Hub Pakistan homepage: hero with a featured hookah, trust bar and premium hookahs grid",
-    position: "center top",
+    width: 1600,
+    height: 1878,
   },
   images: [
     {
