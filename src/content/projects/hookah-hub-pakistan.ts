@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "hookah-hub-pakistan",
   title: "Hookah Hub Pakistan",
+  headline: "A premium Shopify store for Pakistan's hookah buyers, with WhatsApp orders on autopilot",
   client: "Hookah Hub Pakistan",
   country: "Pakistan",
   market: "Pakistan",
@@ -30,11 +31,17 @@ const project: Project = {
     "The store is live with a full catalogue across seven categories.",
     "Customer questions and order confirmations on WhatsApp now run through an automated workflow instead of a person typing each reply.",
   ],
+  stats: [
+    { value: "7", label: "Product categories in the menu" },
+    { value: "3", label: "Hookah price ranges" },
+    { value: "2", label: "Services combined" },
+  ],
   closing:
     "Hookah Hub shows what I like to build most: a store that sells, and a system behind it that saves the team time on every order.",
   cover: {
     src: "/images/work/covers/hookah-hub-pakistan-hero.jpg",
     alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
+    position: "88% center",
   },
   images: [
     {

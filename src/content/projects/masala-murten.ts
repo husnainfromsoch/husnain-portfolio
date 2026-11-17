@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "masala-murten",
   title: "Masala Indian Cuisine",
+  headline: "Getting hungry guests from the homepage to the menu and a booked table",
   client: "Masala Indian Cuisine",
   country: "Switzerland",
   market: "Switzerland (Murten)",

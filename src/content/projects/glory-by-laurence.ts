@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "glory-by-laurence",
   title: "GLORY by Laurence",
+  headline: "A Swedish Shopify store that sells at-home beauty devices through results and how-to videos",
   client: "GLORY by Laurence",
   country: "Sweden",
   market: "Sweden",

@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "with-umair",
   title: "With Umair",
+  headline: "A GoHighLevel site that turns a LinkedIn coach's visitors into audit requests and booked calls",
   client: "Umair Shahzad (With Umair)",
   country: "Pakistan",
   market: "Pakistan, serving founders internationally",

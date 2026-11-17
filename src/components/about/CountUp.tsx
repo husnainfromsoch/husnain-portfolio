@@ -19,12 +19,14 @@ export default function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduced = useReducedMotion();
-  const [display, setDisplay] = useState(reduced || digits === null ? digits ?? 0 : 0);
+  // Always start at 0 so the server and browser render the same text;
+  // reduced-motion visitors jump straight to the final number after mount.
+  const [display, setDisplay] = useState(0);
 
   useEffect(() => {
-    if (!inView || digits === null || reduced) return;
+    if (digits === null || (!inView && !reduced)) return;
     const controls = animate(0, digits, {
-      duration: 1.4,
+      duration: reduced ? 0 : 1.4,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setDisplay(Math.round(v)),
     });

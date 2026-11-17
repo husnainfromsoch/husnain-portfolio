@@ -373,6 +373,7 @@ export const workPage = {
   solutionLabel: "What I built",
   resultsLabel: "Results and impact",
   nextLabel: "Next project",
+  cardCta: "Read case study",
 };
 
 /* ------------------------------ TESTIMONIALS ----------------------------- */

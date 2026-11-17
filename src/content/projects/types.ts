@@ -2,6 +2,8 @@
 export type Project = {
   slug: string;
   title: string;
+  /** Outcome-style headline shown on the Work card and as the case study's big heading */
+  headline?: string;
   client: string;
   /** Short country label, shown on the Work grid card */
   country: string;
@@ -23,8 +25,12 @@ export type Project = {
   keyFeatures: string[];
   /** Real, qualitative outcomes — no invented numbers */
   results: string[];
+  /** Up to 3 headline numbers, e.g. { value: "4×", label: "Profile views in 60 days" }.
+      Only real numbers. Leave out and the page shows simple project facts instead. */
+  stats?: { value: string; label: string }[];
   closing: string;
-  cover: { src: string; alt: string };
+  /** `position` picks which part of the image shows when it is cropped, e.g. "left" or "75% center" */
+  cover: { src: string; alt: string; position?: string };
   images: { src: string; alt: string }[];
   featured?: boolean;
 };

@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "ai-with-riz",
   title: "AI with Riz",
+  headline: "A personal brand site for an AI consultant, with a guides library that grows on its own",
   client: "Rizwan Mahmood (AI with Riz)",
   country: "Estonia",
   market: "Estonia (Tallinn), clients worldwide",

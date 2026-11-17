@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "simply-teen-skin",
   title: "Simply Teen Skin",
+  headline: "Making a four-step teen skincare routine easy to understand and buy",
   client: "Simply Teen Skin",
   country: "Sweden",
   market: "Sweden",

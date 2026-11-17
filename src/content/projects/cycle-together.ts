@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "cycle-together",
   title: "Cycle Together",
+  headline: "A WordPress redesign for a London community getting women of colour on bikes",
   client: "Cycle Together",
   country: "UK",
   market: "UK (London)",

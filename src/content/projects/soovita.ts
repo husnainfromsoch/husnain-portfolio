@@ -3,6 +3,7 @@ import type { Project } from "./types";
 const project: Project = {
   slug: "soovita",
   title: "Soovita",
+  headline: "A website and content engine for a Tallinn agency that markets restaurants and lounges",
   client: "Soovita",
   country: "Estonia",
   market: "Estonia (Tallinn)",
