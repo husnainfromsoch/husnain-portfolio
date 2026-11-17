@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Project } from "@/content/projects/types";
-import { projectStats } from "@/content/projects/stats";
+import { projects } from "@/content/projects";
+import { primaryService, projectStats } from "@/content/projects/stats";
 import { workPage } from "@/content/site";
 import { Button, Container, Eyebrow } from "@/components/ui";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Sparkle } from "@/components/icons";
@@ -74,7 +75,13 @@ function TagMarquee({ items }: { items: string[] }) {
   );
 }
 
-export default function CaseStudyLayout({ project, next }: { project: Project; next: Project }) {
+export default function CaseStudyLayout({ project }: { project: Project; next?: Project }) {
+  // Four other projects, continuing from this one in the Work order
+  const at = projects.findIndex((p) => p.slug === project.slug);
+  const moreWork = [1, 2, 3, 4]
+    .map((k) => projects[(at + k) % projects.length])
+    .filter((p, i, arr) => p.slug !== project.slug && arr.indexOf(p) === i);
+
   // Right side of the hero: the project's own hero shots, or its first two gallery images.
   const heroShots = project.hero ?? project.images.slice(0, 2);
   const gallery = project.hero ? project.images : project.images.slice(2);
@@ -268,6 +275,42 @@ export default function CaseStudyLayout({ project, next }: { project: Project; n
         </Container>
       </section>
 
+      {/* ------------------------------ PROCESS ------------------------------
+          Three steps on one connected line, on the dark band. No cards. */}
+      <section className="bg-ink py-20 text-paper sm:py-28">
+        <Container>
+          <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{workPage.processLabel}</p>
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+                {workPage.processHeading}
+              </h2>
+            </div>
+            <p className="max-w-md text-base leading-relaxed text-paper/65 lg:col-span-5 lg:justify-self-end">
+              {workPage.processSub}
+            </p>
+          </Reveal>
+
+          <ol className="mt-14 grid gap-12 sm:mt-16 md:grid-cols-3 md:gap-10">
+            {workPage.process.map((step, i) => (
+              <Reveal key={step.title} as="li" delay={i * 0.1} className="relative">
+                {/* Node + connecting line to the next step */}
+                <div className="flex items-center">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-accent font-display text-sm font-bold text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {i < workPage.process.length - 1 && (
+                    <span aria-hidden="true" className="ml-4 hidden h-px flex-1 bg-paper/20 md:block" />
+                  )}
+                </div>
+                <h3 className="mt-7 font-display text-xl font-bold tracking-[-0.02em] sm:text-[1.4rem]">{step.title}</h3>
+                <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-paper/65">{step.description}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       {/* ------------------------------ GALLERY ------------------------------ */}
       {gallery.length > 0 && (
         <section className="border-t border-line py-16 sm:py-20">
@@ -292,37 +335,70 @@ export default function CaseStudyLayout({ project, next }: { project: Project; n
         </section>
       )}
 
-      {/* --------------------------- CLOSING + NEXT -------------------------- */}
-      <section className="border-t border-line py-16 sm:py-20">
+      {/* ------------------------------ CLOSING ------------------------------ */}
+      <section className="border-t border-line py-20 sm:py-28">
         <Container>
-          <Reveal className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-2xl text-lg leading-relaxed text-ink/80 sm:text-xl">{project.closing}</p>
-            <Button href="/contact" className="shrink-0 self-start lg:self-auto">
+          <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <Sparkle className="size-7 text-accent" />
+            <p className="mt-6 font-display text-[1.6rem] font-semibold leading-[1.35] tracking-[-0.025em] text-ink sm:text-[2.1rem]">
+              {project.closing}
+            </p>
+            <Button href="/contact" className="mt-9">
               {workPage.closingCta}
             </Button>
           </Reveal>
+        </Container>
+      </section>
 
-          <Reveal className="mt-12">
+      {/* ----------------------------- MORE WORK ----------------------------- */}
+      <section className="border-t border-line py-16 sm:py-24">
+        <Container>
+          <Reveal className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">{workPage.moreLabel}</p>
+              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+                {workPage.moreHeading}
+              </h2>
+            </div>
             <Link
-              href={`/work/${next.slug}`}
-              className="group flex items-center justify-between gap-6 border-t border-line pt-8"
+              href="/work"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-ink"
             >
-              <div className="flex min-w-0 items-center gap-5">
-                <div className="relative hidden aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-[10px] border border-line sm:block">
-                  <Image src={next.cover.src} alt={next.cover.alt} fill sizes="96px" className="object-cover" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">{workPage.nextLabel}</p>
-                  <p className="mt-1.5 truncate font-display text-2xl font-bold tracking-[-0.03em] transition-colors duration-300 group-hover:text-accent-text sm:text-3xl">
-                    {next.title}
-                  </p>
-                </div>
-              </div>
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-[transform,background-color] duration-300 group-hover:translate-x-1 group-hover:bg-accent group-hover:text-on-accent">
-                <ArrowRight className="size-5" />
+              <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent-text">
+                {workPage.backLabel}
               </span>
+              <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Reveal>
+
+          <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {moreWork.map((p, i) => (
+              <Reveal key={p.slug} as="li" delay={i * 0.06}>
+                <Link href={`/work/${p.slug}`} className="group block">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[14px] border border-line bg-accent-soft">
+                    <Image
+                      src={p.cover.src}
+                      alt={p.cover.alt}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      style={{ objectPosition: p.cover.position ?? "center" }}
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                    />
+                    <span className="absolute right-3 top-3 flex size-10 scale-75 items-center justify-center rounded-full bg-card text-ink opacity-0 shadow-sm transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
+                      <ArrowUpRight className="size-4" />
+                    </span>
+                  </div>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent-text">
+                    {primaryService(p)}
+                  </p>
+                  <p className="mt-1.5 font-display text-xl font-bold tracking-[-0.025em] transition-colors group-hover:text-accent-text">
+                    {p.title}
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{p.country} · {p.year}</p>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
         </Container>
       </section>
     </>

@@ -382,6 +382,28 @@ export const workPage = {
   bookCta: "Book a free call",
   liveCta: "Visit the live site",
   closingCta: "Start a project like this",
+  processLabel: "How I worked on this",
+  processHeading: "Same process, every time",
+  processSub: "Every project runs the same three steps, so you always know what happens next.",
+  process: [
+    {
+      title: "Map how it actually runs",
+      description:
+        "Before any code, I look at the real workflow: the tools, the manual steps, the bottlenecks that cost time or sales.",
+    },
+    {
+      title: "Build the thing that fixes it",
+      description:
+        "Store, site or automation, built to match the brand and solve the specific problem, not a generic template.",
+    },
+    {
+      title: "Launch and hand it over clean",
+      description:
+        "Tested on real devices, connected to the tools already in use, and explained in plain language. No black boxes.",
+    },
+  ],
+  moreLabel: "More work",
+  moreHeading: "Other projects",
 };
 
 /* ------------------------------ TESTIMONIALS ----------------------------- */
