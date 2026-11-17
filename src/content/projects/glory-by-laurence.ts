@@ -40,26 +40,38 @@ const project: Project = {
     {
       src: "/images/work/glory-by-laurence-home.jpg",
       alt: "GLORY by Laurence Swedish beauty device Shopify homepage",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/glory-by-laurence-products.jpg",
       alt: "GLORY by Laurence product grid of beauty devices",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/glory-by-laurence-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/glory-by-laurence-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/glory-by-laurence-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/glory-by-laurence-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
   featured: true,

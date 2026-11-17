@@ -371,10 +371,17 @@ export const workPage = {
   backLabel: "All case studies",
   problemLabel: "The challenge",
   solutionLabel: "What I built",
-  resultsLabel: "Results and impact",
+  featuresLabel: "What shipped",
+  resultsLabel: "The outcome",
+  numbersLabel: "By the numbers",
+  galleryLabel: "Selected screens",
+  galleryHeading: "A closer look",
   nextLabel: "Next project",
   cardCta: "Read case study",
   stackLabel: "Built with",
+  bookCta: "Book a free call",
+  liveCta: "Visit the live site",
+  closingCta: "Start a project like this",
 };
 
 /* ------------------------------ TESTIMONIALS ----------------------------- */

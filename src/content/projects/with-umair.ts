@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/with-umair-home.jpg",
       alt: "With Umair LinkedIn coaching funnel built in GoHighLevel",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/with-umair-form.jpg",
       alt: "With Umair LinkedIn audit results and strategy session section",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/with-umair-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/with-umair-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/with-umair-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/with-umair-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

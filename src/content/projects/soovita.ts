@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/soovita-home.jpg",
       alt: "Soovita restaurant marketing website homepage",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/soovita-packages.jpg",
       alt: "Soovita marketing packages for restaurants and cafés",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/stock/soovita-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soovita-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soovita-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soovita-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

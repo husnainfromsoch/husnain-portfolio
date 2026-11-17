@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/ai-with-riz-home.jpg",
       alt: "AI with Riz personal brand website for an AI consultant",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/stock/ai-with-riz-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/ai-with-riz-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/ai-with-riz-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/ai-with-riz-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/ai-with-riz-stock-5.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

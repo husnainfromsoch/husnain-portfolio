@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/social-catalyst-home.jpg",
       alt: "Social Catalyst B2B social media agency homepage",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/social-catalyst-problem.jpg",
       alt: "Problem section with Google, Instagram and LinkedIn mock-ups on Social Catalyst",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/social-catalyst-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/social-catalyst-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/social-catalyst-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/social-catalyst-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

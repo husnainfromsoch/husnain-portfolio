@@ -41,26 +41,38 @@ const project: Project = {
     {
       src: "/images/work/soch-home.jpg",
       alt: "Soch AI automation agency homepage built in Next.js",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/soch-blog.jpg",
       alt: "Soch blog published through an automated n8n pipeline",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/soch-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soch-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soch-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/soch-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
   featured: true,

@@ -41,26 +41,38 @@ const project: Project = {
     {
       src: "/images/work/simply-teen-skin-home.jpg",
       alt: "Simply Teen Skin Swedish skincare Shopify homepage",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/simply-teen-skin-products.jpg",
       alt: "Simply Teen Skin bestselling products section on the homepage",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/simply-teen-skin-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/simply-teen-skin-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/simply-teen-skin-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/simply-teen-skin-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
   featured: true,

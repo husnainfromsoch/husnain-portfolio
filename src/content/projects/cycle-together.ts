@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/cycle-together-home.jpg",
       alt: "Cycle Together inclusive cycling community WordPress homepage",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/cycle-together-courses.jpg",
       alt: "Cycle Together beginner cycling courses page",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/stock/cycle-together-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/cycle-together-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/cycle-together-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/cycle-together-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

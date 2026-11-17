@@ -2,94 +2,148 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Project } from "@/content/projects/types";
 import { workPage } from "@/content/site";
-import { projectStats } from "@/content/projects/stats";
 import { Button, Container, Eyebrow } from "@/components/ui";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Grid } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Sparkle } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
-import { WordsReveal, LinesReveal } from "@/components/TextReveal";
+import { WordsReveal } from "@/components/TextReveal";
+import ScrollRevealText from "@/components/ScrollRevealText";
+import CaseGallery from "@/components/work/CaseGallery";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const approach = [
-  {
-    title: "Map how it actually runs",
-    description:
-      "Before any code, I look at the real workflow — the tools, the manual steps, the bottlenecks that cost time or sales.",
-  },
-  {
-    title: "Build the thing that fixes it",
-    description:
-      "Store, site or automation — built to match the brand and solve the specific problem, not a generic template.",
-  },
-  {
-    title: "Launch and hand it over clean",
-    description:
-      "Tested on real devices, connected to the tools already in use, and explained in plain language — no black boxes.",
-  },
-];
+/** "https://www.site.com/" -> "site.com" */
+function domainOf(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
 
-/* Left-aligned section heading: small eyebrow + a heading that reveals
-   word by word as it scrolls into view. Used for every major section
-   below the hero so the page reads as one consistent system. */
-function SectionHeading({
-  eyebrow,
-  icon,
-  heading,
-  invert = false,
-}: {
-  eyebrow: string;
-  icon?: typeof Briefcase;
-  heading: string;
-  invert?: boolean;
-}) {
+/* One editorial row: small numbered label on the left, content on the right,
+   separated from the row above by a hairline. */
+function StoryRow({ n, label, children }: { n: string; label: string; children: ReactNode }) {
   return (
-    <Reveal>
-      <p
-        className={`inline-flex items-center gap-2.5 rounded-full border py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.2em] ${
-          invert ? "border-paper/15 bg-paper/5" : "border-line bg-card"
-        }`}
-      >
-        <span
-          className={`flex size-6 items-center justify-center rounded-full ${
-            invert ? "bg-paper text-ink" : "bg-accent text-on-accent"
-          }`}
-        >
-          {icon ? icon({ className: "size-3.5" }) : null}
-        </span>
-        {eyebrow}
-      </p>
-      <h2 className="mt-5 font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-bold leading-[1.04] tracking-[-0.035em]">
-        <WordsReveal text={heading} />
-      </h2>
-    </Reveal>
+    <div className="grid gap-5 border-t border-line py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16">
+      <Reveal>
+        <p className="flex items-baseline gap-3 lg:sticky lg:top-28">
+          <span className="font-display text-sm font-bold text-accent-text">{n}</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">{label}</span>
+        </p>
+      </Reveal>
+      <div className="min-w-0">{children}</div>
+    </div>
   );
 }
 
-export default function CaseStudyLayout({
-  project,
-  next,
-}: {
-  project: Project;
-  next: Project;
-}) {
-  const reduced = useReducedMotion();
-  const processRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: processRef,
-    offset: ["start 0.8", "end 0.6"],
-  });
+/* Numbered list in the same editorial style */
+function RuledList({ items }: { items: string[] }) {
+  return (
+    <ul>
+      {items.map((item, i) => (
+        <Reveal
+          key={item}
+          as="li"
+          delay={Math.min(i, 4) * 0.05}
+          className="flex gap-6 border-b border-line py-5 first:pt-0 last:border-b-0 last:pb-0"
+        >
+          <span className="w-7 shrink-0 pt-1 font-display text-sm font-bold text-accent-text">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <p className="text-lg leading-relaxed text-ink/85 sm:text-xl">{item}</p>
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
 
-  const stats = projectStats(project);
+/* Big uncropped screenshot in a browser frame. It grows from slightly smaller
+   to full size as it scrolls into view. */
+function Showcase({ shot, url }: { shot: Project["images"][number]; url?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.2"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [40, 0]);
+
+  return (
+    <div ref={ref}>
+      <motion.div
+        style={reduced ? undefined : { scale, y }}
+        className="overflow-hidden rounded-[14px] border border-line bg-card shadow-[0_40px_80px_-30px_rgba(14,14,14,0.35)]"
+      >
+        {/* Browser bar */}
+        <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+          <span className="size-2.5 rounded-full bg-ink/15" />
+          <span className="size-2.5 rounded-full bg-ink/15" />
+          <span className="size-2.5 rounded-full bg-ink/15" />
+          {url && (
+            <span className="mx-auto truncate rounded-full bg-paper px-4 py-1 text-xs font-medium text-muted">
+              {domainOf(url)}
+            </span>
+          )}
+        </div>
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes="(min-width: 1280px) 1216px, 100vw"
+          quality={90}
+          priority
+          className="block h-auto w-full"
+        />
+      </motion.div>
+    </div>
+  );
+}
+
+/* One copy of the marquee row; rendered twice for a seamless loop */
+function TagRow({ items, hidden }: { items: string[]; hidden?: boolean }) {
+  return (
+    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
+      {items.map((item, i) => (
+        <li key={`${item}-${i}`} className="flex items-center">
+          <span className="whitespace-nowrap px-6 font-display text-2xl font-bold tracking-[-0.03em] text-paper sm:px-9 sm:text-4xl">
+            {item}
+          </span>
+          <Sparkle className="size-5 shrink-0 text-accent sm:size-6" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* Dark strip of services and tools scrolling sideways */
+function TagMarquee({ items }: { items: string[] }) {
+  const row = [...items, ...items, ...items];
+  return (
+    <div className="flex overflow-hidden bg-ink py-6 sm:py-8">
+      <div
+        className="animate-marquee flex min-w-max"
+        style={{ "--marquee-duration": "40s" } as React.CSSProperties}
+      >
+        <TagRow items={row} />
+        <TagRow items={row} hidden />
+      </div>
+    </div>
+  );
+}
+
+export default function CaseStudyLayout({ project, next }: { project: Project; next: Project }) {
+  const reduced = useReducedMotion();
+
+  // The showcase uses a dedicated screenshot, or the first gallery image
+  const showcase = project.showcase ?? project.images[0];
+  const gallery = project.showcase ? project.images : project.images.slice(1);
+  const tags = [...project.serviceLabel.split(",").map((s) => s.trim()), ...project.stack];
+  const stats = project.stats ?? [];
 
   return (
     <>
       {/* ------------------------------- HERO -------------------------------- */}
-      <section className="overflow-hidden pb-20 pt-8 sm:pb-24 sm:pt-12">
+      <section className="overflow-hidden pb-16 pt-8 sm:pb-24 sm:pt-12">
         <Container>
           <Reveal>
             <Link
@@ -101,150 +155,54 @@ export default function CaseStudyLayout({
             </Link>
           </Reveal>
 
-          <div className="mt-6 grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-            {/* ------------------------------ Left: words ----------------------- */}
-            <div>
-              <Reveal>
-                <Eyebrow icon={Briefcase}>{project.serviceLabel}</Eyebrow>
+          <Reveal className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Eyebrow icon={Briefcase}>{project.serviceLabel}</Eyebrow>
+            <p className="text-sm font-semibold text-muted sm:text-base">
+              {project.title} · {project.country} · {project.year}
+            </p>
+          </Reveal>
 
-                <p className="mt-6 text-sm font-semibold text-muted sm:text-base">
-                  {project.title} · {project.country} · {project.year}
-                </p>
+          <h1 className="mt-7 max-w-6xl font-display text-[clamp(2.4rem,5.8vw,5.4rem)] font-bold leading-[1.0] tracking-[-0.045em]">
+            <WordsReveal text={project.headline ?? project.title} stagger={0.04} delay={0.1} />
+          </h1>
 
-                <h1 className="mt-3 font-display text-[clamp(2.1rem,3.9vw,3.4rem)] font-bold leading-[1.03] tracking-[-0.04em]">
-                  <LinesReveal lines={[project.headline ?? project.title]} />
-                </h1>
-
-                <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/70 sm:text-lg">
-                  {project.summary}
-                </p>
-              </Reveal>
-
-              {/* Headline numbers as clean rows — real stats, or simple project facts */}
-              <motion.dl
-                className="mt-9 max-w-xl"
-                initial="hidden"
-                whileInView="shown"
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
-              >
-                {stats.map((s) => (
-                  <motion.div
-                    key={s.label}
-                    className="flex items-baseline gap-5 border-b border-line py-4"
-                    variants={
-                      reduced
-                        ? undefined
-                        : {
-                            hidden: { opacity: 0, y: 12 },
-                            shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-                          }
-                    }
-                  >
-                    <dt className="sr-only">{s.label}</dt>
-                    <dd className="contents">
-                      <span className="min-w-[3.5rem] font-display text-2xl font-bold leading-none tracking-[-0.03em] text-accent-text sm:text-3xl">
-                        <CountUp value={s.value} />
-                      </span>
-                      <span className="text-sm text-ink/75 sm:text-base">{s.label}</span>
-                    </dd>
-                  </motion.div>
-                ))}
-              </motion.dl>
-
-              <Reveal>
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  <Button href="/contact">Book a free call</Button>
-                  {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-2 rounded-cta border border-ink/15 bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
-                    >
-                      Visit the live site
-                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </a>
-                  )}
-                </div>
-              </Reveal>
+          <Reveal
+            delay={0.2}
+            className="mt-10 grid gap-8 border-t border-line pt-8 lg:mt-14 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-center"
+          >
+            <p className="max-w-2xl text-lg leading-relaxed text-ink/70 sm:text-xl">{project.summary}</p>
+            <div className="flex flex-wrap items-center gap-4 lg:justify-end">
+              <Button href="/contact">{workPage.bookCta}</Button>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="group inline-flex items-center gap-2 rounded-cta border border-ink/15 bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
+                >
+                  {workPage.liveCta}
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              )}
             </div>
+          </Reveal>
 
-            {/* ------------- Right: one tall, vertical image, starting level with the text -------------
-                A project's own heroImage is shown whole at its real shape (nothing cropped);
-                projects without one show their cover in a tall frame. No tilt, so screenshots stay sharp. */}
-            <Reveal delay={0.15}>
-              <div className="mx-auto w-full max-w-[560px] lg:mr-0">
-                {project.heroImage ? (
-                  <Image
-                    src={project.heroImage.src}
-                    alt={project.heroImage.alt}
-                    width={project.heroImage.width ?? 1600}
-                    height={project.heroImage.height ?? 2000}
-                    sizes="(min-width: 1024px) 560px, 100vw"
-                    quality={90}
-                    priority
-                    className="block h-auto w-full rounded-btn border border-line shadow-[0_24px_50px_rgba(14,14,14,0.12)]"
-                  />
-                ) : (
-                  <div className="relative aspect-[6/7] w-full overflow-hidden rounded-btn border border-line bg-accent-soft shadow-[0_24px_50px_rgba(14,14,14,0.12)]">
-                    <Image
-                      src={project.cover.src}
-                      alt={project.cover.alt}
-                      fill
-                      sizes="(min-width: 1024px) 560px, 100vw"
-                      quality={90}
-                      priority
-                      style={{ objectPosition: project.cover.position ?? "center" }}
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-              </div>
-            </Reveal>
-          </div>
+          {showcase && (
+            <div className="mt-14 sm:mt-20">
+              <Showcase shot={showcase} url={project.liveUrl} />
+            </div>
+          )}
         </Container>
       </section>
 
-      {/* ------------------------------- GALLERY ------------------------------ */}
-      {project.images.length > 0 && (
-        <section className="border-t border-line py-20 sm:py-28">
-          <Container>
-            <SectionHeading eyebrow="Selected views" icon={Grid} heading={`More of ${project.title}`} />
+      <TagMarquee items={tags} />
 
-            <div className="mt-12 grid grid-cols-2 gap-5">
-              {project.images.map((img, i) => (
-                <Reveal
-                  key={img.src + i}
-                  delay={(i % 2) * 0.08}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-card bg-accent-soft"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(min-width: 1024px) 45vw, 45vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10" />
-                  <span className="pointer-events-none absolute bottom-3 right-3 flex size-8 items-center justify-center rounded-full bg-card/90 text-ink opacity-0 shadow-sm transition-opacity duration-300 group-hover:opacity-100">
-                    <ArrowUpRight className="size-4" />
-                  </span>
-                </Reveal>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
-
-      {/* ------------------------------- OVERVIEW ------------------------------
-          Editorial layout, no boxes: a thin info bar, then the story as two
-          ruled rows (small label on the left, large text on the right). */}
-      <section className="border-t border-line py-20 sm:py-28">
+      {/* ------------------------------- STORY ------------------------------- */}
+      <section className="py-20 sm:py-28">
         <Container>
           {/* Info bar */}
           <Reveal>
-            <dl className="grid grid-cols-2 gap-y-8 border-y border-line py-8 lg:grid-cols-[1fr_1fr_1.3fr_1.5fr_1.3fr] lg:gap-y-0 lg:divide-x lg:divide-line">
+            <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-[1fr_1fr_1.3fr_1.5fr_1.3fr] lg:gap-y-0 lg:divide-x lg:divide-line">
               {[
                 { dt: "Client", dd: project.client },
                 { dt: "Market", dd: project.market },
@@ -263,198 +221,134 @@ export default function CaseStudyLayout({
             </dl>
           </Reveal>
 
-          {/* The story */}
-          <div className="mt-16 sm:mt-24">
-            {[
-              { n: "01", label: workPage.problemLabel, text: project.problem },
-              { n: "02", label: workPage.solutionLabel, text: project.solution },
-            ].map((row, i) => (
-              <Reveal
-                key={row.n}
-                delay={i * 0.05}
-                className={`grid gap-5 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16 ${
-                  i > 0 ? "border-t border-line pb-0 sm:pb-0" : "pt-0 sm:pt-0"
-                }`}
-              >
-                <p className="flex items-baseline gap-3">
-                  <span className="font-display text-sm font-bold text-accent-text">{row.n}</span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-ink">{row.label}</span>
-                </p>
-                <p className="max-w-3xl text-[1.3rem] leading-[1.55] tracking-[-0.01em] text-ink/85 sm:text-[1.55rem]">
-                  {row.text}
-                </p>
-              </Reveal>
-            ))}
+          <div className="mt-14 sm:mt-20">
+            <StoryRow n="01" label={workPage.problemLabel}>
+              <ScrollRevealText
+                text={project.problem}
+                className="font-display text-[1.45rem] font-semibold leading-[1.4] tracking-[-0.02em] text-ink sm:text-[2rem]"
+              />
+            </StoryRow>
+            <StoryRow n="02" label={workPage.solutionLabel}>
+              <ScrollRevealText
+                text={project.solution}
+                className="font-display text-[1.45rem] font-semibold leading-[1.4] tracking-[-0.02em] text-ink sm:text-[2rem]"
+              />
+            </StoryRow>
+            <StoryRow n="03" label={workPage.featuresLabel}>
+              <RuledList items={project.keyFeatures} />
+            </StoryRow>
+            <StoryRow n="04" label={workPage.resultsLabel}>
+              <RuledList items={project.results} />
+            </StoryRow>
           </div>
         </Container>
       </section>
 
-      {/* -------------------------------- APPROACH ------------------------------ */}
-      <section className="border-t border-line bg-card py-20 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="How I worked on this" icon={Grid} heading="Same process, every time" />
-
-          <motion.ol
-            ref={processRef}
-            className="relative mx-auto mt-14 grid gap-5 sm:mt-16 sm:grid-cols-3"
-            initial="hidden"
-            whileInView="shown"
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ staggerChildren: 0.12 }}
-          >
-            {approach.map((step, i) => (
-              <motion.li
-                key={step.title}
-                variants={
-                  reduced
-                    ? undefined
-                    : { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }
-                }
-                className="group relative overflow-hidden rounded-card border border-line bg-paper p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/20 hover:shadow-[0_18px_40px_rgba(12,4,7,0.08)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-3 -top-6 font-display text-[6rem] font-bold leading-none text-ink/[0.04] transition-colors duration-300 group-hover:text-accent/10"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="relative z-10 flex size-11 items-center justify-center rounded-full border border-line bg-card font-display text-sm font-bold tracking-[-0.02em] transition-colors duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="relative z-10 mt-5 font-display text-xl font-bold tracking-[-0.02em]">
-                  {step.title}
-                </h3>
-                <p className="relative z-10 mt-2.5 text-[15px] leading-relaxed text-ink/75">
-                  {step.description}
-                </p>
-              </motion.li>
-            ))}
-          </motion.ol>
-        </Container>
-      </section>
-
-      {/* --------------------------------- KEY FEATURES ------------------------ */}
-      <section className="border-t border-line py-20 sm:py-28">
-        <Container>
-          <SectionHeading eyebrow="What I built" icon={Briefcase} heading="Everything that shipped" />
-
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-            {project.keyFeatures.map((feature, i) => (
-              <Reveal
-                key={feature}
-                as="li"
-                delay={(i % 2) * 0.08}
-                className="group relative overflow-hidden flex items-start gap-4 rounded-card border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_18px_40px_rgba(12,4,7,0.08)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-bold text-paper transition-colors duration-300 group-hover:bg-accent group-hover:text-on-accent"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-[15px] leading-relaxed text-ink/80 sm:text-base">
-                  {feature}
-                </p>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* ---------------------------------- RESULTS --------------------------- */}
-      <section className="relative overflow-hidden border-y border-line bg-ink py-20 text-paper sm:py-28">
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-0 -z-0 size-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 opacity-40 blur-[100px]"
-        />
-        <Container>
-          <div className="relative text-center">
-            <SectionHeadingCentered eyebrow={workPage.resultsLabel} heading="Real, measurable outcomes" />
-          </div>
-
-          <ul
-            className={`relative mx-auto mt-14 grid gap-5 ${
-              project.results.length > 1 ? "max-w-3xl sm:grid-cols-2" : "max-w-xl"
-            }`}
-          >
-            {project.results.map((r, i) => (
-              <Reveal
-                key={r}
-                as="li"
-                delay={(i % 2) * 0.08}
-                className="flex h-full items-start gap-4 rounded-card border border-paper/15 bg-paper/[0.04] p-7 text-left backdrop-blur-sm"
-              >
-                <span
-                  aria-hidden="true"
-                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-on-accent"
-                >
-                  <Check className="size-4" />
-                </span>
-                <p className="text-base leading-relaxed text-paper/90 sm:text-lg">{r}</p>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      {/* --------------------------------- NEXT -------------------------------- */}
-      <section className="border-t border-line py-20 sm:py-24">
-        <Container>
-          <Reveal>
-            <p className="mx-auto max-w-2xl text-center text-base leading-relaxed text-ink/75 sm:text-lg">
-              {project.closing}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.05} className="mt-14">
-            <Link
-              href={`/work/${next.slug}`}
-              className="group flex items-center justify-between gap-6 rounded-card border border-line bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_18px_40px_rgba(12,4,7,0.08)] sm:p-7"
+      {/* ------------------------------ NUMBERS ------------------------------
+          Only shown when the project has real numbers in `stats`. */}
+      {stats.length > 0 && (
+        <section className="bg-ink py-20 text-paper sm:py-28">
+          <Container>
+            <Reveal>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-paper/60">
+                {workPage.numbersLabel}
+              </p>
+            </Reveal>
+            <motion.dl
+              className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-paper/15"
+              initial="hidden"
+              whileInView="shown"
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ staggerChildren: 0.12 }}
             >
-              <div className="flex items-center gap-5 sm:gap-7">
-                <div className="relative hidden size-20 shrink-0 overflow-hidden rounded-btn bg-accent-soft sm:block">
-                  <Image
-                    src={next.cover.src}
-                    alt={next.cover.alt}
-                    fill
-                    sizes="80px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-                    {workPage.nextLabel}
-                  </p>
-                  <p className="mt-2 font-display text-2xl font-bold tracking-[-0.03em] transition-colors group-hover:text-accent-text sm:text-4xl">
-                    {next.title}
-                  </p>
-                </div>
-              </div>
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-accent group-hover:text-on-accent">
-                <ArrowRight className="size-5" />
-              </span>
-            </Link>
-          </Reveal>
+              {stats.map((s) => (
+                <motion.div
+                  key={s.label}
+                  className="sm:px-10 sm:first:pl-0 sm:last:pr-0"
+                  variants={
+                    reduced
+                      ? undefined
+                      : { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: 0.7, ease } } }
+                  }
+                >
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd>
+                    <span className="block font-display text-[clamp(3.5rem,8vw,6.5rem)] font-bold leading-none tracking-[-0.05em] text-accent">
+                      <CountUp value={s.value} />
+                    </span>
+                    <span className="mt-4 block max-w-[16rem] text-base leading-snug text-paper/75">{s.label}</span>
+                  </dd>
+                </motion.div>
+              ))}
+            </motion.dl>
+          </Container>
+        </section>
+      )}
 
-          <Reveal delay={0.1} className="mt-14 flex justify-center">
-            <Button href="/contact">Start a project like this</Button>
+      {/* ------------------------------ GALLERY ------------------------------ */}
+      {gallery.length > 0 && (
+        <section className="border-t border-line py-20 sm:py-28">
+          <Container>
+            <div className="flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <Reveal>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
+                    {workPage.galleryLabel}
+                  </p>
+                </Reveal>
+                <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.02] tracking-[-0.04em]">
+                  <WordsReveal text={workPage.galleryHeading} />
+                </h2>
+              </div>
+              <Reveal>
+                <p className="text-sm text-muted">
+                  {String(gallery.length).padStart(2, "0")} screens · click to enlarge
+                </p>
+              </Reveal>
+            </div>
+            <div className="mt-12 sm:mt-16">
+              <CaseGallery images={gallery} />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {/* ------------------------------ CLOSING ------------------------------ */}
+      <section className="border-t border-line py-20 sm:py-32">
+        <Container>
+          <ScrollRevealText
+            text={project.closing}
+            className="max-w-5xl font-display text-[clamp(1.8rem,4vw,3.4rem)] font-bold leading-[1.15] tracking-[-0.035em]"
+          />
+          <Reveal className="mt-10">
+            <Button href="/contact">{workPage.closingCta}</Button>
           </Reveal>
         </Container>
+      </section>
+
+      {/* ------------------------------- NEXT -------------------------------- */}
+      <section className="border-t border-line">
+        <Link href={`/work/${next.slug}`} className="group block py-16 sm:py-24">
+          <Container>
+            <div className="flex items-center justify-between gap-8">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">{workPage.nextLabel}</p>
+                <p className="mt-4 font-display text-[clamp(2.6rem,8vw,7rem)] font-bold leading-[0.95] tracking-[-0.05em] transition-colors duration-300 group-hover:text-accent-text">
+                  {next.title}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-6">
+                <div className="relative hidden aspect-[4/3] w-56 overflow-hidden rounded-[14px] border border-line transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 lg:block">
+                  <Image src={next.cover.src} alt={next.cover.alt} fill sizes="224px" className="object-cover" />
+                </div>
+                <span className="flex size-16 items-center justify-center rounded-full bg-ink text-paper transition-[transform,background-color] duration-300 group-hover:translate-x-1 group-hover:bg-accent group-hover:text-on-accent sm:size-20">
+                  <ArrowRight className="size-6" />
+                </span>
+              </div>
+            </div>
+          </Container>
+        </Link>
       </section>
     </>
-  );
-}
-
-/** Centered variant of SectionHeading, for the dark Results band. */
-function SectionHeadingCentered({ eyebrow, heading }: { eyebrow: string; heading: string }) {
-  return (
-    <Reveal>
-      <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-paper/60">
-        {eyebrow}
-      </p>
-      <h2 className="mx-auto mt-4 max-w-lg font-display text-[clamp(1.9rem,3.8vw,2.9rem)] font-bold leading-[1.04] tracking-[-0.035em]">
-        <WordsReveal text={heading} />
-      </h2>
-    </Reveal>
   );
 }

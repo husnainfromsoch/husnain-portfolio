@@ -39,26 +39,38 @@ const project: Project = {
     {
       src: "/images/work/masala-murten-home.jpg",
       alt: "Masala Indian Cuisine Murten WordPress homepage",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/masala-murten-menu.jpg",
       alt: "Menu page of the Masala Indian Cuisine website",
+      width: 1504,
+      height: 812,
     },
     {
       src: "/images/work/stock/masala-murten-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/masala-murten-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/masala-murten-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/masala-murten-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
 };

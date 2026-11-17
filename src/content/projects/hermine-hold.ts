@@ -41,26 +41,38 @@ const project: Project = {
     {
       src: "/images/work/hermine-hold-home.jpg",
       alt: "Hermine Hold hair accessories Shopify homepage",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/hermine-hold-collections.jpg",
       alt: "Hermine Hold featured collections of beanies and hair accessories",
+      width: 1456,
+      height: 840,
     },
     {
       src: "/images/work/stock/hermine-hold-stock-1.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/hermine-hold-stock-2.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/hermine-hold-stock-3.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
     {
       src: "/images/work/stock/hermine-hold-stock-4.jpg",
       alt: "Placeholder visual — real project screenshot coming soon",
+      width: 1400,
+      height: 1000,
     },
   ],
   featured: true,

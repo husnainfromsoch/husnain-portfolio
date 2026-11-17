@@ -31,8 +31,11 @@ export type Project = {
   closing: string;
   /** `position` picks which part of the image shows when it is cropped, e.g. "left" or "75% center" */
   cover: { src: string; alt: string; position?: string };
-  /** Tall (portrait) image for the right side of the case study hero. Falls back to `cover`. */
-  heroImage?: { src: string; alt: string; width?: number; height?: number };
-  images: { src: string; alt: string }[];
+  /** Big, uncropped screenshot shown in a browser frame under the case study headline.
+      Falls back to `cover`. width/height = the image file's real pixel size. */
+  showcase?: { src: string; alt: string; width: number; height: number };
+  /** Gallery screenshots, shown uncropped. width/height = the file's real pixel size.
+      `caption` is an optional short label shown under the image. */
+  images: { src: string; alt: string; width: number; height: number; caption?: string }[];
   featured?: boolean;
 };
