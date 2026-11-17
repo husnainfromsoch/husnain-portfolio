@@ -373,7 +373,6 @@ export const workPage = {
   solutionLabel: "What I built",
   featuresLabel: "What shipped",
   resultsLabel: "The outcome",
-  numbersLabel: "By the numbers",
   galleryLabel: "Selected screens",
   galleryHeading: "A closer look",
   nextLabel: "Next project",

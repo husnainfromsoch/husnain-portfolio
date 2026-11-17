@@ -43,12 +43,20 @@ const project: Project = {
     alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
     position: "88% center",
   },
-  showcase: {
-    src: "/images/work/hookah-hub-pakistan-showcase.jpg",
-    alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
-    width: 2000,
-    height: 1165,
-  },
+  hero: [
+    {
+      src: "/images/work/hookah-hub-pakistan-showcase.jpg",
+      alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
+      width: 2000,
+      height: 1165,
+    },
+    {
+      src: "/images/work/hookah-hub-pakistan-product-page.jpg",
+      alt: "Hookah Hub Pakistan product page with colour options, add to cart and buy now",
+      width: 1800,
+      height: 1185,
+    },
+  ],
   images: [
     {
       src: "/images/work/hookah-hub-pakistan-collection.jpg",
@@ -56,13 +64,6 @@ const project: Project = {
       width: 1800,
       height: 1047,
       caption: "Homepage collection with trust bar",
-    },
-    {
-      src: "/images/work/hookah-hub-pakistan-product-page.jpg",
-      alt: "Hookah Hub Pakistan product page with colour options, add to cart and buy now",
-      width: 1800,
-      height: 1185,
-      caption: "Product page",
     },
     {
       src: "/images/work/hookah-hub-pakistan-reviews.jpg",
