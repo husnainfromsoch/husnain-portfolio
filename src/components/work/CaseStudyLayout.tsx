@@ -86,6 +86,8 @@ export default function CaseStudyLayout({
   });
 
   const stats = projectStats(project);
+  /* Vertical hero image: a dedicated tall image if the project has one, else the cover */
+  const hero = project.heroImage ?? project.cover;
 
   return (
     <>
@@ -102,7 +104,7 @@ export default function CaseStudyLayout({
             </Link>
           </Reveal>
 
-          <div className="mt-6 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+          <div className="mt-6 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             {/* ------------------------------ Left: words ----------------------- */}
             <div>
               <Reveal>
@@ -121,8 +123,40 @@ export default function CaseStudyLayout({
                 </p>
               </Reveal>
 
+              {/* Headline numbers as clean rows — real stats, or simple project facts */}
+              <motion.dl
+                className="mt-9 max-w-xl"
+                initial="hidden"
+                whileInView="shown"
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
+              >
+                {stats.map((s) => (
+                  <motion.div
+                    key={s.label}
+                    className="flex items-baseline gap-5 border-b border-line py-4"
+                    variants={
+                      reduced
+                        ? undefined
+                        : {
+                            hidden: { opacity: 0, y: 12 },
+                            shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
+                          }
+                    }
+                  >
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd className="contents">
+                      <span className="min-w-[3.5rem] font-display text-2xl font-bold leading-none tracking-[-0.03em] text-accent-text sm:text-3xl">
+                        <CountUp value={s.value} />
+                      </span>
+                      <span className="text-sm text-ink/75 sm:text-base">{s.label}</span>
+                    </dd>
+                  </motion.div>
+                ))}
+              </motion.dl>
+
               <Reveal>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-9 flex flex-wrap items-center gap-4">
                   <Button href="/contact">Book a free call</Button>
                   {project.liveUrl && (
                     <a
@@ -139,55 +173,23 @@ export default function CaseStudyLayout({
               </Reveal>
             </div>
 
-            {/* ------------- Right: the full cover image, nothing cropped or covering it ------------- */}
+            {/* ------------- Right: one tall, vertical image ------------- */}
             <Reveal delay={0.15}>
               <TiltCard strength={4}>
-                <div className="overflow-hidden rounded-card border border-line bg-card shadow-[0_30px_60px_rgba(14,14,14,0.12)]">
+                <div className="relative mx-auto aspect-[6/7] w-full max-w-[560px] overflow-hidden rounded-card border border-line bg-accent-soft shadow-[0_30px_60px_rgba(14,14,14,0.12)] lg:mr-0">
                   <Image
-                    src={project.cover.src}
-                    alt={project.cover.alt}
-                    width={1600}
-                    height={1200}
-                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    src={hero.src}
+                    alt={hero.alt}
+                    fill
+                    sizes="(min-width: 1024px) 560px, 100vw"
                     priority
-                    className="h-auto w-full"
+                    style={{ objectPosition: hero.position ?? "center" }}
+                    className="object-cover"
                   />
                 </div>
               </TiltCard>
             </Reveal>
           </div>
-
-            {/* Headline numbers as clean rows — real stats, or simple project facts */}
-            <motion.dl
-              className="mt-14 grid border-t border-line sm:grid-cols-3 sm:gap-8 lg:mt-16"
-              initial="hidden"
-              whileInView="shown"
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
-            >
-              {stats.map((s) => (
-                <motion.div
-                  key={s.label}
-                  className="flex items-baseline gap-5 border-b border-line py-5 sm:border-b-0"
-                  variants={
-                    reduced
-                      ? undefined
-                      : {
-                          hidden: { opacity: 0, y: 12 },
-                          shown: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-                        }
-                  }
-                >
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="contents">
-                    <span className="min-w-[3.5rem] font-display text-2xl font-bold leading-none tracking-[-0.03em] text-accent-text sm:text-3xl">
-                      <CountUp value={s.value} />
-                    </span>
-                    <span className="text-sm text-ink/75 sm:text-base">{s.label}</span>
-                  </dd>
-                </motion.div>
-              ))}
-            </motion.dl>
         </Container>
       </section>
 
