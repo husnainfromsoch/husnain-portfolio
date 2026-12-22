@@ -1,6 +1,5 @@
 import { about } from "@/content/site";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { User } from "@/components/icons";
+import { Button, Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import ScrollRevealText from "@/components/ScrollRevealText";
 import AutoplayVideo from "@/components/AutoplayVideo";
@@ -9,15 +8,9 @@ export default function AboutPreview() {
   return (
     <section className="border-b border-line py-24 sm:py-36">
       <Container>
-        <Reveal>
-          <div className="flex justify-center">
-            <Eyebrow icon={User}>{about.eyebrow}</Eyebrow>
-          </div>
-        </Reveal>
-
         <ScrollRevealText
           text={about.statement}
-          className="mx-auto mt-8 max-w-5xl text-center font-display text-[clamp(1.85rem,4.2vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.04em]"
+          className="mx-auto max-w-5xl text-center font-display text-[clamp(1.85rem,4.2vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.04em]"
         />
 
         <div className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">

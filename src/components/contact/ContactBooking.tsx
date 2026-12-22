@@ -1,6 +1,5 @@
 import { contactPage } from "@/content/site";
-import { Container, Eyebrow, Heading } from "@/components/ui";
-import { ArrowRight } from "@/components/icons";
+import { Container, Heading } from "@/components/ui";
 import { WordsReveal } from "@/components/TextReveal";
 import Reveal from "@/components/Reveal";
 
@@ -13,8 +12,7 @@ export default function ContactBooking() {
       <Container>
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow icon={ArrowRight}>{booking.eyebrow}</Eyebrow>
-            <Heading className="mt-6">
+            <Heading>
               <WordsReveal text={booking.heading} />
             </Heading>
             <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">

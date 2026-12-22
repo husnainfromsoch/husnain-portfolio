@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { aboutPage } from "@/content/site";
 import { Container, SectionIntro } from "@/components/ui";
-import { Star } from "@/components/icons";
 import CountUp from "@/components/about/CountUp";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -15,7 +14,7 @@ export default function Stats() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <SectionIntro eyebrow={stats.eyebrow} icon={Star} heading={stats.heading} />
+        <SectionIntro heading={stats.heading} />
 
         <motion.dl
           className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-12 sm:mt-16 sm:grid-cols-4"

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import type { ComponentType, ReactNode, SVGProps } from "react";
-import { ArrowRight, Sparkle } from "@/components/icons";
+import type { ReactNode } from "react";
+import { ArrowRight } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import { WordsReveal } from "@/components/TextReveal";
 
@@ -16,24 +16,6 @@ export function Container({
     <div className={`mx-auto w-full max-w-[1280px] px-5 sm:px-8 ${className}`}>
       {children}
     </div>
-  );
-}
-
-/** Pill-shaped label with a round accent icon that sits above a heading. */
-export function Eyebrow({
-  children,
-  icon: Icon = Sparkle,
-}: {
-  children: ReactNode;
-  icon?: ComponentType<SVGProps<SVGSVGElement>>;
-}) {
-  return (
-    <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-4 text-xs font-semibold uppercase tracking-[0.2em] sm:text-xs">
-      <span className="flex size-6 items-center justify-center rounded-full bg-accent text-on-accent">
-        <Icon className="size-3.5" />
-      </span>
-      {children}
-    </p>
   );
 }
 
@@ -57,23 +39,18 @@ export function Heading({
   );
 }
 
-/** Centered eyebrow + heading + sub-text block. */
+/** Centered heading + sub-text block. */
 export function SectionIntro({
-  eyebrow,
-  icon,
   heading,
   sub,
 }: {
-  eyebrow: string;
-  icon?: ComponentType<SVGProps<SVGSVGElement>>;
   heading: string;
   sub?: string;
 }) {
   return (
     <Reveal>
       <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-        <Eyebrow icon={icon}>{eyebrow}</Eyebrow>
-        <Heading className="mt-6">{heading}</Heading>
+        <Heading>{heading}</Heading>
         {sub && (
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             {sub}

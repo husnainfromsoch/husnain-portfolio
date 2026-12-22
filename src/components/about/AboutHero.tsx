@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { aboutPage, hero as homeHero } from "@/content/site";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { User } from "@/components/icons";
+import { Button, Container } from "@/components/ui";
 import TiltCard from "@/components/TiltCard";
 import Reveal from "@/components/Reveal";
 import { WordsReveal } from "@/components/TextReveal";
@@ -14,8 +13,7 @@ export default function AboutHero() {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <Reveal>
-            <Eyebrow icon={User}>{hero.eyebrow}</Eyebrow>
-            <h1 className="mt-7 font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.045em]">
               <WordsReveal text={hero.heading} />
             </h1>
             <p className="mt-7 max-w-[34rem] text-base leading-relaxed text-ink/75 sm:text-lg">

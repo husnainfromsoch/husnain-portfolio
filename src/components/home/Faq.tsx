@@ -7,7 +7,7 @@ export default function Faq() {
   return (
     <section id="faq" className="scroll-mt-24 py-16 sm:py-20">
       <Container>
-        <SectionIntro eyebrow={faqSection.eyebrow} heading={faqSection.heading} />
+        <SectionIntro heading={faqSection.heading} />
 
         <Reveal delay={0.1}>
           {/* Two columns on desktop so seven questions do not run down the

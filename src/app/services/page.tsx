@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { services, servicesSection, site } from "@/content/site";
-import { Button, Container, Eyebrow, Heading } from "@/components/ui";
-import { Grid } from "@/components/icons";
+import { Button, Container, Heading } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/home/Faq";
 import ServiceJumpNav from "@/components/services/ServiceJumpNav";
@@ -19,8 +18,7 @@ export default function ServicesPage() {
       <section className="pb-10 pt-28 sm:pb-14 sm:pt-36">
         <Container>
           <Reveal>
-            <Eyebrow icon={Grid}>{servicesSection.eyebrow}</Eyebrow>
-            <Heading as="h1" className="mt-6 max-w-3xl">
+            <Heading as="h1" className="max-w-3xl">
               {servicesSection.heading}
             </Heading>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { featuredProjects } from "@/content/projects";
 import { workSection } from "@/content/site";
 import { Button, Container, SectionIntro } from "@/components/ui";
-import { ArrowUpRight, Briefcase } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 
 export default function FeaturedWork() {
@@ -11,8 +11,6 @@ export default function FeaturedWork() {
     <section className="border-b border-line py-24 sm:py-32">
       <Container>
         <SectionIntro
-          eyebrow={workSection.eyebrow}
-          icon={Briefcase}
           heading={workSection.heading}
           sub={workSection.sub}
         />

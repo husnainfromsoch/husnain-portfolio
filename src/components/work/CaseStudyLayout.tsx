@@ -7,8 +7,8 @@ import type { Project } from "@/content/projects/types";
 import { projects } from "@/content/projects";
 import { primaryService, projectStats } from "@/content/projects/stats";
 import { workPage } from "@/content/site";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check } from "@/components/icons";
+import { Button, Container } from "@/components/ui";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
 import CaseGallery from "@/components/work/CaseGallery";
@@ -75,9 +75,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
           <div className="mt-8 grid items-start gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
             {/* Left: words */}
             <Reveal>
-              <Eyebrow icon={Briefcase}>{project.serviceLabel}</Eyebrow>
-
-              <p className="mt-6 text-sm font-semibold text-muted sm:text-base">
+              <p className="text-sm font-semibold text-muted sm:text-base">
                 {project.title} · {project.country} · {project.year}
               </p>
 

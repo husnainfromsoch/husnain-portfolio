@@ -1,8 +1,8 @@
 "use client";
 
 import { services, servicesSection } from "@/content/site";
-import { Button, Container, Eyebrow, Heading } from "@/components/ui";
-import { Grid, serviceIcons } from "@/components/icons";
+import { Button, Container, Heading } from "@/components/ui";
+import { serviceIcons } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import FeatureCarousel from "@/components/ui/feature-carousel";
 
@@ -25,8 +25,7 @@ export default function Services() {
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
             <div>
-              <Eyebrow icon={Grid}>{servicesSection.eyebrow}</Eyebrow>
-              <Heading className="mt-6 max-w-xl">{servicesSection.heading}</Heading>
+              <Heading className="max-w-xl">{servicesSection.heading}</Heading>
             </div>
             <div>
               <p className="max-w-lg text-base text-ink/75 sm:text-lg">{servicesSection.sub}</p>

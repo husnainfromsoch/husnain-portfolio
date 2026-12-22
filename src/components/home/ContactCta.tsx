@@ -1,6 +1,5 @@
 import { contactCta, site } from "@/content/site";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { Mail } from "@/components/icons";
+import { Button, Container } from "@/components/ui";
 import { WordsReveal } from "@/components/TextReveal";
 import Reveal from "@/components/Reveal";
 
@@ -42,9 +41,7 @@ export default function ContactCta() {
             <WavePattern />
 
             <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-              <Eyebrow icon={Mail}>{contactCta.eyebrow}</Eyebrow>
-
-              <h2 className="mt-7 font-display text-[clamp(2.4rem,6.5vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+              <h2 className="font-display text-[clamp(2.4rem,6.5vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em]">
                 <WordsReveal text={contactCta.heading} />
               </h2>
 

@@ -1,6 +1,5 @@
 import { contactPage } from "@/content/site";
-import { Container, Heading, Eyebrow } from "@/components/ui";
-import { Mail } from "@/components/icons";
+import { Container, Heading } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 
 export default function ContactHero() {
@@ -9,8 +8,7 @@ export default function ContactHero() {
       <Container>
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow icon={Mail}>{contactPage.eyebrow}</Eyebrow>
-            <Heading as="h1" className="mt-6">
+            <Heading as="h1">
               {contactPage.heading}
             </Heading>
             <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">

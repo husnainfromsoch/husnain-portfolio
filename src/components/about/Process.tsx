@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll } from "framer-motion";
 import { aboutPage } from "@/content/site";
 import { Container, SectionIntro } from "@/components/ui";
-import { Grid } from "@/components/icons";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -20,7 +19,7 @@ export default function Process() {
   return (
     <section className="border-b border-line py-20 sm:py-28">
       <Container>
-        <SectionIntro eyebrow={process.eyebrow} icon={Grid} heading={process.heading} sub={process.sub} />
+        <SectionIntro heading={process.heading} sub={process.sub} />
 
         <motion.ol
           ref={listRef}

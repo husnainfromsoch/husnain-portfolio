@@ -1,6 +1,5 @@
 import { hero } from "@/content/site";
-import { Button, Container, Eyebrow } from "@/components/ui";
-import { Briefcase } from "@/components/icons";
+import { Button, Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import { LinesReveal } from "@/components/TextReveal";
 import HeroMotion from "@/components/home/HeroMotion";
@@ -24,9 +23,7 @@ export default function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
           {/* ---------------------------- Left: words --------------------------- */}
           <Reveal>
-            <Eyebrow icon={Briefcase}>{hero.badge}</Eyebrow>
-
-            <h1 className="mt-7 font-display text-[clamp(2.9rem,7.4vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(2.9rem,7.4vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.045em]">
               <LinesReveal
                 lines={hero.headline.map((line, i) =>
                   i === lastLine && line.endsWith(hero.highlight) ? (

@@ -4,8 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { aboutPage } from "@/content/site";
-import { Container, Eyebrow, Heading } from "@/components/ui";
-import { Briefcase } from "@/components/icons";
+import { Container, Heading } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import TiltCard from "@/components/TiltCard";
 
@@ -26,8 +25,7 @@ export default function Story() {
       <Container>
         <div ref={sectionRef} className="grid gap-16 lg:grid-cols-2 lg:gap-20">
           <Reveal className="flex flex-col justify-center">
-            <Eyebrow icon={Briefcase}>{story.eyebrow}</Eyebrow>
-            <Heading className="mt-6 max-w-xl">{story.heading}</Heading>
+            <Heading className="max-w-xl">{story.heading}</Heading>
 
             <div className="mt-7 flex flex-col gap-5">
               {story.paragraphs.map((p, i) => (
