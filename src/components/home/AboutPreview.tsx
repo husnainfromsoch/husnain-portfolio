@@ -2,7 +2,7 @@ import { about } from "@/content/site";
 import { Button, Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import ScrollRevealText from "@/components/ScrollRevealText";
-import AutoplayVideo from "@/components/AutoplayVideo";
+import AutomationFlow from "@/components/home/AutomationFlow";
 
 export default function AboutPreview() {
   return (
@@ -16,12 +16,7 @@ export default function AboutPreview() {
         <div className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
           <Reveal>
             <div className="aspect-[3/2] overflow-hidden rounded-card bg-ink">
-              <AutoplayVideo
-                src={about.video.src}
-                poster={about.video.poster}
-                label={about.video.label}
-                className="h-full w-full object-cover"
-              />
+              <AutomationFlow />
             </div>
           </Reveal>
 

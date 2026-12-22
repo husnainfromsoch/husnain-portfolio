@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import Faq from "@/components/home/Faq";
 import ServiceJumpNav from "@/components/services/ServiceJumpNav";
 import ServiceBlock from "@/components/services/ServiceBlock";
+import ServicesOrbit from "@/components/services/ServicesOrbit";
 
 export const metadata: Metadata = {
   title: `Services — ${site.brandFull}`,
@@ -18,14 +19,19 @@ export default function ServicesPage() {
       {/* ----------------------------- PAGE HERO ----------------------------- */}
       <section className="pb-10 pt-28 sm:pb-14 sm:pt-36">
         <Container>
-          <Reveal>
-            <Heading as="h1" className="max-w-3xl">
-              {servicesSection.heading}
-            </Heading>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">
-              {servicesSection.sub}
-            </p>
-          </Reveal>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+            <Reveal>
+              <Heading as="h1" className="max-w-3xl">
+                {servicesSection.heading}
+              </Heading>
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-ink/75 sm:text-lg">
+                {servicesSection.sub}
+              </p>
+            </Reveal>
+            <Reveal delay={0.15} className="mx-auto w-full max-w-[320px] sm:max-w-[380px] lg:max-w-none">
+              <ServicesOrbit />
+            </Reveal>
+          </div>
         </Container>
       </section>
 

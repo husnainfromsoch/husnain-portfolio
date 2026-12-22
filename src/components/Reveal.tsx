@@ -21,18 +21,15 @@ export default function Reveal({
   const reduced = useReducedMotion();
   const MotionTag = motion[as];
 
-  if (reduced) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
-
+  /* Always the same element and starting styles, so the server HTML and the
+     browser agree; with reduced motion the reveal simply takes 0s. */
   return (
     <MotionTag
       className={className}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={reduced ? { duration: 0 } : { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </MotionTag>

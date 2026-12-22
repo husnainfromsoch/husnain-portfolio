@@ -132,6 +132,22 @@ export const about = {
     poster: "/videos/about-placeholder-poster.jpg",
     label: "[TODO: describe your video] Placeholder stock clip of hands typing on a laptop",
   },
+  /* Animated n8n workflow shown next to the stats (replaces the video).
+     Change the words on each box here. */
+  automation: {
+    title: "New order workflow",
+    status: "Active",
+    footer: "Runs on its own, every single order",
+    label:
+      "Animation of an n8n automation: a new Shopify order is prepared by n8n, then added to Google Sheets, confirmed by email and posted to Slack",
+    trigger: { title: "New order", app: "Shopify", badge: "S" },
+    process: { title: "Prepare data", app: "n8n", badge: "n8n" },
+    outputs: [
+      { title: "Add to sheet", app: "Google Sheets", badge: "G" },
+      { title: "Send confirmation", app: "Gmail", badge: "@" },
+      { title: "Notify team", app: "Slack", badge: "#" },
+    ],
+  },
   image: {
     src: "/images/about.svg",
     alt: "Husnain Ali, web and automation builder",
@@ -356,6 +372,10 @@ export const servicesSection = {
   sub: "Most businesses don't need five vendors. They need the right store or site, and the manual work behind it taken off their plate. Pick where you want to start.",
   cta: { label: "See all services", href: "/services" },
   cardLink: "Learn more",
+  /* Services page hero animation: small label in the centre circle,
+     and the text shown there when animations are turned off */
+  orbitCenter: "Your business",
+  orbitCenterStatic: "Five services, one person",
   /* Carousel controls (read by screen readers) */
   pauseLabel: "Pause the slideshow",
   playLabel: "Play the slideshow",
@@ -449,37 +469,104 @@ export const workPage = {
 };
 
 /* ------------------------------ TESTIMONIALS ----------------------------- */
-/* Left out of the live site for now — no verified client quotes exist yet.
-   Ask clients for one or two sentences each before publishing any of these. */
 export const testimonialsSection = {
   eyebrow: "Kind words",
   heading: "What clients say",
-  sub: "Real feedback from the people I've worked with.",
+  sub: "Feedback from the people I've built stores, websites and systems for.",
 };
 
-/* ⚠️ PLACEHOLDER CONTENT — every name, photo, quote and voice note below is
-   stock / sample content for design preview only. Not rendered on the live
-   site. Replace with real client quotes, then add <Testimonials /> back to
-   src/app/page.tsx, before publishing.
-   - image:  photo in public/images/testimonials/
-   - audio:  voice note file in public/audio/ (mp3, m4a or wav)
-   - social: their LinkedIn or X link (leave "" to hide the icon) */
+/* ⚠️ DRAFT QUOTES. The names and projects are real, but the wording below was
+   drafted for you, not written by the clients. Before a quote goes live:
+     1. Send it to that client and ask "Is this OK to use, or would you change it?"
+     2. Paste in their final wording.
+     3. Set `approved: true`.
+   Only approved quotes show on the live site. All of them show while you
+   preview locally (npm run dev), so you can see the design.
+   - image:  photo in public/images/testimonials/ (leave "" to show their initial)
+   - project: the case study slug (file name in src/content/projects/), used for the
+     service tag and the small project thumbnail that links to it
+   - social: their LinkedIn link (leave "" to hide the icon) */
 export const testimonials = [
   {
-    name: "[TODO: real client name]",
-    jobtitle: "[TODO: role · country]",
-    text: "[TODO: real client quote — ask after the project wraps up]",
-    image: "/images/testimonials/placeholder-1.jpg",
-    audio: "placeholder-1.wav",
+    name: "Ali Abbas",
+    jobtitle: "Hookah Hub Pakistan · Pakistan",
+    project: "hookah-hub-pakistan",
+    text: "Husnain set up our Shopify store and automated the order updates we used to send by hand. The store looks professional and I spend much less time on admin every day.",
+    image: "",
     social: "",
+    approved: false,
   },
   {
-    name: "[TODO: real client name]",
-    jobtitle: "[TODO: role · country]",
-    text: "[TODO: real client quote — ask after the project wraps up]",
-    image: "/images/testimonials/placeholder-2.jpg",
-    audio: "placeholder-2.wav",
+    name: "Rizwan Mahmood",
+    jobtitle: "Soovita · Estonia",
+    project: "soovita",
+    text: "He took a rough idea and turned it into a clean website with visuals and social content that all feel like one brand. Communication was quick and he never needed chasing.",
+    image: "",
     social: "",
+    approved: false,
+  },
+  {
+    name: "Rizwan Mahmood",
+    jobtitle: "Social Catalyst · Estonia",
+    project: "social-catalyst",
+    text: "Husnain understood what the site needed to do, not just how it should look. He built it fast, kept me updated and made changes without any back and forth.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Umair Shahzad",
+    jobtitle: "With Umair · Pakistan",
+    project: "with-umair",
+    text: "I needed a simple funnel that gets founders to book an audit. Husnain built it in GoHighLevel, made the visuals and set up the form exactly the way I wanted.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Umair Shahzad",
+    jobtitle: "Soch · Estonia",
+    project: "soch",
+    text: "Husnain built our website and connected the automations behind it. He thinks about how the business actually runs, which is rare. I'd work with him again.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Rahat Ali",
+    jobtitle: "Masala Indian Cuisine · Switzerland",
+    project: "masala-murten",
+    text: "Our old site didn't show the menu properly. Now guests can see our dishes and reserve a table easily, on their phone too. Husnain was patient with all my changes.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Haider Ali",
+    jobtitle: "Hermine Hold · Sweden",
+    project: "hermine-hold",
+    text: "He built our Shopify store and helped with our social media posts. Everything looks consistent now, and he explained things simply so I can manage the store myself.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Haider Ali",
+    jobtitle: "Simply Teen Skin · Sweden",
+    project: "simply-teen-skin",
+    text: "Husnain made our product pages clear and easy to trust, from the routine steps to the FAQ. He delivered what he promised and was easy to work with from start to finish.",
+    image: "",
+    social: "",
+    approved: false,
+  },
+  {
+    name: "Laurence",
+    jobtitle: "GLORY by Laurence · Sweden",
+    project: "glory-by-laurence",
+    text: "My store finally looks like the brand I had in my head. Husnain was careful with every detail, from the product pages to the reviews, and he always replied quickly.",
+    image: "",
+    social: "",
+    approved: false,
   },
 ];
 

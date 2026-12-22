@@ -3,11 +3,10 @@ import SkillsStrip from "@/components/home/SkillsStrip";
 import AboutPreview from "@/components/home/AboutPreview";
 import Services from "@/components/home/Services";
 import FeaturedWork from "@/components/home/FeaturedWork";
+import Testimonials from "@/components/home/Testimonials";
 import Faq from "@/components/home/Faq";
 
-/* Testimonials are left out until real client quotes exist — see
-   src/content/site.ts `testimonials`. Add <Testimonials /> back here
-   once they're filled in. */
+/* Testimonials only show quotes marked approved: true in src/content/site.ts */
 export default function Home() {
   return (
     <>
@@ -16,6 +15,7 @@ export default function Home() {
       <AboutPreview />
       <Services />
       <FeaturedWork />
+      <Testimonials />
       <Faq />
     </>
   );

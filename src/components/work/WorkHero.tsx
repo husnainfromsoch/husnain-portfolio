@@ -26,23 +26,19 @@ export default function WorkHero({
   const reduced = useReducedMotion();
   const words = workPage.heading.split(" ");
 
-  const rise = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { y: "105%" },
-          animate: { y: "0%" },
-          transition: { duration: 1, delay, ease },
-        };
+  /* Same starting styles on the server and in the browser (so the page
+     hydrates cleanly); with reduced motion the move simply takes 0s. */
+  const rise = (delay: number) => ({
+    initial: { y: "105%" },
+    animate: { y: "0%" },
+    transition: reduced ? { duration: 0 } : { duration: 1, delay, ease },
+  });
 
-  const fade = (delay: number) =>
-    reduced
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease },
-        };
+  const fade = (delay: number) => ({
+    initial: { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: reduced ? { duration: 0 } : { duration: 0.8, delay, ease },
+  });
 
   return (
     <section className="px-2.5 pt-2.5 sm:px-4 sm:pt-4">

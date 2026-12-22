@@ -142,10 +142,10 @@ export default function WorkExplorer({ projects }: { projects: Project[] }) {
       <AnimatePresence mode="wait">
         <motion.div
           key={`${view}-${active}`}
-          initial={reduced ? undefined : { opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={reduced ? undefined : { opacity: 0, y: -10 }}
-          transition={{ duration: 0.45, ease }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={reduced ? { duration: 0 } : { duration: 0.45, ease }}
           className="mt-12 sm:mt-16"
         >
           {filtered.length === 0 ? (
@@ -197,10 +197,10 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
 
   return (
     <motion.div
-      initial={reduced ? undefined : { opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.8, delay: (index % 2) * 0.1, ease }}
+      transition={reduced ? { duration: 0 } : { duration: 0.8, delay: (index % 2) * 0.1, ease }}
     >
       <Link href={`/work/${project.slug}`} className="group block">
         <div
@@ -251,17 +251,15 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
           </span>
 
           {/* Cursor bubble */}
-          {follow && (
-            <motion.span
-              aria-hidden="true"
-              style={{ left: sx, top: sy }}
-              animate={{ scale: hover ? 1 : 0, opacity: hover ? 1 : 0 }}
-              transition={{ duration: 0.35, ease }}
-              className="pointer-events-none absolute z-10 -ml-12 -mt-12 hidden size-24 items-center justify-center rounded-full bg-accent text-center text-[11px] font-bold uppercase leading-tight tracking-[0.12em] text-on-accent lg:flex"
-            >
-              {workPage.cardHover}
-            </motion.span>
-          )}
+          <motion.span
+            aria-hidden="true"
+            style={{ left: sx, top: sy }}
+            animate={{ scale: hover ? 1 : 0, opacity: hover ? 1 : 0 }}
+            transition={{ duration: 0.35, ease }}
+            className="pointer-events-none absolute z-10 -ml-12 -mt-12 hidden size-24 items-center justify-center rounded-full bg-accent text-center text-[11px] font-bold uppercase leading-tight tracking-[0.12em] text-on-accent lg:flex"
+          >
+            {workPage.cardHover}
+          </motion.span>
         </div>
 
         {/* Words */}
@@ -338,14 +336,14 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
         {projects.map((project, i) => (
           <motion.li
             key={project.slug}
-            initial={reduced ? undefined : { opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.04, ease }}
+            transition={reduced ? { duration: 0 } : { duration: 0.6, delay: i * 0.04, ease }}
           >
             <Link
               href={`/work/${project.slug}`}
               onPointerEnter={(e) => {
-                if (!isFinePointer(e)) return;
+                if (reduced || !isFinePointer(e)) return;
                 if (!hovered) {
                   const box = listRef.current?.getBoundingClientRect();
                   if (box) {
@@ -355,7 +353,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
                 }
                 setHovered(project);
               }}
-              className="group relative grid grid-cols-[64px_1fr_40px] items-center gap-4 overflow-hidden border-b border-line py-5 sm:gap-6 sm:py-7 lg:grid-cols-[72px_1.7fr_1fr_0.7fr_0.4fr_56px] lg:cursor-none"
+              className={`group relative grid grid-cols-[64px_1fr_40px] items-center gap-4 overflow-hidden border-b border-line py-5 sm:gap-6 sm:py-7 lg:grid-cols-[72px_1.7fr_1fr_0.7fr_0.4fr_56px] ${hovered ? "lg:cursor-none" : ""}`}
             >
               {/* Accent fill that rises on hover */}
               <span
@@ -406,40 +404,38 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
       </ul>
 
       {/* Floating preview that follows the cursor (desktop, motion allowed) */}
-      {!reduced && (
-        <motion.div
-          aria-hidden="true"
-          style={{ left: sx, top: sy }}
-          animate={{ scale: hovered ? 1 : 0.6, opacity: hovered ? 1 : 0 }}
-          transition={{ duration: 0.35, ease }}
-          className="pointer-events-none absolute z-20 -ml-[170px] -mt-[128px] hidden h-[256px] w-[340px] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_rgba(12,4,7,0.3)] lg:block"
-        >
-          <AnimatePresence initial={false}>
-            {hovered && (
-              <motion.div
-                key={hovered.slug}
-                initial={{ opacity: 0, scale: 1.12 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.45, ease }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={hovered.cover.src}
-                  alt=""
-                  fill
-                  sizes="340px"
-                  style={{ objectPosition: hovered.cover.position ?? "center" }}
-                  className="object-cover"
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <span className="absolute bottom-3 left-3 rounded-full bg-black px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-paper">
-            {workPage.cardHover}
-          </span>
-        </motion.div>
-      )}
+      <motion.div
+        aria-hidden="true"
+        style={{ left: sx, top: sy }}
+        animate={{ scale: hovered ? 1 : 0.6, opacity: hovered ? 1 : 0 }}
+        transition={{ duration: 0.35, ease }}
+        className="pointer-events-none absolute z-20 -ml-[170px] -mt-[128px] hidden h-[256px] w-[340px] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_rgba(12,4,7,0.3)] lg:block"
+      >
+        <AnimatePresence initial={false}>
+          {hovered && (
+            <motion.div
+              key={hovered.slug}
+              initial={{ opacity: 0, scale: 1.12 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease }}
+              className="absolute inset-0"
+            >
+              <Image
+                src={hovered.cover.src}
+                alt=""
+                fill
+                sizes="340px"
+                style={{ objectPosition: hovered.cover.position ?? "center" }}
+                className="object-cover"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <span className="absolute bottom-3 left-3 rounded-full bg-black px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-paper">
+          {workPage.cardHover}
+        </span>
+      </motion.div>
     </div>
   );
 }

@@ -3,10 +3,9 @@ import { FaInstagram, FaLinkedinIn, FaRegEnvelope, FaWhatsapp } from "react-icon
 import type { IconType } from "react-icons";
 import { footer, nav, site, socials } from "@/content/site";
 import { Logo } from "@/components/Navbar";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 import { Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
-import FooterHeadline from "@/components/FooterHeadline";
 
 /* Which logo to draw for each entry in `socials` (see src/content/site.ts) */
 const socialIcons: Record<string, IconType> = {
@@ -25,28 +24,8 @@ export default function Footer() {
        page instead of a separate strip floating at the bottom. */
     <footer className="mt-20 bg-black text-paper sm:mt-24">
       <Container className="py-8 sm:py-10">
-        {/* ---------- Closing call to action ---------- */}
-        <Reveal>
-          <div className="grid items-end gap-7 border-b border-paper/15 pb-8 md:grid-cols-[1.4fr_0.6fr] md:gap-12 md:pb-9">
-            <FooterHeadline text={footer.cta.heading} />
-
-            <div className="md:pb-2">
-              <p className="max-w-sm text-[15px] leading-relaxed text-paper/70">
-                {footer.cta.sub}
-              </p>
-              <Link
-                href={footer.cta.primaryCta.href}
-                className="group mt-6 inline-flex items-center gap-2 rounded-cta bg-accent px-7 py-3.5 text-sm font-semibold text-on-accent transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-paper hover:text-ink active:translate-y-0 active:scale-[0.98]"
-              >
-                {footer.cta.primaryCta.label}
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </Reveal>
-
         {/* ---------- Brand / pages / social ---------- */}
-        <div className="grid gap-10 pt-8 md:grid-cols-[1.3fr_0.7fr_1.2fr] md:gap-10 md:pt-9">
+        <div className="grid gap-10 pt-4 md:grid-cols-[1.3fr_0.7fr_1.2fr] md:gap-10 md:pt-6">
           <Reveal>
             <div className="text-paper">
               <Logo />
