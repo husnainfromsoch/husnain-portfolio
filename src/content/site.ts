@@ -397,6 +397,15 @@ export const workPage = {
   liveCta: "Visit the live site",
   closingCta: "Start a project like this",
   closingLabel: "The takeaway",
+  /* Chat card at the bottom of every case study page */
+  chatCta: {
+    headingStart: "Want a project",
+    headingAccent: "like this?",
+    primary: "Book a free call",
+    /* Shown when the project has no live site link */
+    secondaryFallback: "See all work",
+    photo: { src: "/images/husnain-removebg-preview.png", alt: "Husnain Ali" },
+  },
   processLabel: "How I worked on this",
   processHeading: "Same process, every time",
   processSub: "Every project runs the same three steps, so you always know what happens next.",

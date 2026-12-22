@@ -335,48 +335,6 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
         </section>
       )}
 
-      {/* ------------------------------ CLOSING ------------------------------
-          Minimal editorial block: small label + facts on the left,
-          the closing line in big type on the right. */}
-      <section className="border-t border-line py-20 sm:py-28">
-        <Container>
-          <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
-                <span className="size-2 rounded-full bg-accent" />
-                {workPage.closingLabel}
-              </p>
-              <p className="mt-3 text-sm text-muted">
-                {project.title} · {project.country} · {project.year}
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.035em] text-ink">
-                {project.closing}
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-                <Button href="/contact">{workPage.closingCta}</Button>
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-2 text-sm font-semibold text-ink"
-                  >
-                    <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent-text">
-                      {workPage.liveCta}
-                    </span>
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
-
       {/* ----------------------------- MORE WORK ----------------------------- */}
       <section className="border-t border-line py-16 sm:py-24">
         <Container>
@@ -426,6 +384,68 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
               </Reveal>
             ))}
           </ul>
+        </Container>
+      </section>
+      {/* ------------------------------ CHAT CTA ------------------------------
+          Round photo + one question + two buttons, closing every case study. */}
+      <section className="pb-4 pt-4 sm:pb-8">
+        <Container>
+          <Reveal>
+            <div className="relative overflow-hidden rounded-card border border-line bg-card shadow-[0_30px_60px_-30px_rgba(12,4,7,0.18)]">
+              {/* Faint dot grid */}
+              <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-ink opacity-[0.09]">
+                <defs>
+                  <pattern id="chat-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <circle cx="1.5" cy="1.5" r="1.2" fill="currentColor" />
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#chat-dots)" />
+              </svg>
+
+              <div className="relative flex flex-col items-center gap-8 px-6 py-12 text-center sm:px-12 sm:py-16 md:flex-row md:gap-12 md:text-left lg:px-20 lg:py-20">
+                <div className="relative size-40 shrink-0 overflow-hidden rounded-full border-[6px] border-card bg-accent-soft shadow-[0_18px_40px_-12px_rgba(12,4,7,0.3)] sm:size-48 lg:size-56">
+                  <Image
+                    src={workPage.chatCta.photo.src}
+                    alt={workPage.chatCta.photo.alt}
+                    fill
+                    sizes="224px"
+                    className="object-cover object-top pt-3"
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <h2 className="font-display text-[clamp(2.1rem,4.6vw,4rem)] font-bold leading-[1.02] tracking-[-0.045em] text-ink">
+                    {workPage.chatCta.headingStart}{" "}
+                    <span className="whitespace-nowrap text-accent">{workPage.chatCta.headingAccent}</span>
+                  </h2>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                    {project.closing}
+                  </p>
+
+                  <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+                    <Button href="/contact" variant="ink" className="px-8 py-4 text-base">
+                      {workPage.chatCta.primary}
+                    </Button>
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="group inline-flex items-center gap-2 rounded-cta border border-line bg-card px-8 py-4 text-base font-semibold text-ink shadow-sm transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
+                      >
+                        {workPage.liveCta}
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                    ) : (
+                      <Button href="/work" variant="outline" className="px-8 py-4 text-base">
+                        {workPage.chatCta.secondaryFallback}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </Container>
       </section>
     </>
