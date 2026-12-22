@@ -16,10 +16,14 @@ export default function SmoothScroll() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches || activeLenis) return;
 
+    /* lerp-based smoothing follows the wheel closely, so scrolling feels
+       fast and responsive instead of "floaty". Higher lerp = snappier.
+       wheelMultiplier > 1 moves the page a little further per wheel tick. */
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.16,
+      wheelMultiplier: 1.25,
       smoothWheel: true,
+      syncTouch: false, // phones keep their native (fastest) scrolling
     });
     activeLenis = lenis;
 

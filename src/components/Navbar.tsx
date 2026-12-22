@@ -114,7 +114,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled || open
-          ? "border-line bg-paper/90 shadow-[0_8px_24px_rgba(12,4,7,0.05)] backdrop-blur-md"
+          ? "border-line bg-paper shadow-[0_8px_24px_rgba(12,4,7,0.05)]"
           : "border-transparent bg-paper"
       }`}
     >
