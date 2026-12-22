@@ -4,7 +4,6 @@ import { workPage, site, services } from "@/content/site";
 import { Container } from "@/components/ui";
 import WorkHero from "@/components/work/WorkHero";
 import WorkExplorer from "@/components/work/WorkExplorer";
-import WorkTicker from "@/components/work/WorkTicker";
 
 export const metadata: Metadata = {
   title: `Work — ${site.brandFull}`,
@@ -37,8 +36,6 @@ export default function WorkPage() {
           <WorkExplorer projects={projects} />
         </Container>
       </section>
-
-      <WorkTicker />
     </>
   );
 }

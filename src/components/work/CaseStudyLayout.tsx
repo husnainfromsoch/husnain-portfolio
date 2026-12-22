@@ -335,17 +335,44 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
         </section>
       )}
 
-      {/* ------------------------------ CLOSING ------------------------------ */}
+      {/* ------------------------------ CLOSING ------------------------------
+          Minimal editorial block: small label + facts on the left,
+          the closing line in big type on the right. */}
       <section className="border-t border-line py-20 sm:py-28">
         <Container>
-          <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <Sparkle className="size-7 text-accent" />
-            <p className="mt-6 font-display text-[1.6rem] font-semibold leading-[1.35] tracking-[-0.025em] text-ink sm:text-[2.1rem]">
-              {project.closing}
-            </p>
-            <Button href="/contact" className="mt-9">
-              {workPage.closingCta}
-            </Button>
+          <Reveal className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
+                <span className="size-2 rounded-full bg-accent" />
+                {workPage.closingLabel}
+              </p>
+              <p className="mt-3 text-sm text-muted">
+                {project.title} · {project.country} · {project.year}
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <p className="font-display text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.2] tracking-[-0.035em] text-ink">
+                {project.closing}
+              </p>
+
+              <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
+                <Button href="/contact">{workPage.closingCta}</Button>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-ink"
+                  >
+                    <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent-text">
+                      {workPage.liveCta}
+                    </span>
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </a>
+                )}
+              </div>
+            </div>
           </Reveal>
         </Container>
       </section>

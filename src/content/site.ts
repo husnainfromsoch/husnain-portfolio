@@ -358,7 +358,7 @@ export const workSection = {
   eyebrow: "Selected work",
   heading: "Recent projects",
   sub: "Six projects that show the range, from a Pakistani hookah retailer to a blog that publishes itself.",
-  cta: { label: "See all 11 projects", href: "/work" },
+  cta: { label: "See all 10 projects", href: "/work" },
 };
 
 export const workPage = {
@@ -379,12 +379,6 @@ export const workPage = {
   projectsWord: "projects",
   cardHover: "View case",
   indexColumns: { no: "No.", project: "Project", service: "Service", country: "Country", year: "Year" },
-  /* Accent strip at the bottom of the work page */
-  ticker: {
-    text: "Your project could be next",
-    cta: "Book a free call",
-    href: "/contact",
-  },
   filterAll: "All work",
   filterLabel: "Filter case studies",
   empty: "No case studies in this category yet.",
@@ -402,6 +396,7 @@ export const workPage = {
   bookCta: "Book a free call",
   liveCta: "Visit the live site",
   closingCta: "Start a project like this",
+  closingLabel: "The takeaway",
   processLabel: "How I worked on this",
   processHeading: "Same process, every time",
   processSub: "Every project runs the same three steps, so you always know what happens next.",

@@ -8,7 +8,6 @@ import withUmair from "./with-umair";
 import socialCatalyst from "./social-catalyst";
 import soovita from "./soovita";
 import masalaMurten from "./masala-murten";
-import cycleTogether from "./cycle-together";
 import aiWithRiz from "./ai-with-riz";
 
 /* To add a new case study: create a file in this folder,
@@ -24,7 +23,6 @@ export const projects: Project[] = [
   socialCatalyst,
   withUmair,
   masalaMurten,
-  cycleTogether,
 ];
 
 export const featuredProjects = projects.filter((p) => p.featured);
