@@ -51,6 +51,13 @@ const project: Project = {
   ],
   images: [
     {
+      src: "/images/work/soovita-about.jpg",
+      alt: "Soovita about page: built only for restaurants and cafes like yours",
+      width: 2000,
+      height: 1173,
+      caption: "About page",
+    },
+    {
       src: "/images/work/soovita-problem.jpg",
       alt: "Problem section: your customers already picked where to eat",
       width: 2000,
@@ -65,25 +72,18 @@ const project: Project = {
       caption: "Services overview",
     },
     {
+      src: "/images/work/soovita-blog.jpg",
+      alt: "Soovita blog with guides for restaurant and cafe marketing in Tallinn",
+      width: 1651,
+      height: 1131,
+      caption: "Blog for venue owners",
+    },
+    {
       src: "/images/work/soovita-steps.jpg",
       alt: "Four-step process from audit to orders, with key numbers",
       width: 2000,
       height: 1667,
       caption: "Four steps, with key numbers",
-    },
-    {
-      src: "/images/work/soovita-reviews.jpg",
-      alt: "Reviews from venue owners",
-      width: 2000,
-      height: 931,
-      caption: "Reviews from venue owners",
-    },
-    {
-      src: "/images/work/soovita-delivery-full.jpg",
-      alt: "Delivery-Led and Full packages compared side by side",
-      width: 2000,
-      height: 1472,
-      caption: "Delivery-Led vs Full packages",
     },
   ],
 };
