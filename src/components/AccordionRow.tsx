@@ -44,7 +44,7 @@ export default function AccordionRow({
         {leading}
         <span className="flex-1">
           <span
-            className={`block font-display font-semibold leading-snug tracking-[-0.03em] transition-colors ${
+            className={`block font-display font-semibold leading-snug tracking-[-0.02em] transition-colors ${
               compact ? "text-base sm:text-lg" : "text-lg sm:text-2xl"
             } ${open ? "text-ink" : "text-ink/80 group-hover:text-ink"}`}
           >

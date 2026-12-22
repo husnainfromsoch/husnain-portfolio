@@ -214,7 +214,7 @@ export function FeatureCarousel({
                       transition={{ duration: 0.4, delay: 0.1 }}
                       className="flex flex-1 flex-col p-5 sm:p-6"
                     >
-                      <p className="font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl">
+                      <p className="font-display text-xl font-bold tracking-[-0.02em] sm:text-2xl">
                         {item.label}
                       </p>
                       <p className="mt-2 line-clamp-3 text-sm text-muted sm:text-base">

@@ -41,7 +41,7 @@ export default function ContactCta() {
             <WavePattern />
 
             <div className="relative mx-auto flex max-w-3xl flex-col items-center">
-              <h2 className="font-display text-[clamp(2.4rem,6.5vw,5.25rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+              <h2 className="font-display text-[clamp(1.9rem,4.4vw,3.4rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
                 <WordsReveal text={contactCta.heading} />
               </h2>
 

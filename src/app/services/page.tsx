@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { services, servicesSection, site } from "@/content/site";
-import { Button, Container, Heading } from "@/components/ui";
+import { services, servicesPage, servicesSection, site } from "@/content/site";
+import { Container, Heading } from "@/components/ui";
+import ChatCta from "@/components/ChatCta";
 import Reveal from "@/components/Reveal";
 import Faq from "@/components/home/Faq";
 import ServiceJumpNav from "@/components/services/ServiceJumpNav";
@@ -38,30 +39,13 @@ export default function ServicesPage() {
         <ServiceBlock key={service.slug} service={service} reversed={i % 2 === 1} />
       ))}
 
-      {/* --------------------------- PRICING NUDGE --------------------------- */}
-      <section className="py-16 sm:py-20">
-        <Container>
-          <Reveal>
-            <div className="group relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-card bg-ink px-6 py-10 text-paper transition-transform duration-500 hover:-translate-y-1 sm:flex-row sm:items-center sm:px-10 sm:py-12">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-accent/20 blur-2xl transition-transform duration-700 group-hover:scale-125"
-              />
-              <div className="relative">
-                <h2 className="font-display text-2xl font-bold tracking-[-0.03em] sm:text-3xl">
-                  Not sure which one you need?
-                </h2>
-                <p className="mt-2 max-w-md text-sm text-paper/75 sm:text-base">
-                  Book a free call and I'll tell you honestly what would help.
-                </p>
-              </div>
-              <Button href="/contact" variant="accent" className="relative shrink-0">
-                Book a free call
-              </Button>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      {/* ------------------------------ CHAT CTA ------------------------------ */}
+      <ChatCta
+        headingStart={servicesPage.chatCta.headingStart}
+        headingAccent={servicesPage.chatCta.headingAccent}
+        text={servicesPage.chatCta.text}
+        secondary={servicesPage.chatCta.secondary}
+      />
 
       <Faq />
     </>

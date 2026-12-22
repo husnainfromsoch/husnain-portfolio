@@ -78,7 +78,7 @@ export default function WorkHero({
 
           <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-14 xl:grid-cols-[1fr_auto] xl:items-end xl:gap-12">
           {/* Giant title */}
-          <h1 className="font-display text-[clamp(3.6rem,14.5vw,12rem)] font-bold leading-[0.86] tracking-[-0.065em] xl:text-[clamp(8rem,11.5vw,12rem)]">
+          <h1 className="font-display text-[clamp(2.75rem,10vw,6.5rem)] font-semibold leading-[1] tracking-[-0.02em] xl:text-[clamp(5.5rem,7vw,7rem)]">
             {words.map((word, i) => (
               <span key={word + i} className="block overflow-hidden pb-[0.06em]">
                 <motion.span {...rise(0.1 + i * 0.12)} className="inline-flex items-start">
@@ -110,7 +110,7 @@ export default function WorkHero({
                 >
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <span className="block font-display text-4xl font-bold leading-none tracking-[-0.05em] sm:text-6xl">
+                    <span className="block font-display text-4xl font-bold leading-none tracking-[-0.02em] sm:text-6xl">
                       {String(s.value).padStart(2, "0")}
                     </span>
                     <span className="mt-3 block text-xs font-medium uppercase tracking-[0.14em] text-paper/55">

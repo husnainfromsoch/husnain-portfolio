@@ -38,9 +38,9 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
 
-  /* Inter with optical sizing = Inter Display at large sizes */
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-inter);
+  /* Poppins everywhere (change the font in src/app/layout.tsx) */
+  --font-sans: var(--font-poppins);
+  --font-display: var(--font-poppins);
 
   /* Type scale (Design.md font.size.*) */
   --text-xs: 12px;
@@ -65,11 +65,10 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans), "Inter Display", system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
-  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
 

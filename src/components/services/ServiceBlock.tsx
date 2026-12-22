@@ -44,7 +44,7 @@ export default function ServiceBlock({
                 <span className="flex size-10 items-center justify-center rounded-full bg-accent text-on-accent transition-transform duration-500 group-hover/block:rotate-[12deg]">
                   <Icon className="size-5" />
                 </span>
-                <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-[1.05] tracking-[-0.03em]">
+                <h2 className="font-display text-[clamp(1.45rem,2.4vw,1.9rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                   {service.title}
                 </h2>
               </div>

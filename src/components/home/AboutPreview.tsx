@@ -10,7 +10,7 @@ export default function AboutPreview() {
       <Container>
         <ScrollRevealText
           text={about.statement}
-          className="mx-auto max-w-5xl text-center font-display text-[clamp(1.85rem,4.2vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.04em]"
+          className="mx-auto max-w-5xl text-center font-display text-[clamp(1.45rem,2.8vw,2.25rem)] font-semibold leading-[1.25] tracking-[-0.02em]"
         />
 
         <div className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
@@ -33,7 +33,7 @@ export default function AboutPreview() {
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="block font-display text-[clamp(2rem,4vw,3.25rem)] font-bold leading-none tracking-[-0.04em]">
+                    <span className="block font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.02em]">
                       {stat.value}
                     </span>
                     <span className="mt-3 block text-sm leading-snug text-muted sm:text-base">

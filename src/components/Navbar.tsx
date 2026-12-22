@@ -17,7 +17,7 @@ export function Logo() {
         <span className="absolute inset-0 rounded-full ring-1 ring-ink/10 transition-[ring] duration-300" />
       </span>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-bold tracking-[-0.04em]">
+        <span className="font-display text-[1.35rem] font-bold tracking-[-0.02em]">
           {site.brand}
         </span>
         <span className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] opacity-55">
@@ -167,7 +167,7 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-line py-4 font-display text-2xl font-bold tracking-[-0.03em]"
+                  className="flex items-center justify-between border-b border-line py-4 font-display text-2xl font-bold tracking-[-0.02em]"
                 >
                   {item.label}
                   <ArrowRight className="size-5 text-accent" />

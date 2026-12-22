@@ -38,7 +38,7 @@ export default function Stats() {
             >
               <dt className="sr-only">{stat.label}</dt>
               <dd>
-                <span className="block font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-bold leading-none tracking-[-0.04em] transition-colors duration-300 group-hover:text-accent-text">
+                <span className="block font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold leading-none tracking-[-0.02em] transition-colors duration-300 group-hover:text-accent-text">
                   <CountUp value={stat.value} />
                 </span>
                 <span className="mt-3 block text-sm leading-snug text-muted sm:text-base">

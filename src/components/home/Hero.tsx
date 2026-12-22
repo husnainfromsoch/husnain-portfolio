@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
           {/* ---------------------------- Left: words --------------------------- */}
           <Reveal>
-            <h1 className="font-display text-[clamp(2.9rem,7.4vw,5.6rem)] font-bold leading-[0.95] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(2.2rem,4.8vw,3.6rem)] font-semibold leading-[1.1] tracking-[-0.02em]">
               <LinesReveal
                 lines={hero.headline.map((line, i) =>
                   i === lastLine && line.endsWith(hero.highlight) ? (

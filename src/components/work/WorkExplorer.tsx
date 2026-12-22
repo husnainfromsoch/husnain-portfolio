@@ -267,7 +267,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
         {/* Words */}
         <div className="mt-6 flex items-start justify-between gap-6">
           <div className="min-w-0">
-            <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.4rem)] font-bold leading-none tracking-[-0.045em]">
+            <h3 className="font-display text-[clamp(1.35rem,2vw,1.9rem)] font-semibold leading-none tracking-[-0.02em]">
               <span className="relative inline-block">
                 {project.title}
                 <span className="absolute -bottom-1 left-0 h-[3px] w-full origin-left scale-x-0 rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" />
@@ -379,7 +379,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
               </span>
 
               <span className="relative min-w-0">
-                <span className="block text-balance font-display text-[clamp(1.5rem,3.6vw,3.1rem)] font-bold leading-[1] tracking-[-0.05em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 lg:group-hover:translate-x-4">
+                <span className="block text-balance font-display text-[clamp(1.3rem,2.6vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.02em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 lg:group-hover:translate-x-4">
                   {project.title}
                 </span>
                 <span className="mt-1.5 block text-xs text-muted transition-colors group-hover:text-on-accent/75 lg:hidden">

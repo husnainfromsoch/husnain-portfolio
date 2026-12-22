@@ -20,7 +20,7 @@ export default function FooterHeadline({ text }: { text: string }) {
   const spotlight = useMotionTemplate`radial-gradient(260px circle at ${x}px ${y}px, var(--accent) 0%, var(--accent) 22%, transparent 72%)`;
 
   const headingClass =
-    "max-w-[16ch] font-display text-[clamp(1.95rem,4.6vw,3.6rem)] font-bold leading-[1.03] tracking-[-0.045em]";
+    "max-w-[16ch] font-display text-[clamp(1.6rem,3.2vw,2.5rem)] font-semibold leading-[1.12] tracking-[-0.02em]";
 
   if (reduced) {
     return <h2 className={headingClass}>{text}</h2>;

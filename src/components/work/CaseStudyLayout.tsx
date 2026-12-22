@@ -12,6 +12,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
 import CaseGallery from "@/components/work/CaseGallery";
+import ChatCta from "@/components/ChatCta";
 
 /** "https://www.site.com/" -> "site.com" */
 function domainOf(url: string) {
@@ -35,7 +36,7 @@ function StoryPart({ n, title, children }: { n: string; title: string; children:
         <span className="font-display text-sm font-bold text-accent-text">{n}</span>
         <span className="h-px w-8 bg-accent" aria-hidden="true" />
       </div>
-      <h2 className="mt-3 font-display text-[1.7rem] font-bold leading-tight tracking-[-0.03em] sm:text-[2rem]">
+      <h2 className="mt-3 font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2rem]">
         {title}
       </h2>
       <div className="mt-6">{children}</div>
@@ -79,7 +80,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                 {project.title} · {project.country} · {project.year}
               </p>
 
-              <h1 className="mt-3 font-display text-[clamp(2rem,3.4vw,3rem)] font-bold leading-[1.06] tracking-[-0.035em]">
+              <h1 className="mt-3 font-display text-[clamp(1.7rem,2.6vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 {project.headline ?? project.title}
               </h1>
 
@@ -91,7 +92,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                   <div key={s.label} className="flex items-baseline gap-5 border-b border-line py-3.5">
                     <dt className="sr-only">{s.label}</dt>
                     <dd className="contents">
-                      <span className="min-w-[3rem] font-display text-2xl font-bold leading-none tracking-[-0.03em] text-accent-text">
+                      <span className="min-w-[3rem] font-display text-2xl font-bold leading-none tracking-[-0.02em] text-accent-text">
                         <CountUp value={s.value} />
                       </span>
                       <span className="text-sm text-ink/75 sm:text-base">{s.label}</span>
@@ -245,7 +246,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
           <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">{workPage.processLabel}</p>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+              <h2 className="mt-3 font-display text-[clamp(1.55rem,2.6vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 {workPage.processHeading}
               </h2>
             </div>
@@ -283,7 +284,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">
                   {workPage.galleryLabel}
                 </p>
-                <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+                <h2 className="mt-3 font-display text-[clamp(1.55rem,2.6vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                   {workPage.galleryHeading}
                 </h2>
               </div>
@@ -300,66 +301,17 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
 
       {/* ------------------------------ CHAT CTA ------------------------------
           Round photo + one question + two buttons, sits just above Other projects. */}
-      <section className="border-t border-line py-10 sm:py-14">
-        <Container>
-          <Reveal>
-            <div className="relative overflow-hidden rounded-card border border-line bg-card shadow-[0_30px_60px_-30px_rgba(12,4,7,0.18)]">
-              {/* Faint dot grid */}
-              <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-ink opacity-[0.09]">
-                <defs>
-                  <pattern id="chat-dots" width="22" height="22" patternUnits="userSpaceOnUse">
-                    <circle cx="1.5" cy="1.5" r="1.2" fill="currentColor" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#chat-dots)" />
-              </svg>
-
-              <div className="relative flex flex-col items-center gap-6 px-6 py-8 text-center sm:px-10 sm:py-10 md:flex-row md:gap-10 md:text-left lg:px-14 lg:py-11">
-                <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft shadow-[0_14px_30px_-12px_rgba(12,4,7,0.3)] sm:size-32 lg:size-36">
-                  <Image
-                    src={workPage.chatCta.photo.src}
-                    alt={workPage.chatCta.photo.alt}
-                    fill
-                    sizes="144px"
-                    className="object-cover object-top pt-2"
-                  />
-                </div>
-
-                <div className="min-w-0">
-                  <h2 className="font-display text-[clamp(1.75rem,3.4vw,2.9rem)] font-bold leading-[1.05] tracking-[-0.045em] text-ink">
-                    {workPage.chatCta.headingStart}{" "}
-                    <span className="whitespace-nowrap text-accent">{workPage.chatCta.headingAccent}</span>
-                  </h2>
-                  <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
-                    {project.closing}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                    <Button href="/contact" variant="ink">
-                      {workPage.chatCta.primary}
-                    </Button>
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        className="group inline-flex items-center gap-2 rounded-cta border border-line bg-card px-7 py-3.5 text-sm font-semibold text-ink shadow-sm transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
-                      >
-                        {workPage.liveCta}
-                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                      </a>
-                    ) : (
-                      <Button href="/work" variant="outline">
-                        {workPage.chatCta.secondaryFallback}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </section>
+      <ChatCta
+        className="border-t border-line"
+        headingStart={workPage.chatCta.headingStart}
+        headingAccent={workPage.chatCta.headingAccent}
+        text={project.closing}
+        secondary={
+          project.liveUrl
+            ? { label: workPage.liveCta, href: project.liveUrl, external: true }
+            : { label: workPage.chatCta.secondaryFallback, href: "/work" }
+        }
+      />
 
       {/* ----------------------------- MORE WORK ----------------------------- */}
       <section className="border-t border-line py-16 sm:py-24">
@@ -367,7 +319,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-text">{workPage.moreLabel}</p>
-              <h2 className="mt-3 font-display text-[clamp(1.9rem,3.6vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+              <h2 className="mt-3 font-display text-[clamp(1.55rem,2.6vw,2.1rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
                 {workPage.moreHeading}
               </h2>
             </div>

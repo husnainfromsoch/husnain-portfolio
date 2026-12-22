@@ -13,7 +13,7 @@ export default function AboutHero() {
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <Reveal>
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.045em]">
+            <h1 className="font-display text-[clamp(2rem,4.2vw,3.2rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
               <WordsReveal text={hero.heading} />
             </h1>
             <p className="mt-7 max-w-[34rem] text-base leading-relaxed text-ink/75 sm:text-lg">
