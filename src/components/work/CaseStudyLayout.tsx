@@ -8,7 +8,7 @@ import { projects } from "@/content/projects";
 import { primaryService, projectStats } from "@/content/projects/stats";
 import { workPage } from "@/content/site";
 import { Button, Container, Eyebrow } from "@/components/ui";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Sparkle } from "@/components/icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
 import CaseGallery from "@/components/work/CaseGallery";
@@ -43,38 +43,6 @@ function StoryPart({ n, title, children }: { n: string; title: string; children:
   );
 }
 
-/* One copy of the marquee row; rendered twice for a seamless loop */
-function TagRow({ items, hidden }: { items: string[]; hidden?: boolean }) {
-  return (
-    <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {items.map((item, i) => (
-        <li key={`${item}-${i}`} className="flex items-center">
-          <span className="whitespace-nowrap px-6 font-display text-2xl font-bold tracking-[-0.03em] text-paper sm:px-9 sm:text-4xl">
-            {item}
-          </span>
-          <Sparkle className="size-5 shrink-0 text-accent sm:size-6" />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* Dark strip of services and tools scrolling sideways */
-function TagMarquee({ items }: { items: string[] }) {
-  const row = [...items, ...items, ...items];
-  return (
-    <div className="flex overflow-hidden bg-ink py-6 sm:py-8">
-      <div
-        className="animate-marquee flex min-w-max"
-        style={{ "--marquee-duration": "40s" } as React.CSSProperties}
-      >
-        <TagRow items={row} />
-        <TagRow items={row} hidden />
-      </div>
-    </div>
-  );
-}
-
 export default function CaseStudyLayout({ project }: { project: Project; next?: Project }) {
   // Four other projects, continuing from this one in the Work order
   const at = projects.findIndex((p) => p.slug === project.slug);
@@ -86,7 +54,6 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
   const heroShots = project.hero ?? project.images.slice(0, 2);
   const gallery = project.hero ? project.images : project.images.slice(2);
   const stats = projectStats(project);
-  const tags = [...project.serviceLabel.split(",").map((s) => s.trim()), ...project.stack];
 
   return (
     <>
@@ -172,8 +139,6 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
           </div>
         </Container>
       </section>
-
-      <TagMarquee items={tags} />
 
       {/* ------------------------------- STORY ------------------------------- */}
       <section className="py-16 sm:py-24">
