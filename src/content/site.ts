@@ -363,8 +363,28 @@ export const workSection = {
 
 export const workPage = {
   eyebrow: "Case studies",
-  heading: "Work",
+  heading: "Selected work",
   sub: "Every project here is live. Click through to see the site, what I built and why.",
+  /* Work page hero — the numbers are counted from the project files automatically */
+  heroKicker: "Portfolio index",
+  statProjects: "Live projects",
+  statCountries: "Countries",
+  statServices: "Services",
+  scrollHint: "Scroll to explore",
+  /* Toolbar above the projects */
+  viewLabel: "Change layout",
+  viewGrid: "Grid",
+  viewIndex: "Index",
+  showing: "Showing",
+  projectsWord: "projects",
+  cardHover: "View case",
+  indexColumns: { no: "No.", project: "Project", service: "Service", country: "Country", year: "Year" },
+  /* Accent strip at the bottom of the work page */
+  ticker: {
+    text: "Your project could be next",
+    cta: "Book a free call",
+    href: "/contact",
+  },
   filterAll: "All work",
   filterLabel: "Filter case studies",
   empty: "No case studies in this category yet.",
