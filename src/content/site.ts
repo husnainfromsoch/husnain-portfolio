@@ -78,6 +78,14 @@ export const hero = {
     label: "Live projects",
     /* Not a star rating — a true line, since no verified rating exists yet */
     rating: "Sweden · Estonia · Switzerland · UK · Pakistan",
+    /* Small round thumbnails next to the line. Swap any of these for a
+       client logo later: just change the src. */
+    thumbs: [
+      { src: "/images/work/covers/glory-by-laurence-site.jpg" },
+      { src: "/images/work/covers/masala-murten-site.jpg" },
+      { src: "/images/work/covers/soovita-site.jpg" },
+      { src: "/images/work/covers/soch-site.jpg" },
+    ],
   },
   /* Big photo of you on the right */
   portrait: {

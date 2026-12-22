@@ -3,10 +3,7 @@ import { Button, Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import { LinesReveal } from "@/components/TextReveal";
 import HeroMotion from "@/components/home/HeroMotion";
-
-/* One mark per live project, standing in for a logo until real client
-   logos are cleared for use (see content-master.md.docx, section 10). */
-const projectMarks = ["bg-ink", "bg-accent", "bg-muted", "bg-accent-soft"];
+import Image from "next/image";
 
 /* Where each small preview card floats over the portrait */
 const previewPlacement = [
@@ -52,11 +49,19 @@ export default function Hero() {
             {/* Social proof card, like the reference */}
             <div className="mt-10 inline-flex items-center gap-4 rounded-btn border border-line bg-card/60 py-3 pl-3 pr-6">
               <div className="flex -space-x-3" aria-hidden="true">
-                {projectMarks.map((c) => (
+                {hero.socialProof.thumbs.map((t) => (
                   <span
-                    key={c}
-                    className={`size-11 rounded-full border-[3px] border-paper ${c}`}
-                  />
+                    key={t.src}
+                    className="relative size-11 overflow-hidden rounded-full border-[3px] border-paper bg-card"
+                  >
+                    <Image
+                      src={t.src}
+                      alt=""
+                      fill
+                      sizes="44px"
+                      className="object-cover object-top"
+                    />
+                  </span>
                 ))}
               </div>
               <div className="text-sm leading-tight">
