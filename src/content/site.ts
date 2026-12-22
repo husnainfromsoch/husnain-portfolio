@@ -361,6 +361,16 @@ export const servicesSection = {
   playLabel: "Play the slideshow",
 };
 
+/* Services page: chat card under the service blocks (same card as the case studies) */
+export const servicesPage = {
+  chatCta: {
+    headingStart: "Not sure which one",
+    headingAccent: "you need?",
+    text: "Book a free call and I'll tell you honestly what would help.",
+    secondary: { label: "See my work", href: "/work" },
+  },
+};
+
 /* ------------------------------ CASE STUDIES ----------------------------- */
 export const workSection = {
   eyebrow: "Selected work",
