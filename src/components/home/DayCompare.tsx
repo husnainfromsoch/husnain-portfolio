@@ -84,7 +84,7 @@ export default function DayCompare() {
           </ol>
         </div>
 
-        {/* ------------------ The 09:10 row as a real workflow ------------------ */}
+        {/* ------------------ The 02:14 row as a real workflow ------------------ */}
         <div className="mt-16 grid items-center gap-10 sm:mt-24 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
           <Reveal>
             <div className="aspect-[3/2] overflow-hidden rounded-[24px] bg-black sm:rounded-card">

@@ -70,10 +70,10 @@ export const hero = {
   availability: site.availability,
   /* Each item is one line of the big heading. The `highlight` words at the end
      of the last line are drawn like selected text on a screen. */
-  headline: ["Your business", "has outgrown"],
-  highlight: "copy-paste.",
+  headline: ["Your business,", "running while"],
+  highlight: "you sleep.",
   intro:
-    "You're good at what you sell. But orders still get typed into a sheet, follow-ups wait until evening, and the website isn't one you're proud to share. I build the store or site your customers see, and the automation that does the typing behind it.",
+    "Leads answered. Tasks assigned. Clients onboarded. Reports ready by morning. I build the automations that run your daily operations, and the store or website your customers see, so the work keeps moving after you've closed the laptop.",
   primaryCta: { label: "Book a free call", href: "/contact" },
   secondaryCta: { label: "See my work", href: "/work" },
   /* Small line under the buttons */
@@ -127,20 +127,20 @@ export const about = {
     poster: "/videos/about-placeholder-poster.jpg",
     label: "[TODO: describe your video] Placeholder stock clip of hands typing on a laptop",
   },
-  /* Animated n8n workflow shown on the home page under the "Tuesday" comparison.
+  /* Animated n8n workflow (the 02:14 lead) shown on the home page under the "Tuesday" comparison.
      Change the words on each box here. */
   automation: {
-    title: "New order workflow",
+    title: "New lead workflow",
     status: "Active",
-    footer: "Runs on its own, every single order",
+    footer: "02:14. Nobody is at a desk.",
     label:
-      "Animation of an n8n automation: a new Shopify order is prepared by n8n, then added to Google Sheets, confirmed by email and posted to Slack",
-    trigger: { title: "New order", app: "Shopify", badge: "S" },
-    process: { title: "Prepare data", app: "n8n", badge: "n8n" },
+      "Animation of an n8n automation: a new lead from a website form is sorted by n8n, then answered by email, saved in the CRM and shared with the team on Slack",
+    trigger: { title: "New lead", app: "Website form", badge: "W" },
+    process: { title: "Sort the lead", app: "n8n", badge: "n8n" },
     outputs: [
-      { title: "Add to sheet", app: "Google Sheets", badge: "G" },
-      { title: "Send confirmation", app: "Gmail", badge: "@" },
-      { title: "Notify team", app: "Slack", badge: "#" },
+      { title: "Reply to lead", app: "Gmail", badge: "@" },
+      { title: "Update the CRM", app: "GoHighLevel", badge: "G" },
+      { title: "Brief the team", app: "Slack", badge: "#" },
     ],
   },
   image: {
@@ -158,7 +158,7 @@ export const about = {
 /* This paragraph fills in word by word as you scroll */
 export const secondJob = {
   statement:
-    "You started a business to sell something you're good at. Somewhere along the way you also became the person who copies orders, chases replies and fixes the website. I take that second job off you.",
+    "You started a business to do what you're good at. Somewhere along the way you became the system that runs it: chasing leads, handing out tasks, updating clients, building the same report every week. I build systems that take that job off you, day and night.",
   /* Handwritten note with an arrow, beside the paragraph */
   note: "sound familiar?",
 };
@@ -167,39 +167,39 @@ export const secondJob = {
 /* An example day, not a client's results. Add or remove rows freely. */
 export const dayCompare = {
   heading: "The same Tuesday, twice",
-  sub: "An example day in a small online business. First with everything done by hand, then with the right things built.",
+  sub: "An example day in a small business. First with you holding everything together, then with the operations automated.",
   beforeLabel: "By hand",
   afterLabel: "Once it's built",
   rows: [
     {
-      time: "09:10",
-      event: "An order comes in",
-      before: "You copy it into a sheet, then write the confirmation yourself.",
-      after: "The sheet is filled in and the confirmation is sent. You pack the box.",
+      time: "02:14",
+      event: "A lead writes to you at night",
+      before: "You see it at breakfast. By then they've messaged someone else too.",
+      after: "They get a reply straight away and a link to book a call. You're asleep.",
     },
     {
-      time: "11:30",
-      event: "Someone opens your store on their phone",
-      before: "They pinch, zoom, can't find the size guide and leave.",
-      after: "They find the product, get their questions answered and can check out.",
+      time: "09:00",
+      event: "The team starts work",
+      before: "You ask who's doing what, then hand out the tasks yourself.",
+      after: "Every task is already assigned, with the details attached.",
     },
     {
-      time: "15:00",
-      event: "A lead fills in your form",
-      before: "It sits in your inbox until somebody remembers it.",
-      after: "It's saved in your CRM and the first follow-up has already gone out.",
+      time: "14:30",
+      event: "A new client says yes",
+      before: "Welcome email, folder, invoice, project setup. There goes the afternoon.",
+      after: "All of it is set up in the background. You just say hello.",
     },
     {
-      time: "20:45",
-      event: "Your social feed needs a post",
-      before: "You're on the sofa, trying to think of something to say.",
-      after: "It went out this morning. The month was planned in advance.",
+      time: "18:00",
+      event: "You want to know how today went",
+      before: "You open five tabs and build the report by hand.",
+      after: "The summary is in your inbox, with what needs you at the top.",
     },
   ],
   /* Text next to the animated workflow */
   flow: {
-    heading: "This is 09:10, running on its own",
-    text: "One order arrives. The sheet, the customer email and the team message all happen without anyone touching them. I build workflows like this in n8n and connect them to the tools you already use.",
+    heading: "This is 02:14, while you're asleep",
+    text: "A lead comes in. It gets a reply, a place in your CRM and a note to your team before anyone is awake. Leads are only one part. Onboarding, task routing, invoicing, reporting and content can run the same way, built in n8n around the tools you already use.",
     cta: { label: "How automation works", href: "/services#automation" },
   },
 };
@@ -227,10 +227,10 @@ export const nextSteps = {
   /* Words inside the small animated pictures, one per step (an example, not a real client) */
   visuals: {
     chat: [
-      { from: "you", text: "Orders take up my whole morning." },
-      { from: "me", text: "Show me how you handle one." },
-      { from: "you", text: "I copy each one into a sheet." },
-      { from: "me", text: "That part can run on its own." },
+      { from: "you", text: "Everything here runs through me." },
+      { from: "me", text: "Walk me through a normal day." },
+      { from: "you", text: "Leads, tasks, invoices, reports." },
+      { from: "me", text: "Most of that can run without you." },
     ],
     plan: {
       title: "Your plan",
@@ -253,9 +253,9 @@ export const nextSteps = {
 
 /* Chat card that closes the home page */
 export const homeChatCta = {
-  headingStart: "What would you stop",
-  headingAccent: "doing by hand?",
-  text: "Bring me the task you're tired of, or the website you avoid sending people to. I'll tell you honestly whether a store, a site, an automation or none of them is the right fix.",
+  headingStart: "What should run",
+  headingAccent: "without you?",
+  text: "Bring me the part of your business that stops when you do, or the website you avoid sending people to. I'll tell you honestly whether a store, a site, an automation or none of them is the right fix.",
   secondary: { label: "See my work", href: "/work" },
 };
 
@@ -266,12 +266,12 @@ export const aboutPage = {
   hero: {
     greeting: "Hi, I'm Husnain.",
     /* The `highlight` words get a soft marker underline inside `line` */
-    line: "I'm a web and automation builder for small businesses doing too much by hand.",
+    line: "I'm a web and automation builder for owners whose business stops when they do.",
     highlight: "web and automation builder",
     small:
       "Operations analyst by background. Shopify stores, websites and n8n automation for clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
     intro:
-      "I'm Husnain, a web and automation builder. I build Shopify stores, websites and n8n automations for small businesses doing too much by hand.",
+      "I'm Husnain, a web and automation builder. I build n8n automations that run daily operations, plus Shopify stores and websites, for small businesses.",
     portrait: {
       src: "/images/about/My story-section right side image.jpg",
       alt: "Husnain Ali working on a laptop at his desk",
@@ -432,24 +432,25 @@ export const services = [
     icon: "automation",
     title: "Business Automation",
     short:
-      "n8n workflows that take over lead follow-up, order confirmation, task routing and content publishing.",
-    tags: ["WhatsApp", "Lead follow-up", "Content pipelines"],
+      "Your daily operations running on their own, day and night: leads, onboarding, tasks, invoices, reports and content.",
+    tags: ["Operations", "Lead follow-up", "AI workflows"],
     thumbnail: {
       src: "/images/services/automation-dashboard.jpg",
       alt: "Laptop and phone on a desk showing the same live business dashboard",
     },
     description:
-      "If someone on your team copies data, sends the same reply or chases the same follow-up every day, that work can run on its own. I build n8n workflows that take it over and connect the tools you already use.",
+      "Most small businesses stop when the owner does. I look at how yours runs from first enquiry to final invoice, find the steps that repeat, and build n8n workflows that carry them. Your tools talk to each other, the routine work gets done at any hour, and your team steps in where a person is really needed.",
     includes: [
-      "A map of the manual steps worth automating first",
-      "n8n workflows built, tested and connected to your tools",
-      "WhatsApp, email and lead follow-up automation",
-      "AI steps where they help: drafting, summarising, creating visuals",
-      "Team task routing and internal notifications",
-      "Handover so you know what each workflow does",
+      "A map of your operations, with the steps worth automating first",
+      "Lead capture, replies and follow-up by email and WhatsApp",
+      "Client onboarding, order updates and invoicing steps",
+      "Task creation, routing and team notifications",
+      "Reports and summaries sent to you on a schedule",
+      "AI steps where they help: sorting, drafting, summarising, publishing content",
+      "Testing, alerts if a step fails, and a handover so you know what each workflow does",
     ],
     forWho:
-      "Best for online stores answering the same customer questions, and teams chasing leads or publishing content by hand.",
+      "Best for owners who are the bottleneck in their own business, and small teams that spend their day on follow-ups, updates and admin.",
   },
   {
     slug: "claude-code",
@@ -504,8 +505,8 @@ export const services = [
 
 /* Heading above the services carousel on the home page */
 export const homeServices = {
-  heading: "What your customers see, and what keeps it running",
-  sub: "Stores, websites and social posts on the front. Automation and Claude Code at the back. Start with whichever one is costing you the most, and add the rest only if you need it.",
+  heading: "What your customers see, and what runs behind it",
+  sub: "Stores, websites and social posts on the front. Automation and Claude Code running the operations at the back. Start with whichever one is costing you the most, and add the rest only if you need it.",
 };
 
 export const servicesSection = {
@@ -720,6 +721,14 @@ export const faqSection = {
 
 export const faqs = [
   {
+    q: "What can you actually automate?",
+    a: "Most work that follows the same steps each time: lead replies, onboarding, task assignment, invoicing steps, reports, order updates and content. For Soch, an agency in Tallinn, I built n8n systems that handle leads, emails, team tasks and the blog.",
+  },
+  {
+    q: "Do I have to change the tools I use?",
+    a: "Usually not. I connect the tools you already have, like your inbox, CRM, WhatsApp, calendar and task board. If one of them can't be connected, I'll tell you before we start.",
+  },
+  {
     q: "Which platforms do you work with?",
     a: "Shopify for online stores. Next.js (built with Claude Code), WordPress, Webflow and GoHighLevel for websites. n8n for automation.",
   },
@@ -748,7 +757,7 @@ export const faqs = [
 /* ------------------------------- CONTACT CTA ----------------------------- */
 export const contactCta = {
   eyebrow: "Let's talk",
-  heading: "Tired of doing it by hand?",
+  heading: "Ready for a business that runs without you watching it?",
   sub: "Tell me what's slowing your business down. I'll tell you honestly whether a new site, an automation or neither is the right fix.",
   primaryCta: { label: "Book a free call", href: "/contact" },
   secondaryCta: { label: "See my work", href: "/work" },
@@ -807,12 +816,12 @@ export const contactPage = {
 export const footer = {
   /* Closing call to action that sits at the top of the footer block */
   cta: {
-    heading: "Let's fix what's slowing you down.",
+    heading: "Let's build the part that runs without you.",
     sub: "Tell me what's taking up too much of your week. I'll tell you honestly whether a new site, a workflow, or neither is the right fix.",
     primaryCta: { label: "Book a free call", href: "/contact" },
   },
   tagline:
-    "I'm Husnain, an operations analyst who builds. I make Shopify stores, websites and n8n automations for businesses that are tired of doing things by hand. I work remotely from Lahore with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
+    "I'm Husnain, an operations analyst who builds. I build the automations that run your daily operations, and the stores and websites your customers see. I work remotely from Lahore with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
   socialsHeading: "Say hello",
   sitemapHeading: "Pages",
   copyright: `© ${site.year} ${site.name}`,

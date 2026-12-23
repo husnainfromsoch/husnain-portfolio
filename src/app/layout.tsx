@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: `%s — ${site.brandFull}`,
   },
   description:
-    "I build Shopify stores, websites and n8n automations for small businesses doing too much by hand. Live work for clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
+    "Your business, running while you sleep. I build n8n automations that run daily operations, plus Shopify stores and websites. Live work for clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
