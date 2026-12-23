@@ -15,7 +15,7 @@ export default function AboutPreview() {
                 alt={about.photo.alt}
                 fill
                 sizes="(max-width: 1024px) 90vw, 540px"
-                className="object-cover object-[54%_center]"
+                className="object-cover"
               />
             </div>
           </Reveal>
