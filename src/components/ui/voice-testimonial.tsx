@@ -6,7 +6,7 @@ import { getProject } from "@/content/projects";
 import { primaryService } from "@/content/projects/stats";
 
 export interface VoiceTestimonialItem {
-  /** Client photo in /public, e.g. "/images/testimonials/anna.jpg". Initial is shown if empty. */
+  /** Client photo in /public, e.g. "/images/testimonials/anna.jpg". Only the name is shown if empty. */
   image?: string;
   name: string;
   jobtitle: string;
@@ -28,7 +28,7 @@ type Tone = (typeof tones)[number];
 
 const toneStyles: Record<
   Tone,
-  { card: string; quote: string; pill: string; sub: string; rule: string; avatar: string }
+  { card: string; quote: string; pill: string; sub: string; rule: string }
 > = {
   light: {
     card: "bg-card text-ink border border-line",
@@ -36,7 +36,6 @@ const toneStyles: Record<
     pill: "border-line text-ink/70",
     sub: "text-muted",
     rule: "border-line",
-    avatar: "bg-accent text-on-accent",
   },
   dark: {
     card: "bg-black text-paper border border-black",
@@ -44,7 +43,6 @@ const toneStyles: Record<
     pill: "border-paper/20 text-paper/75",
     sub: "text-paper/60",
     rule: "border-paper/15",
-    avatar: "bg-accent text-on-accent",
   },
   accent: {
     card: "bg-accent text-on-accent border border-accent",
@@ -52,7 +50,6 @@ const toneStyles: Record<
     pill: "border-ink/25 text-ink/80",
     sub: "text-ink/70",
     rule: "border-ink/20",
-    avatar: "bg-ink text-paper",
   },
 };
 
@@ -95,7 +92,7 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
 
       {/* Who said it + the project it's about */}
       <div className={`mt-7 flex items-center gap-3 border-t pt-5 ${s.rule}`}>
-        {t.image ? (
+        {t.image && (
           <Image
             src={t.image}
             alt={t.name}
@@ -104,13 +101,6 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
             sizes="44px"
             className="size-11 shrink-0 rounded-full object-cover"
           />
-        ) : (
-          <span
-            aria-hidden="true"
-            className={`flex size-11 shrink-0 items-center justify-center rounded-full font-display text-base font-bold ${s.avatar}`}
-          >
-            {t.name.replace(/[^A-Za-z]/g, "").charAt(0) || "•"}
-          </span>
         )}
 
         <div className="min-w-0 flex-1">
@@ -128,24 +118,25 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
               </a>
             )}
           </p>
-          <p className={`truncate text-xs sm:text-[13px] ${s.sub}`}>
-            {company}
-            {country && <> · {country}</>}
+          <p className={`mt-0.5 text-xs leading-snug sm:text-[13px] ${s.sub}`}>
+            <span className="block">{company}</span>
+            {country && <span className="block">{country}</span>}
           </p>
         </div>
 
+        {/* Landscape, so the top of the site shows at full width instead of a cropped square */}
         {project && (
           <Link
             href={`/work/${project.slug}`}
             aria-label={`See the ${project.title} project`}
-            className="group relative size-12 shrink-0 overflow-hidden rounded-xl"
+            className="group relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg ring-1 ring-black/10"
           >
             <Image
-              src={project.cover.src}
+              src={project.brand?.shot ?? project.cover.src}
               alt=""
               fill
-              sizes="48px"
-              className="object-cover object-top transition-transform duration-300 group-hover:scale-110"
+              sizes="192px"
+              className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
             />
             <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-paper opacity-0 transition-opacity group-hover:opacity-100">
               <ArrowUpRight className="size-4" />

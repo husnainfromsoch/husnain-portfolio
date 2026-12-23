@@ -626,7 +626,7 @@ export const testimonialsSection = {
      3. Set `approved: true`.
    Only approved quotes show on the live site. All of them show while you
    preview locally (npm run dev), so you can see the design.
-   - image:  photo in public/images/testimonials/ (leave "" to show their initial)
+   - image:  photo in public/images/testimonials/ (leave "" to show just their name)
    - project: the case study slug (file name in src/content/projects/), used for the
      service tag and the small project thumbnail that links to it
    - social: their LinkedIn link (leave "" to hide the icon) */
