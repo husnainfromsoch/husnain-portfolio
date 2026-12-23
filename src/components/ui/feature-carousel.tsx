@@ -87,7 +87,7 @@ export function FeatureCarousel({
 
   return (
     <div
-      className="relative flex min-h-[600px] flex-col overflow-hidden rounded-card border border-line lg:aspect-[16/9] lg:flex-row"
+      className="relative flex min-h-[600px] flex-col overflow-hidden rounded-card border border-line lg:h-[600px] lg:flex-row xl:aspect-[16/9] xl:h-auto"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setHovered(true)}

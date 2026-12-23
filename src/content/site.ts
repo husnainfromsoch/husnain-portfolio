@@ -236,6 +236,31 @@ export const nextSteps = {
         "We test it with real use before it goes live. The site and the accounts are yours, and I show you how to make everyday changes.",
     },
   ],
+  /* Words inside the small animated pictures, one per step (an example, not a real client) */
+  visuals: {
+    chat: [
+      { from: "you", text: "Orders take up my whole morning." },
+      { from: "me", text: "Show me how you handle one." },
+      { from: "you", text: "I copy each one into a sheet." },
+      { from: "me", text: "That part can run on its own." },
+    ],
+    plan: {
+      title: "Your plan",
+      /* start and length are percentages of the timeline */
+      rows: [
+        { label: "Map how it works today", start: 0, length: 28 },
+        { label: "Build and connect", start: 22, length: 46 },
+        { label: "Test with real use", start: 60, length: 26 },
+        { label: "Go live", start: 84, length: 16 },
+      ],
+      done: "Agreed before I start",
+    },
+    build: {
+      address: "yourbusiness.com",
+      status: "Live",
+      checks: ["Tested", "Connected", "Handed over"],
+    },
+  },
 };
 
 /* Chat card that closes the home page */
