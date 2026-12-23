@@ -160,44 +160,81 @@ export const about = {
 };
 
 /* ------------------------------ ABOUT PAGE ------------------------------- */
+/* Sections from top to bottom: hero → story → photo trio → experience band
+   → outside work → ways to work with me → how a project runs → final call. */
 export const aboutPage = {
   hero: {
-    eyebrow: "About me",
-    heading: "Operations analyst by title. Builder by craft.",
+    greeting: "Hi, I'm Husnain.",
+    /* The `highlight` words get a soft marker underline inside `line` */
+    line: "I'm a web and automation builder for small businesses doing too much by hand.",
+    highlight: "web and automation builder",
+    small:
+      "Operations analyst by background. Shopify stores, websites and n8n automation for clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
     intro:
-      "I'm Husnain. I spend my days looking at how businesses actually run: where work waits, where it gets done twice, where someone copies the same thing from one tool into another. Then I build the thing that fixes it.",
+      "I'm Husnain, a web and automation builder. I build Shopify stores, websites and n8n automations for small businesses doing too much by hand.",
     portrait: {
-      src: "/images/Husnain-hero-2.jpg",
-      alt: "Husnain Ali working on a laptop",
+      src: "/images/about/My story-section right side image.jpg",
+      alt: "Husnain Ali working on a laptop at his desk",
     },
   },
   story: {
-    eyebrow: "My story",
-    heading: "How I got here",
+    /* Each line of the heading shows on its own line */
+    heading: ["I started by finding the problems.", "Now I build the fixes."],
     paragraphs: [
       "I came to building from the operations side. My work started with diagnosing processes and finding where time was being lost. Over time I stopped handing over recommendations and started building the fixes myself: first websites and stores, then the automations that run behind them.",
       "Today I build on Shopify, WordPress, Webflow and GoHighLevel, write custom sites with Claude Code, and run automation in n8n. I choose whichever platform fits the job, not just the one I'm most comfortable in.",
       "I work with small businesses across Sweden, Estonia, Switzerland, the UK and Pakistan. Different time zones, same job: understand what's actually slowing a business down, then build the thing that fixes it.",
     ],
-    /* Small scrolling photo gallery next to the story text. Each image
-       drifts at its own speed as you scroll past this section. */
-    gallery: {
-      leftTop: {
-        src: "/images/about/My story-section left top side image.jpg",
-        alt: "Husnain Ali at work, top-left photo in the story gallery",
-      },
-      leftBottom: {
-        src: "/images/about/My story-section left bottom side image.jpg",
-        alt: "Husnain Ali at work, bottom-left photo in the story gallery",
-      },
-      right: {
-        src: "/images/about/My story-section right side image.jpg",
-        alt: "Husnain Ali at work, right-side photo in the story gallery",
-      },
+  },
+  /* Three photos in a row; the middle one sits lower */
+  photos: [
+    {
+      src: "/images/about/My story-section left top side image.jpg",
+      alt: "Husnain Ali shaking hands with a client",
+    },
+    {
+      src: "/images/Hero-3rd.jpg",
+      alt: "Laptop on a desk showing a website Husnain built",
+    },
+    {
+      src: "/images/about/My story-section left bottom side image.jpg",
+      alt: "Husnain Ali standing in his workspace",
+    },
+  ],
+  experience: {
+    heading: "An operations background, put to work for small businesses.",
+    paragraphs: [
+      "Most of my work starts the same way: looking at how a business really runs, step by step, before building anything.",
+      "That is why my stores, sites and automations are built around the work behind them, not just the look on the front.",
+    ],
+    /* The numbers are counted from the project files automatically */
+    statProjects: { label: "Live projects", note: "Every one is on the Work page" },
+    statCountries: { label: "Countries", note: "Clients across Europe and Asia" },
+    statServices: { value: "5", label: "Services", note: "One person, start to finish" },
+    statAutomation: { label: "Automation systems", note: "Built and running in n8n" },
+    image: {
+      src: "/images/Husnain-Hero.jpg",
+      alt: "Husnain Ali speaking on stage",
+    },
+    toolsLabel: "Platforms and tools I build with",
+  },
+  outside: {
+    heading: "Outside work",
+    paragraphs: [
+      "[TODO: where you're from and where you live now]",
+      "[TODO: what you enjoy outside work, like sport, travel or hobbies]",
+      "[TODO: one personal detail clients would like to know about you]",
+    ],
+    image: {
+      src: "/images/Husnain-hero-2.jpg",
+      alt: "Husnain Ali working from a cafe",
     },
   },
+  ways: {
+    heading: "Five ways to work with me",
+    /* Rows come from `services` below; each links to its block on /services */
+  },
   process: {
-    eyebrow: "How I work",
     heading: "How a project runs",
     sub: "Structure first, direct communication throughout, no surprises along the way.",
     steps: [
@@ -221,21 +258,10 @@ export const aboutPage = {
       },
     ],
   },
-  tools: {
-    eyebrow: "Platforms I use",
-    heading: "What I build with",
-    sub: "I pick whichever platform fits the job, not just the one I'm most comfortable in.",
-  },
-  stats: {
-    eyebrow: "What I've built",
-    heading: "11 projects, five services",
-    items: [
-      { value: "4", label: "Shopify stores" },
-      { value: "7", label: "Websites" },
-      { value: "4", label: "n8n automation systems" },
-      { value: "4", label: "AI visual projects" },
-      { value: "3", label: "Social media accounts" },
-    ],
+  cta: {
+    heading: "Not sure what you need?",
+    sub: "Book a free call. Tell me what's slowing your business down, and I'll tell you honestly whether a store, a website, an automation or none of them is the right fix.",
+    button: { label: "Book a free call", href: "/contact" },
   },
 };
 

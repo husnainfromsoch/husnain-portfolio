@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { aboutPage, site } from "@/content/site";
-import AboutHero from "@/components/about/AboutHero";
-import Story from "@/components/about/Story";
+import {
+  AboutCta,
+  AboutIntro,
+  ExperienceBand,
+  OutsideWork,
+  PhotoTrio,
+  StoryBand,
+  WaysToWork,
+} from "@/components/about/AboutSections";
 import Process from "@/components/about/Process";
-import ToolsStrip from "@/components/about/ToolsStrip";
-import Stats from "@/components/about/Stats";
 
 export const metadata: Metadata = {
   title: `About — ${site.brandFull}`,
@@ -14,11 +19,14 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <Story />
+      <AboutIntro />
+      <StoryBand />
+      <PhotoTrio />
+      <ExperienceBand />
+      <OutsideWork />
+      <WaysToWork />
       <Process />
-      <ToolsStrip />
-      <Stats />
+      <AboutCta />
     </>
   );
 }
