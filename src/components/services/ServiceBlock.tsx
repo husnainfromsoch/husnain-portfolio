@@ -115,9 +115,9 @@ export default function ServiceBlock({
             </div>
           </Reveal>
 
-          {/* Image column: taller on desktop and stays in view while the text scrolls */}
+          {/* Image column: same landscape size as the Work cards; stays in view while the text scrolls */}
           <Reveal delay={0.1} className="lg:sticky lg:top-[150px]">
-            <TiltCard className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-accent-soft lg:aspect-[4/5] lg:max-h-[calc(100vh-190px)]" strength={5}>
+            <TiltCard className="relative aspect-[10/7] w-full overflow-hidden rounded-card bg-accent-soft" strength={5}>
               <Image
                 src={service.thumbnail.src}
                 alt={service.thumbnail.alt}
