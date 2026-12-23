@@ -32,7 +32,7 @@ export function Heading({
 }) {
   return (
     <Tag
-      className={`font-display text-[clamp(1.75rem,3.4vw,2.6rem)] font-semibold leading-[1.12] tracking-[-0.02em] ${className}`}
+      className={`font-display text-[clamp(2rem,3.8vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.02em] ${className}`}
     >
       {typeof children === "string" ? <WordsReveal text={children} /> : children}
     </Tag>

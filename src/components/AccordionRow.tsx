@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useId, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "@/components/icons";
 
 type Props = {
@@ -27,7 +29,7 @@ export default function AccordionRow({
   className = "",
 }: Props) {
   const [open, setOpen] = useState(defaultOpen);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const panelId = useId();
 
   return (

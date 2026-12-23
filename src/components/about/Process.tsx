@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll } from "framer-motion";
+import { motion, useScroll } from "framer-motion";
 import { aboutPage } from "@/content/site";
 import { Container, SectionIntro } from "@/components/ui";
 
@@ -9,7 +11,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Process() {
   const { process } = aboutPage;
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({
     target: listRef,

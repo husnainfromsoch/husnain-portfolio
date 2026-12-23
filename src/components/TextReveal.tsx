@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -19,7 +20,7 @@ export function WordsReveal({
   delay?: number;
   stagger?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   if (reduced) return <>{text}</>;
 
   const words = text.split(" ");
@@ -64,7 +65,7 @@ export function LinesReveal({
   delay?: number;
   stagger?: number;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   return (
     <>

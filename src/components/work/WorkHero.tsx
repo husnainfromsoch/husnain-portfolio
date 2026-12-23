@@ -1,8 +1,10 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import BrandThumb from "@/components/work/BrandThumb";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { Project } from "@/content/projects";
 import { site, workPage } from "@/content/site";
 import { ArrowUpRight } from "@/components/icons";
@@ -23,7 +25,7 @@ export default function WorkHero({
   stats: Stat[];
   yearLabel: string;
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const words = workPage.heading.split(" ");
 
   /* Same starting styles on the server and in the browser (so the page
@@ -74,13 +76,13 @@ export default function WorkHero({
 
           <div className="mt-10 grid gap-10 sm:mt-14 sm:gap-14 xl:grid-cols-[1fr_auto] xl:items-end xl:gap-12">
           {/* Giant title */}
-          <h1 className="font-display text-[clamp(2.75rem,10vw,6.5rem)] font-semibold leading-[1] tracking-[-0.02em] xl:text-[clamp(5.5rem,7vw,7rem)]">
+          <h1 className="font-display text-[clamp(2.75rem,10vw,6.5rem)] font-bold leading-[0.95] tracking-[-0.035em] xl:text-[clamp(5.5rem,7vw,7rem)]">
             {words.map((word, i) => (
               <span key={word + i} className="block overflow-hidden pb-[0.06em]">
                 <motion.span {...rise(0.1 + i * 0.12)} className="inline-flex items-start">
                   {word}
                   {i === words.length - 1 && (
-                    <span className="ml-[0.1em] mt-[0.14em] font-display text-[0.2em] font-bold leading-none tracking-[-0.02em] text-accent">
+                    <span className="ml-[0.1em] mt-[0.14em] font-sans text-[0.2em] font-bold leading-none tracking-[-0.02em] text-accent">
                       ({String(projects.length).padStart(2, "0")})
                     </span>
                   )}

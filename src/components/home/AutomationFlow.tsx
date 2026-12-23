@@ -1,7 +1,8 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useId } from "react";
-import { useReducedMotion } from "framer-motion";
 import { about } from "@/content/site";
 
 /* Animated n8n-style workflow: trigger -> process -> 3 outputs.
@@ -171,7 +172,7 @@ function Node({
 }
 
 export default function AutomationFlow() {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const animate = !reduced;
   const gridId = useId().replace(/:/g, "");
   const a = about.automation;

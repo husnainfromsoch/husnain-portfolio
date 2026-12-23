@@ -1,8 +1,10 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { Project } from "@/content/projects/types";
 import { ArrowLeft, ArrowRight, Plus } from "@/components/icons";
 import Reveal from "@/components/Reveal";
@@ -26,7 +28,7 @@ function toRows(images: Shot[]) {
 
 export default function CaseGallery({ images }: { images: Shot[] }) {
   const [open, setOpen] = useState<number | null>(null);
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(

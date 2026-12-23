@@ -28,7 +28,7 @@ export default function Faq() {
                       : ""
                 }
                 leading={
-                  <span className="w-8 shrink-0 font-display text-sm font-semibold tracking-[0.08em] text-muted sm:w-9">
+                  <span className="w-8 shrink-0 font-sans text-sm font-semibold tracking-[0.08em] text-muted sm:w-9">
                     {String(i + 1).padStart(2, "0")}/
                   </span>
                 }

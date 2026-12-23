@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -12,7 +14,7 @@ type Props = {
 
 /** Subtle 3D tilt that follows the pointer. Off on touch / reduced motion. */
 export default function TiltCard({ children, className, strength = 9 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);

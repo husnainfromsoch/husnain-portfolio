@@ -28,7 +28,7 @@ Target clients: small businesses in Sweden, UAE, US and Estonia.
   - `--paper` #F5F1E9 (main background) · `--accent-soft` #E9E2D4 (soft blocks)
   - `--accent` #E55E34 (buttons, highlights, badges)
   - `--muted` #3B4C50 (secondary text)
-- Font: Hanken Grotesk (set in `src/app/layout.tsx`).
+- Fonts: Source Serif 4 for headings, Hanken Grotesk for body text (set in `src/app/layout.tsx`).
 - Large bold headings, generous whitespace, rounded image cards.
 - Motion: Lenis smooth scroll, scroll-reveal on sections, subtle 3D tilt on hero images,
   infinite marquee strips (client logos / skills), hover lift on cards.

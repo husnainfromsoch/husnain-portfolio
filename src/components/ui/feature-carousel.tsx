@@ -1,9 +1,11 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState, type ComponentType, type SVGProps } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ArrowRight, Pause, Play } from "@/components/icons";
 
@@ -46,7 +48,7 @@ export function FeatureCarousel({
   playLabel,
   interval = 4000,
 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const [step, setStep] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [userPaused, setUserPaused] = useState(false);

@@ -1,5 +1,7 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useMemo, useRef, useState, type PointerEvent, type SVGProps } from "react";
 import BrandThumb from "@/components/work/BrandThumb";
 import Link from "next/link";
@@ -7,7 +9,6 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
 import type { Project } from "@/content/projects";
@@ -29,7 +30,7 @@ const shortService = Object.fromEntries(
 export default function WorkExplorer({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<string>("all");
   const [view, setView] = useState<View>("grid");
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   const filters = useMemo(
     () => [
@@ -184,7 +185,7 @@ function ProjectGrid({ projects }: { projects: Project[] }) {
 }
 
 function ProjectCard({ project, index, wide }: { project: Project; index: number; wide: boolean }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const [hover, setHover] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -228,7 +229,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
 
           {/* Number + year chips */}
           <div className="absolute inset-x-4 top-4 flex items-start justify-between sm:inset-x-5 sm:top-5">
-            <span className="rounded-full bg-black px-3.5 py-1.5 font-display text-sm font-bold tabular-nums text-paper">
+            <span className="rounded-full bg-black px-3.5 py-1.5 font-sans text-sm font-bold tabular-nums text-paper">
               {pad(index + 1)}
             </span>
             <span className="rounded-full bg-card px-3.5 py-1.5 text-xs font-semibold text-ink">
@@ -294,7 +295,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
    INDEX — big type list with a floating preview on hover
    ========================================================= */
 function ProjectIndex({ projects }: { projects: Project[] }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const listRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<Project | null>(null);
   const x = useMotionValue(0);
@@ -357,7 +358,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
               />
 
               {/* Number on desktop, thumbnail on smaller screens */}
-              <span className="relative hidden font-display text-sm font-bold tabular-nums text-muted transition-colors group-hover:text-on-accent lg:block lg:pl-3">
+              <span className="relative hidden font-sans text-sm font-bold tabular-nums text-muted transition-colors group-hover:text-on-accent lg:block lg:pl-3">
                 {pad(i + 1)}
               </span>
               <span className="relative block aspect-[4/3] w-16 overflow-hidden rounded-[10px] bg-ink lg:hidden">

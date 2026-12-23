@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { services, servicesSection } from "@/content/site";
 import { serviceIcons } from "@/components/icons";
 
@@ -27,7 +29,7 @@ const nodes = services.map((s, i) => {
 });
 
 export default function ServicesOrbit() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterMount();
   const [active, setActive] = useState(0);
 
   useEffect(() => {

@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui";
 import { serviceIcons } from "@/components/icons";
 import TiltCard from "@/components/TiltCard";
@@ -20,7 +22,7 @@ export default function ServiceBlock({
   reversed: boolean;
 }) {
   const Icon = serviceIcons[service.icon as keyof typeof serviceIcons];
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   return (
     <section
@@ -36,7 +38,7 @@ export default function ServiceBlock({
           {/* Text column */}
           <Reveal>
             <div className="flex h-full flex-col">
-              <span className="font-display text-sm font-semibold tracking-[0.08em] text-muted">
+              <span className="font-sans text-sm font-semibold tracking-[0.08em] text-muted">
                 {service.number}
               </span>
 
@@ -99,7 +101,7 @@ export default function ServiceBlock({
 
               {/* "Best for" — premium pull-quote treatment, not a plain box */}
               <div className="relative mt-9 border-l-2 border-accent py-1 pl-6">
-                <p className="font-display text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-text">
+                <p className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-accent-text">
                   Best for
                 </p>
                 <p className="mt-2 max-w-md font-display text-lg font-medium leading-snug tracking-[-0.015em] text-ink/90 sm:text-xl">

@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { hero } from "@/content/site";
 import TiltCard from "@/components/TiltCard";
 
@@ -29,7 +31,7 @@ export default function HeroMotion({
 }: {
   previewPlacement: string[];
 }) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
 
   return (
     <div className="relative mx-auto max-w-[560px] lg:mr-0">

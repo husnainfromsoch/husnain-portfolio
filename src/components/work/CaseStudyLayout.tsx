@@ -33,7 +33,7 @@ function StoryPart({ n, title, children }: { n: string; title: string; children:
   return (
     <Reveal className="border-t border-line pt-10 first:border-t-0 first:pt-0 sm:pt-12">
       <div className="flex items-center gap-3">
-        <span className="font-display text-sm font-bold text-accent-text">{n}</span>
+        <span className="font-sans text-sm font-bold text-accent-text">{n}</span>
         <span className="h-px w-8 bg-accent" aria-hidden="true" />
       </div>
       <h2 className="mt-3 font-display text-[1.7rem] font-bold leading-tight tracking-[-0.02em] sm:text-[2rem]">
@@ -80,7 +80,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                 {project.title} · {project.country} · {project.year}
               </p>
 
-              <h1 className="mt-3 font-display text-[clamp(1.7rem,2.6vw,2.4rem)] font-semibold leading-[1.15] tracking-[-0.02em]">
+              <h1 className="mt-3 font-display text-[clamp(1.9rem,3vw,2.8rem)] font-bold leading-[1.08] tracking-[-0.025em]">
                 {project.headline ?? project.title}
               </h1>
 
@@ -260,7 +260,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
               <Reveal key={step.title} as="li" delay={i * 0.1} className="relative">
                 {/* Node + connecting line to the next step */}
                 <div className="flex items-center">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-accent font-display text-sm font-bold text-accent">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-accent font-sans text-sm font-bold text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {i < workPage.process.length - 1 && (

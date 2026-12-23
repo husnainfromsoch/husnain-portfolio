@@ -1,7 +1,9 @@
 "use client";
 
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
 import { useEffect, useRef, useState } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { animate, useInView } from "framer-motion";
 
 /** Splits "70+" into { digits: 70, prefix: "", suffix: "+" } so only the
     number itself counts up, with any prefix/suffix kept static. */
@@ -18,7 +20,7 @@ export default function CountUp({ value }: { value: string }) {
   const { prefix, digits, suffix } = splitValue(value);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   // Always start at 0 so the server and browser render the same text;
   // reduced-motion visitors jump straight to the final number after mount.
   const [display, setDisplay] = useState(0);

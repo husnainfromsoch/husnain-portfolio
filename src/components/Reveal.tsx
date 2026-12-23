@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
+
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -18,7 +20,7 @@ export default function Reveal({
   className,
   as = "div",
 }: Props) {
-  const reduced = useReducedMotion();
+  const reduced = useReducedMotionAfterMount();
   const MotionTag = motion[as];
 
   /* Always the same element and starting styles, so the server HTML and the
