@@ -35,6 +35,10 @@ const project: Project = {
     src: "/images/work/with-umair-home.jpg",
     alt: "With Umair website homepage built in GoHighLevel",
   },
+  brand: {
+    color: "#7B3FE4",
+    shot: "/images/work/with-umair-home.jpg",
+  },
   images: [
     {
       src: "/images/work/with-umair-home.jpg",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type PointerEvent, type SVGProps } from "react";
+import BrandThumb from "@/components/work/BrandThumb";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -222,13 +223,10 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
           }}
           onPointerLeave={() => setHover(false)}
         >
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            fill
+          <BrandThumb
+            project={project}
+            wide={wide}
             sizes={wide ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"}
-            style={{ objectPosition: project.cover.position ?? "center" }}
-            className="object-cover transition-[transform,filter] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
           />
 
           {/* Number + year chips */}
@@ -243,7 +241,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
 
           {/* Corner arrow — always there on touch / keyboard, hidden while the cursor bubble shows */}
           <span
-            className={`absolute bottom-4 right-4 flex size-12 items-center justify-center rounded-full bg-accent text-on-accent transition-[opacity,transform] duration-300 sm:bottom-5 sm:right-5 ${
+            className={`absolute bottom-4 right-4 flex size-12 items-center justify-center rounded-full ${project.brand ? "bg-black text-paper" : "bg-accent text-on-accent"} transition-[opacity,transform] duration-300 sm:bottom-5 sm:right-5 ${
               hover ? "scale-75 opacity-0" : "group-hover:rotate-45"
             }`}
           >

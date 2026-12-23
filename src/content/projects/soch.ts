@@ -38,6 +38,10 @@ const project: Project = {
     alt: "Soch homepage: AI automation partners for businesses that are ready to move faster",
     position: "left center",
   },
+  brand: {
+    color: "#F04E37",
+    shot: "/images/work/soch-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/soch-hero.jpg",

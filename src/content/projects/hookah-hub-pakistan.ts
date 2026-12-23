@@ -43,6 +43,10 @@ const project: Project = {
     alt: "Hookah Hub Pakistan homepage hero with a featured premium hookah and gold call-to-action",
     position: "88% center",
   },
+  brand: {
+    color: "#B8902F",
+    shot: "/images/work/hookah-hub-pakistan-showcase.jpg",
+  },
   hero: [
     {
       src: "/images/work/hookah-hub-pakistan-showcase.jpg",

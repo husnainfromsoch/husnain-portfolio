@@ -35,6 +35,10 @@ const project: Project = {
     src: "/images/work/covers/masala-murten-site.jpg",
     alt: "Masala Indian Cuisine homepage: Taste the Authentic Spices",
   },
+  brand: {
+    color: "#3A2416",
+    shot: "/images/work/masala-murten-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/masala-murten-hero.jpg",

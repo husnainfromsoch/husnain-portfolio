@@ -35,6 +35,10 @@ const project: Project = {
     src: "/images/work/covers/soovita-site.jpg",
     alt: "Soovita homepage hero: Get more people through your door",
   },
+  brand: {
+    color: "#F6D9CC",
+    shot: "/images/work/soovita-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/soovita-hero.jpg",

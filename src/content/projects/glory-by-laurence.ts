@@ -37,6 +37,10 @@ const project: Project = {
     alt: "GLORY by Laurence homepage hero: Lyft huden. Känn skillnaden.",
     position: "left center",
   },
+  brand: {
+    color: "#E4572E",
+    shot: "/images/work/glory-by-laurence-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/glory-by-laurence-hero.jpg",

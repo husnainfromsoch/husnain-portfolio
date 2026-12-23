@@ -35,6 +35,10 @@ const project: Project = {
     src: "/images/work/covers/cycle-together.jpg",
     alt: "Group of cyclists riding together at sunset",
   },
+  brand: {
+    color: "#21409A",
+    shot: "/images/work/cycle-together-home.jpg",
+  },
   images: [
     {
       src: "/images/work/cycle-together-home.jpg",

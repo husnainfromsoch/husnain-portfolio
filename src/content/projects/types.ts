@@ -31,6 +31,9 @@ export type Project = {
   closing: string;
   /** `position` picks which part of the image shows when it is cropped, e.g. "left" or "75% center" */
   cover: { src: string; alt: string; position?: string };
+  /** Branded thumbnail on the Work grid and home page: a solid brand colour behind
+      a browser window showing `shot` (a screenshot of the live site, top part shown). */
+  brand?: { color: string; shot: string };
   /** 1–2 screenshots stacked on the right of the case study hero, shown whole (never cropped).
       Leave out and the first two gallery images are used. width/height = real pixel size. */
   hero?: { src: string; alt: string; width: number; height: number }[];

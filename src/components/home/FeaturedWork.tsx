@@ -1,4 +1,4 @@
-import Image from "next/image";
+import BrandThumb from "@/components/work/BrandThumb";
 import Link from "next/link";
 import { featuredProjects } from "@/content/projects";
 import { workSection } from "@/content/site";
@@ -20,14 +20,7 @@ export default function FeaturedWork() {
             <Reveal as="li" key={project.slug} delay={(i % 2) * 0.08}>
               <Link href={`/work/${project.slug}`} className="group block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-accent-soft">
-                  <Image
-                    src={project.cover.src}
-                    alt={project.cover.alt}
-                    width={1200}
-                    height={900}
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
+                  <BrandThumb project={project} sizes="(max-width: 640px) 100vw, 50vw" />
                   <span className="absolute right-5 top-5 flex size-12 items-center justify-center rounded-full bg-card text-ink opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <ArrowUpRight className="size-5" />
                   </span>

@@ -37,6 +37,10 @@ const project: Project = {
     src: "/images/work/covers/hermine-hold.jpg",
     alt: "Woman in a black turtleneck wearing a silver claw clip",
   },
+  brand: {
+    color: "#EC2F7B",
+    shot: "/images/work/hermine-hold-home.jpg",
+  },
   images: [
     {
       src: "/images/work/hermine-hold-home.jpg",

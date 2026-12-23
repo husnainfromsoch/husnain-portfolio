@@ -35,6 +35,10 @@ const project: Project = {
     src: "/images/work/covers/social-catalyst.jpg",
     alt: "Phone screen showing LinkedIn, Instagram, TikTok and YouTube apps",
   },
+  brand: {
+    color: "#2A1B3D",
+    shot: "/images/work/social-catalyst-home.jpg",
+  },
   images: [
     {
       src: "/images/work/social-catalyst-home.jpg",

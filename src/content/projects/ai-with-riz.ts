@@ -36,6 +36,10 @@ const project: Project = {
     alt: "AI with Riz homepage: I help owners think clearly enough that automation works",
     position: "left center",
   },
+  brand: {
+    color: "#1E1B3A",
+    shot: "/images/work/ai-with-riz-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/ai-with-riz-hero.jpg",

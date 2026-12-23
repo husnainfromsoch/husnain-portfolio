@@ -25,11 +25,11 @@ export default function ServiceBlock({
   return (
     <section
       id={service.slug}
-      className="group/block relative scroll-mt-[136px] overflow-hidden border-b border-line py-20 transition-colors duration-500 sm:py-28"
+      className="group/block relative scroll-mt-[136px] overflow-clip border-b border-line py-20 transition-colors duration-500 sm:py-28"
     >
       <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-8">
         <div
-          className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-16 ${
+          className={`grid items-start gap-12 lg:grid-cols-2 lg:gap-16 ${
             reversed ? "lg:[&>*:first-child]:order-2" : ""
           }`}
         >
@@ -115,9 +115,9 @@ export default function ServiceBlock({
             </div>
           </Reveal>
 
-          {/* Image column */}
-          <Reveal delay={0.1} className="flex items-center">
-            <TiltCard className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-accent-soft" strength={5}>
+          {/* Image column: taller on desktop and stays in view while the text scrolls */}
+          <Reveal delay={0.1} className="lg:sticky lg:top-[150px]">
+            <TiltCard className="relative aspect-[4/3] w-full overflow-hidden rounded-card bg-accent-soft lg:aspect-[4/5] lg:max-h-[calc(100vh-190px)]" strength={5}>
               <Image
                 src={service.thumbnail.src}
                 alt={service.thumbnail.alt}

@@ -37,6 +37,10 @@ const project: Project = {
     src: "/images/work/covers/simply-teen-skin-site.jpg",
     alt: "Simply Teen homepage hero: Hudvård som känns ung, with the five numbered products",
   },
+  brand: {
+    color: "#C8E64A",
+    shot: "/images/work/simply-teen-skin-hero.jpg",
+  },
   hero: [
     {
       src: "/images/work/simply-teen-skin-hero.jpg",
