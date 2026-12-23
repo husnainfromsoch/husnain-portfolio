@@ -79,10 +79,10 @@ export const hero = {
   /* Small line under the buttons */
   note: "20 minutes. If you don't need me, I'll tell you.",
   socialProof: {
-    value: "11+",
+    value: "10",
     label: "Live projects",
     /* Not a star rating — a true line, since no verified rating exists yet */
-    rating: "Sweden · Estonia · Switzerland · UK · Pakistan",
+    rating: "Sweden · Estonia · Switzerland · Pakistan",
     /* Small round thumbnails next to the line. Swap any of these for a
        client logo later: just change the src. */
     thumbs: [
@@ -162,8 +162,8 @@ export const about = {
     alt: "Husnain Ali, web and automation builder",
   },
   stats: [
-    { value: "11+", label: "Live projects" },
-    { value: "5", label: "Countries served" },
+    { value: "10", label: "Live projects" },
+    { value: "4", label: "Countries" },
     { value: "5", label: "Services, one builder" },
   ],
 };
@@ -439,27 +439,30 @@ export const services = [
       "Best for online stores answering the same customer questions, and teams chasing leads or publishing content by hand.",
   },
   {
-    slug: "ai-visuals",
+    slug: "claude-code",
     number: "04",
-    icon: "visuals",
-    title: "AI Visuals & Content",
+    icon: "terminal",
+    title: "Claude Code Setup",
     short:
-      "On-brand images for your site and socials, made with AI instead of a photo shoot.",
-    tags: ["Website visuals", "Social visuals", "On-brand"],
+      "Claude Code installed, taught how your business works and connected to the tools you already use.",
+    tags: ["CLAUDE.md", "Custom skills", "Training"],
     thumbnail: {
-      src: "/images/services/ai-visuals-editing.jpg",
-      alt: "Laptop with image editing software open on a bold red photo",
+      src: "/images/services/claude-code.png",
+      alt: "Terminal window with an example Claude Code setup: instructions, skills and connected tools",
     },
     description:
-      "Stock photos make you look like everyone else, and shoots are slow and expensive. I create AI visuals that match your brand for your website, services and social posts.",
+      "Claude Code is an AI assistant that works inside your files and tools. Without your rules and context, you end up explaining your business every time you open it. I set it up so it already knows how you work, then show you and your team how to use it.",
     includes: [
-      "A visual direction that matches your brand colours and tone",
-      "Website hero, section and service images",
-      "Social media visuals sized for each platform",
-      "Image files ready to upload",
+      "Claude Code installed and configured on your computers",
+      "A CLAUDE.md file with your business rules, tone and ways of working",
+      "Custom skills for the tasks you repeat most",
+      "Connections to the tools you already use",
+      "A training session in plain language for you or your team",
     ],
     forWho:
-      "Best for agencies, consultants and brands that need imagery for every page and run out of photos fast.",
+      "Best for founders and small teams who want AI to do real work in the business, but don't know where to start with the setup.",
+    /* Wording of the button under this service */
+    cta: "Set up Claude Code with me",
   },
   {
     slug: "social",
@@ -489,7 +492,7 @@ export const services = [
 /* Heading above the services carousel on the home page */
 export const homeServices = {
   heading: "What your customers see, and what keeps it running",
-  sub: "Stores, websites, visuals and social posts on the front. Automation at the back. Start with whichever one is costing you the most, and add the rest only if you need it.",
+  sub: "Stores, websites and social posts on the front. Automation and Claude Code at the back. Start with whichever one is costing you the most, and add the rest only if you need it.",
 };
 
 export const servicesSection = {
@@ -621,7 +624,7 @@ export const testimonials = [
     text: "Husnain set up our Shopify store and automated the order updates we used to send by hand. The store looks professional and I spend much less time on admin every day.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Rizwan Mahmood",
@@ -630,7 +633,7 @@ export const testimonials = [
     text: "He took a rough idea and turned it into a clean website with visuals and social content that all feel like one brand. Communication was quick and he never needed chasing.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Rizwan Mahmood",
@@ -639,7 +642,7 @@ export const testimonials = [
     text: "Husnain understood what the site needed to do, not just how it should look. He built it fast, kept me updated and made changes without any back and forth.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Umair Shahzad",
@@ -648,7 +651,7 @@ export const testimonials = [
     text: "I needed a simple funnel that gets founders to book an audit. Husnain built it in GoHighLevel, made the visuals and set up the form exactly the way I wanted.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Umair Shahzad",
@@ -657,7 +660,7 @@ export const testimonials = [
     text: "Husnain built our website and connected the automations behind it. He thinks about how the business actually runs, which is rare. I'd work with him again.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Rahat Ali",
@@ -666,7 +669,7 @@ export const testimonials = [
     text: "Our old site didn't show the menu properly. Now guests can see our dishes and reserve a table easily, on their phone too. Husnain was patient with all my changes.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Haider Ali",
@@ -675,7 +678,7 @@ export const testimonials = [
     text: "He built our Shopify store and helped with our social media posts. Everything looks consistent now, and he explained things simply so I can manage the store myself.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Haider Ali",
@@ -684,7 +687,7 @@ export const testimonials = [
     text: "Husnain made our product pages clear and easy to trust, from the routine steps to the FAQ. He delivered what he promised and was easy to work with from start to finish.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
   {
     name: "Laurence",
@@ -693,7 +696,7 @@ export const testimonials = [
     text: "My store finally looks like the brand I had in my head. Husnain was careful with every detail, from the product pages to the reviews, and he always replied quickly.",
     image: "",
     social: "",
-    approved: false,
+    approved: true,
   },
 ];
 

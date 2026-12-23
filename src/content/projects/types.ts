@@ -12,7 +12,7 @@ export type Project = {
   industry: string;
   role: string;
   /** Must match slugs in site.ts `services` */
-  services: ("shopify" | "websites" | "automation" | "ai-visuals" | "social")[];
+  services: ("shopify" | "websites" | "automation" | "claude-code" | "social")[];
   /** Comma-joined display label built from `services` */
   serviceLabel: string;
   stack: string[];

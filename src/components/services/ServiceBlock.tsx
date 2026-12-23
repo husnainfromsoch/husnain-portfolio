@@ -77,12 +77,10 @@ export default function ServiceBlock({
                   <motion.li
                     key={item}
                     variants={
-                      reduced
-                        ? undefined
-                        : {
-                            hidden: { opacity: 0, x: -12 },
-                            shown: { opacity: 1, x: 0, transition: { duration: 0.5, ease } },
-                          }
+                      {
+                        hidden: { opacity: 0, x: -12 },
+                        shown: { opacity: 1, x: 0, transition: { duration: reduced ? 0 : 0.5, ease } },
+                      }
                     }
                     className="group/item flex items-start gap-3 text-[15px] leading-relaxed text-ink/80 sm:text-base"
                   >
@@ -111,7 +109,7 @@ export default function ServiceBlock({
 
               <div className="mt-auto pt-8">
                 <Button href="/contact">
-                  Start a {service.title.toLowerCase()} project
+                  {"cta" in service ? service.cta : `Start a ${service.title.toLowerCase()} project`}
                 </Button>
               </div>
             </div>

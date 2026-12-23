@@ -48,7 +48,7 @@ function MarqueeRow({ items, hidden }: { items: readonly Item[]; hidden?: boolea
  *  loop is seamless; the copy is hidden from screen readers. */
 export default function Marquee({ items, duration = 36 }: Props) {
   return (
-    <div className="flex overflow-hidden">
+    <div className="relative flex overflow-hidden">
       <div
         className="animate-marquee flex min-w-max"
         style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}

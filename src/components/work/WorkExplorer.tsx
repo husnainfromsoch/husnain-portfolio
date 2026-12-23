@@ -40,7 +40,7 @@ export default function WorkExplorer({ projects }: { projects: Project[] }) {
         title: shortService[s.slug],
         icon: s.icon as string | null,
         count: projects.filter((p) => (p.services as string[]).includes(s.slug)).length,
-      })),
+      })).filter((f) => f.count > 0), // hide services with no case study yet
     ],
     [projects],
   );

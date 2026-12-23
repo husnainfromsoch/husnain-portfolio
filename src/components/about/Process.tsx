@@ -48,9 +48,7 @@ export default function Process() {
             <motion.li
               key={step.number}
               variants={
-                reduced
-                  ? undefined
-                  : { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: 0.6, ease } } }
+                { hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0, transition: { duration: reduced ? 0 : 0.6, ease } } }
               }
               className="group relative flex gap-6 rounded-card border border-line bg-card px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-ink/20 hover:shadow-[0_18px_40px_rgba(20,52,58,0.08)] sm:gap-8 sm:px-7 sm:py-7"
             >

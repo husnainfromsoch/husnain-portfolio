@@ -3,6 +3,7 @@ import Link from "next/link";
 import { RiLinkedinFill, RiTwitterXLine } from "react-icons/ri";
 import { ArrowUpRight } from "@/components/icons";
 import { getProject } from "@/content/projects";
+import { primaryService } from "@/content/projects/stats";
 
 export interface VoiceTestimonialItem {
   /** Client photo in /public, e.g. "/images/testimonials/anna.jpg". Initial is shown if empty. */
@@ -83,7 +84,7 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
           <span
             className={`mt-1 shrink-0 rounded-full border px-3 py-1 text-xs font-medium ${s.pill}`}
           >
-            {project.serviceLabel}
+            {primaryService(project)}
           </span>
         )}
       </div>
