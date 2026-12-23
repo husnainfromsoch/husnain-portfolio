@@ -204,7 +204,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
       <Link href={`/work/${project.slug}`} className="group block">
         <div
           className={`relative overflow-hidden rounded-[28px] bg-ink sm:rounded-card ${
-            wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[10/7]"
+            wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[16/10]"
           } ${follow && hover ? "lg:cursor-none" : ""}`}
           onPointerEnter={(e) => {
             if (!follow || !isFinePointer(e)) return;
@@ -223,23 +223,12 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
         >
           <BrandThumb
             project={project}
-            wide={wide}
             sizes={wide ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 1024px) 60vw, (min-width: 768px) 50vw, 100vw"}
           />
 
-          {/* Number + year chips */}
-          <div className="absolute inset-x-4 top-4 flex items-start justify-between sm:inset-x-5 sm:top-5">
-            <span className="rounded-full bg-black px-3.5 py-1.5 font-sans text-sm font-bold tabular-nums text-paper">
-              {pad(index + 1)}
-            </span>
-            <span className="rounded-full bg-card px-3.5 py-1.5 text-xs font-semibold text-ink">
-              {project.year}
-            </span>
-          </div>
-
           {/* Corner arrow — always there on touch / keyboard, hidden while the cursor bubble shows */}
           <span
-            className={`absolute bottom-4 right-4 flex size-12 items-center justify-center rounded-full ${project.brand ? "bg-black text-paper" : "bg-accent text-on-accent"} transition-[opacity,transform] duration-300 sm:bottom-5 sm:right-5 ${
+            className={`absolute bottom-5 right-5 flex size-12 items-center justify-center rounded-full ${project.brand ? "bg-black text-paper" : "bg-accent text-on-accent"} transition-[opacity,transform] duration-300 sm:bottom-7 sm:right-7 ${
               hover ? "scale-75 opacity-0" : "group-hover:rotate-45"
             }`}
           >
@@ -272,7 +261,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
             </p>
           </div>
           <span className="mt-1 shrink-0 text-xs font-semibold uppercase tracking-[0.16em] text-ink/50">
-            {project.country}
+            {project.country} · {project.year}
           </span>
         </div>
 

@@ -14,14 +14,14 @@ function ProjectCard({ project, lead = false }: { project: Project; lead?: boole
     >
       <div
         className={`relative overflow-hidden rounded-card bg-accent-soft ${
-          lead ? "aspect-[4/3] lg:aspect-[16/11]" : "aspect-[4/3]"
+          lead ? "aspect-[16/10]" : "aspect-[16/11]"
         }`}
       >
         <BrandThumb
           project={project}
           sizes={lead ? "(max-width: 1024px) 100vw, 760px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"}
         />
-        <span className="absolute right-5 top-5 flex size-12 items-center justify-center rounded-full bg-card text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute bottom-7 right-7 flex size-12 items-center justify-center rounded-full bg-black text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ArrowUpRight className="size-5" />
         </span>
       </div>
