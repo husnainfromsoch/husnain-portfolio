@@ -39,20 +39,36 @@ const project: Project = {
   },
   brand: {
     color: "#EC2F7B",
-    shot: "/images/work/hermine-hold-home.jpg",
+    shot: "/images/work/hermine-hold-hero-portrait.jpg",
   },
-  images: [
+  hero: [
     {
-      src: "/images/work/hermine-hold-luxury.jpg",
-      alt: "Hermine Hold homepage section: Redefining Everyday Luxury, with Shop now and Explore collection buttons",
-      width: 2236,
-      height: 975,
+      src: "/images/work/hermine-hold-hero-portrait.jpg",
+      alt: "Hermine Hold homepage hero: Wear bold. Every day. over a woman wearing a silk scarf",
+      width: 2226,
+      height: 1294,
     },
+    {
+      src: "/images/work/hermine-hold-hero-garden.jpg",
+      alt: "Hermine Hold homepage hero with a lilac claw clip, brand marquee underneath",
+      width: 2229,
+      height: 1297,
+    },
+  ],
+  images: [
     {
       src: "/images/work/hermine-hold-featured.jpg",
       alt: "Featured collections: barrettes, scarves, hair clips and scrunchies",
       width: 2229,
       height: 879,
+      caption: "Featured collections",
+    },
+    {
+      src: "/images/work/hermine-hold-luxury.jpg",
+      alt: "Hermine Hold homepage section: Redefining Everyday Luxury, with Shop now and Explore collection buttons",
+      width: 2236,
+      height: 975,
+      caption: "Everyday luxury section",
     },
     {
       src: "/images/work/hermine-hold-product.jpg",
