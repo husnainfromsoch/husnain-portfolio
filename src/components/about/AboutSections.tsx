@@ -93,25 +93,47 @@ export function StoryBand() {
   );
 }
 
-/* 3. Three photos in a row — the middle one sits lower */
+/* 3. Photo, statement card, photo — the middle card sits lower */
 export function PhotoTrio() {
+  const [left, right] = aboutPage.photos;
+  const { statement } = aboutPage;
+
+  const photo = (p: typeof left, delay: number) => (
+    <Reveal as="li" delay={delay}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-btn">
+        <Image
+          src={p.src}
+          alt={p.alt}
+          fill
+          quality={90}
+          sizes="(min-width: 1024px) 340px, 33vw"
+          style={{ objectPosition: p.position }}
+          className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
+        />
+      </div>
+    </Reveal>
+  );
+
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <ul className="grid grid-cols-3 items-start gap-3 sm:gap-6">
-          {aboutPage.photos.map((photo, i) => (
-            <Reveal as="li" key={photo.src} delay={i * 0.08} className={i === 1 ? "mt-10 sm:mt-20" : ""}>
-              <div className="relative aspect-[4/5] overflow-hidden rounded-btn">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1280px) 400px, 33vw"
-                  className="object-cover transition-transform duration-700 ease-out hover:scale-[1.04]"
-                />
-              </div>
-            </Reveal>
-          ))}
+        <ul className="mx-auto grid max-w-[1080px] items-start gap-4 sm:grid-cols-3 sm:gap-6">
+          {photo(left, 0)}
+          <Reveal as="li" delay={0.08} className="sm:mt-20">
+            <figure className="flex aspect-[4/5] flex-col justify-between rounded-btn bg-accent p-6 text-on-accent sm:p-7">
+              <span aria-hidden="true" className="font-serif text-6xl leading-none">
+                &ldquo;
+              </span>
+              <blockquote className="text-balance font-serif text-[clamp(1.3rem,2vw,1.65rem)] font-semibold leading-[1.2] tracking-[-0.01em]">
+                {statement.quote}
+              </blockquote>
+              <figcaption className="text-sm">
+                <span className="block font-semibold">{statement.name}</span>
+                <span className="opacity-75">{statement.role}</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+          {photo(right, 0.16)}
         </ul>
       </Container>
     </section>

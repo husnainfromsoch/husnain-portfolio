@@ -188,21 +188,26 @@ export const aboutPage = {
       "I work with small businesses across Sweden, Estonia, Switzerland, the UK and Pakistan. Different time zones, same job: understand what's actually slowing a business down, then build the thing that fixes it.",
     ],
   },
-  /* Three photos in a row; the middle one sits lower */
+  /* Photo, statement card, photo. The middle card sits lower.
+     `position` picks which part of a photo stays visible when it's cropped. */
   photos: [
     {
       src: "/images/about/My story-section left top side image.jpg",
       alt: "Husnain Ali shaking hands with a client",
-    },
-    {
-      src: "/images/Hero-3rd.jpg",
-      alt: "Laptop on a desk showing a website Husnain built",
+      position: "30% center",
     },
     {
       src: "/images/about/My story-section left bottom side image.jpg",
       alt: "Husnain Ali standing in his workspace",
+      position: "62% center",
     },
   ],
+  statement: {
+    quote:
+      "I'm an operations analyst who builds the store, the website and the automation behind it.",
+    name: "Husnain Ali",
+    role: "Web & Automation Builder",
+  },
   experience: {
     heading: "An operations background, put to work for small businesses.",
     paragraphs: [
