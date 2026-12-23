@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Gochi_Hand, Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -23,6 +23,15 @@ const serif = Source_Serif_4({
   display: "swap",
 });
 
+/* Handwriting for small margin notes. Use the `font-hand` class. */
+const hand = Gochi_Hand({
+  variable: "--font-gochi",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: {
     default: `${site.name} — ${site.role}`,
@@ -36,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${hanken.variable} ${serif.variable} h-full antialiased`}
+      className={`${hanken.variable} ${serif.variable} ${hand.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <a href="#main" className="skip-link">

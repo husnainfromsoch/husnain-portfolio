@@ -47,7 +47,7 @@ export const socials = [
   {
     label: "Instagram",
     note: "Behind the builds",
-    href: "[TODO: your Instagram URL]",
+    href: "https://www.instagram.com/visioncraftbyhusnain/",
     icon: "instagram",
   },
   {
@@ -173,6 +173,8 @@ export const about = {
 export const secondJob = {
   statement:
     "You started a business to sell something you're good at. Somewhere along the way you also became the person who copies orders, chases replies and fixes the website. I take that second job off you.",
+  /* Handwritten note with an arrow, beside the paragraph */
+  note: "sound familiar?",
 };
 
 /* ------------------------ HOME: ONE DAY, TWO WAYS ------------------------ */

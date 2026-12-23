@@ -13,6 +13,7 @@ No text, images or branding from the reference are used.
 ## Style Foundations
 - Visual style: warm, calm, editorial. Solid colours only, no gradients.
 - Heading font: `Source Serif 4` (bold/semibold, tight tracking) on every h1–h3 via `font-display`; logo wordmark bold + italic
+- Handwriting font: `Gochi Hand` via `font-hand`, only for short margin notes in `--accent-text`
 - Body font: `font.family.primary=Hanken Grotesk`, `font.family.stack=Hanken Grotesk, system-ui, -apple-system, Segoe UI, sans-serif`, `font.size.base=18.4px`, `font.weight.base=400`, `font.lineHeight.base=30.36px`
 - Colour palette (CSS variables in `src/app/globals.css`):
   - `--ink` #14343A — main text (deep teal)
