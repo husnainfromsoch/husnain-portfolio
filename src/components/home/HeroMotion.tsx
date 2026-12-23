@@ -34,7 +34,7 @@ export default function HeroMotion({
   const reduced = useReducedMotionAfterMount();
 
   return (
-    <div className="relative mx-auto max-w-[560px] lg:mr-0">
+    <div className="relative mx-auto max-w-[460px] lg:mr-0">
       {/* Soft glow behind everything — static, no animated blur (cheap) */}
       <span
         aria-hidden="true"
@@ -58,7 +58,7 @@ export default function HeroMotion({
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
       >
         <TiltCard strength={5} className="relative">
-          <div className="aspect-[4/4.6] overflow-hidden rounded-card bg-accent-soft">
+          <div className="aspect-[4/4.6] overflow-hidden bg-accent-soft">
             <Image
               src={hero.portrait.src}
               alt={hero.portrait.alt}
@@ -66,7 +66,7 @@ export default function HeroMotion({
               height={1024}
               priority
               quality={90}
-              sizes="(max-width: 1024px) 90vw, 560px"
+              sizes="(max-width: 1024px) 90vw, 460px"
               className="h-full w-full object-cover object-top"
             />
           </div>
@@ -84,7 +84,7 @@ export default function HeroMotion({
           {hero.previews.map((img, i) => (
             <div
               key={img.src}
-              className={`absolute overflow-hidden rounded-btn border-4 border-card bg-card shadow-[0_18px_40px_rgba(20,52,58,0.16)] transition-transform duration-500 hover:-translate-y-1.5 ${previewPlacement[i]}`}
+              className={`absolute overflow-hidden border-4 border-card bg-card shadow-[0_18px_40px_rgba(20,52,58,0.16)] transition-transform duration-500 hover:-translate-y-1.5 ${previewPlacement[i]}`}
             >
               <Image
                 src={img.src}
