@@ -8,21 +8,18 @@ import { nav, navCta, site } from "@/content/site";
 import { ArrowRight } from "@/components/icons";
 import { RollingLabel } from "@/components/ui";
 
-/** Round "H" monogram + two-line wordmark. Used in the navbar and footer. */
+/** Serif wordmark: bold first word + italic second word (set in `site.logo`).
+    Used in the navbar and footer. */
 export function Logo() {
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label={`${site.brandFull}, home`}>
-      <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-display text-lg font-bold text-on-accent transition-transform duration-300 group-hover:rotate-[-8deg]">
-        {site.name.charAt(0)}
-        <span className="absolute inset-0 rounded-full ring-1 ring-ink/10 transition-[ring] duration-300" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.35rem] font-bold tracking-[-0.02em]">
-          {site.brand}
-        </span>
-        <span className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] opacity-55">
-          by {site.name}
-        </span>
+    <Link
+      href="/"
+      className="group inline-flex items-baseline font-serif text-[1.7rem] leading-none tracking-[-0.03em] sm:text-[1.9rem]"
+      aria-label={`${site.brandFull}, home`}
+    >
+      <span className="font-bold">{site.logo.bold}</span>
+      <span className="font-normal italic transition-colors duration-300 group-hover:text-accent">
+        {site.logo.italic}
       </span>
     </Link>
   );

@@ -19,6 +19,7 @@ const serif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
   axes: ["opsz"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 

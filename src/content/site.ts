@@ -12,6 +12,8 @@
 export const site = {
   brand: "Vision Craft",
   brandFull: "Vision Craft by Husnain",
+  /* Wordmark at the top-left (and in the footer): first word bold, second word italic */
+  logo: { bold: "Vision", italic: "Craft" },
   name: "Husnain Ali",
   role: "Web & Automation Builder",
   email: "husnainshopifyd@gmail.com",
