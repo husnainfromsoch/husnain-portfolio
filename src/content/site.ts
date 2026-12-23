@@ -33,7 +33,7 @@ export const nav = [
 ];
 
 /* The orange button in the top-right corner of every page */
-export const navCta = { label: "Book a free call", href: "/contact" };
+export const navCta = { label: "Book a free audit", href: "/contact" };
 
 /* The four ways people can reach me. `icon` picks the logo shown in the
    footer: "linkedin" | "instagram" | "whatsapp" | "email". */
@@ -74,7 +74,7 @@ export const hero = {
   highlight: "you sleep.",
   intro:
     "Leads answered. Tasks assigned. Clients onboarded. Reports ready by morning. I build the automations that run your daily operations, and the store or website your customers see, so the work keeps moving after you've closed the laptop.",
-  primaryCta: { label: "Book a free call", href: "/contact" },
+  primaryCta: { label: "Book a free audit", href: "/contact" },
   secondaryCta: { label: "See my work", href: "/work" },
   /* Small line under the buttons */
   note: "20 minutes. If you don't need me, I'll tell you.",
@@ -367,7 +367,7 @@ export const aboutPage = {
   chatCta: {
     headingStart: "Not sure what",
     headingAccent: "you need?",
-    text: "Book a free call. Tell me what's slowing your business down, and I'll tell you honestly whether a store, a website, an automation or none of them is the right fix.",
+    text: "Book a free audit. Tell me what's slowing your business down, and I'll tell you honestly whether a store, a website, an automation or none of them is the right fix.",
     secondary: { label: "See my work", href: "/work" },
   },
 };
@@ -529,7 +529,7 @@ export const servicesPage = {
   chatCta: {
     headingStart: "Not sure which one",
     headingAccent: "you need?",
-    text: "Book a free call and I'll tell you honestly what would help.",
+    text: "Book a free audit and I'll tell you honestly what would help.",
     secondary: { label: "See my work", href: "/work" },
   },
 };
@@ -575,7 +575,7 @@ export const workPage = {
   nextLabel: "Next project",
   cardCta: "Read case study",
   stackLabel: "Built with",
-  bookCta: "Book a free call",
+  bookCta: "Book a free audit",
   liveCta: "Visit the live site",
   closingCta: "Start a project like this",
   closingLabel: "The takeaway",
@@ -583,7 +583,7 @@ export const workPage = {
   chatCta: {
     headingStart: "Want a project",
     headingAccent: "like this?",
-    primary: "Book a free call",
+    primary: "Book a free audit",
     /* Shown when the project has no live site link */
     secondaryFallback: "See all work",
     photo: { src: "/images/husnain-removebg-preview.png", alt: "Husnain Ali" },
@@ -759,7 +759,7 @@ export const contactCta = {
   eyebrow: "Let's talk",
   heading: "Ready for a business that runs without you watching it?",
   sub: "Tell me what's slowing your business down. I'll tell you honestly whether a new site, an automation or neither is the right fix.",
-  primaryCta: { label: "Book a free call", href: "/contact" },
+  primaryCta: { label: "Book a free audit", href: "/contact" },
   secondaryCta: { label: "See my work", href: "/work" },
 };
 
@@ -818,7 +818,7 @@ export const footer = {
   cta: {
     heading: "Let's build the part that runs without you.",
     sub: "Tell me what's taking up too much of your week. I'll tell you honestly whether a new site, a workflow, or neither is the right fix.",
-    primaryCta: { label: "Book a free call", href: "/contact" },
+    primaryCta: { label: "Book a free audit", href: "/contact" },
   },
   tagline:
     "I'm Husnain, an operations analyst who builds. I build the automations that run your daily operations, and the stores and websites your customers see. I work with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
