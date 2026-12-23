@@ -2,6 +2,7 @@ import Image from "next/image";
 import { about } from "@/content/site";
 import { Button, Container, Heading } from "@/components/ui";
 import Reveal from "@/components/Reveal";
+import CountUp from "@/components/about/CountUp";
 
 export default function AboutPreview() {
   return (
@@ -32,8 +33,8 @@ export default function AboutPreview() {
               {about.stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col-reverse justify-end">
                   <dt className="mt-2 text-sm leading-snug text-muted">{stat.label}</dt>
-                  <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.02em]">
-                    {stat.value}
+                  <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tabular-nums tracking-[-0.02em]">
+                    <CountUp value={stat.value} />
                   </dd>
                 </div>
               ))}
