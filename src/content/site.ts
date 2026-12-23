@@ -18,7 +18,7 @@ export const site = {
   role: "Web & Automation Builder",
   email: "husnainshopifyd@gmail.com",
   phone: "+92 324 4763035",
-  location: "Based in Lahore, Pakistan — working with clients in Sweden, Estonia, Switzerland, the UK and Pakistan",
+  location: "Working remotely from Pakistan",
   calendlyUrl: "[TODO: your Cal.com or Calendly link]",
   availability: "Available for projects",
   year: 2026,
@@ -66,7 +66,7 @@ export const socials = [
 
 /* ---------------------------------- HERO --------------------------------- */
 export const hero = {
-  badge: "Web & Automation Builder · Lahore, working worldwide",
+  badge: "Web & Automation Builder · Working worldwide",
   availability: site.availability,
   /* Each item is one line of the big heading. The `highlight` words at the end
      of the last line are drawn like selected text on a screen. */
@@ -326,7 +326,7 @@ export const aboutPage = {
   outside: {
     heading: "Who you'll be talking to",
     paragraphs: [
-      "I live in Lahore, Pakistan, and most of my clients are a few time zones away. When it's early afternoon here, the working day is just starting in Sweden.",
+      "Most of my clients are a few time zones away. When it's early afternoon here in Pakistan, the working day is just starting in Sweden.",
       "Looking at how businesses run has left me with one habit: when I see someone do the same task twice, I start thinking about how it could do itself.",
       "There's no account manager and no support desk. You message me, I read it and I reply, usually within a day.",
     ],
@@ -821,7 +821,7 @@ export const footer = {
     primaryCta: { label: "Book a free call", href: "/contact" },
   },
   tagline:
-    "I'm Husnain, an operations analyst who builds. I build the automations that run your daily operations, and the stores and websites your customers see. I work remotely from Lahore with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
+    "I'm Husnain, an operations analyst who builds. I build the automations that run your daily operations, and the stores and websites your customers see. I work with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
   socialsHeading: "Say hello",
   sitemapHeading: "Pages",
   copyright: `© ${site.year} ${site.name}`,
