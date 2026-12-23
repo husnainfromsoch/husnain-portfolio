@@ -4,6 +4,7 @@ import Reveal from "@/components/Reveal";
 import { LinesReveal } from "@/components/TextReveal";
 import HeroMotion from "@/components/home/HeroMotion";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 /* Where each small preview card floats over the portrait */
 const previewPlacement = [
@@ -11,27 +12,32 @@ const previewPlacement = [
   "-right-4 top-10 w-[46%] rotate-[6deg] sm:-right-10",
 ];
 
-export default function Hero() {
-  const lastLine = hero.headline.length - 1;
+/* Text that looks selected with a cursor: solid block plus the two handles */
+function SelectedText({ children }: { children: ReactNode }) {
+  return (
+    <span className="relative mx-[0.12em] mb-[0.1em] mt-[0.16em] inline-block bg-accent px-[0.12em] pb-[0.16em] pt-[0.04em] text-on-accent">
+      <span aria-hidden="true" className="absolute -left-[3px] top-0 h-full w-[3px] bg-ink" />
+      <span aria-hidden="true" className="absolute -left-[7px] -top-[5px] size-[11px] rounded-full bg-ink" />
+      <span aria-hidden="true" className="absolute -right-[3px] top-0 h-full w-[3px] bg-ink" />
+      <span aria-hidden="true" className="absolute -bottom-[5px] -right-[7px] size-[11px] rounded-full bg-ink" />
+      {children}
+    </span>
+  );
+}
 
+export default function Hero() {
   return (
     <section className="overflow-hidden pt-10 pb-20 sm:pt-16 sm:pb-28">
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.95fr] lg:gap-12">
           {/* ---------------------------- Left: words --------------------------- */}
           <Reveal>
-            <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+            <h1 className="font-display text-[clamp(2.7rem,6vw,5rem)] font-bold leading-[1.02] tracking-[-0.03em]">
               <LinesReveal
-                lines={hero.headline.map((line, i) =>
-                  i === lastLine && line.endsWith(hero.highlight) ? (
-                    <>
-                      {line.slice(0, -hero.highlight.length)}
-                      <span className="text-accent">{hero.highlight}</span>
-                    </>
-                  ) : (
-                    line
-                  ),
-                )}
+                lines={[
+                  ...hero.headline,
+                  <SelectedText key="highlight">{hero.highlight}</SelectedText>,
+                ]}
               />
             </h1>
 
@@ -46,8 +52,9 @@ export default function Hero() {
               </Button>
             </div>
 
-            {/* Social proof card, like the reference */}
-            <div className="mt-10 inline-flex items-center gap-4 rounded-btn border border-line bg-card/60 py-3 pl-3 pr-6">
+            <p className="mt-4 text-sm text-muted">{hero.note}</p>
+
+            <div className="mt-9 inline-flex items-center gap-4 rounded-btn border border-line bg-card/60 py-3 pl-3 pr-6">
               <div className="flex -space-x-3" aria-hidden="true">
                 {hero.socialProof.thumbs.map((t) => (
                   <span

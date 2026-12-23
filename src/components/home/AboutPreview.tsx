@@ -1,45 +1,45 @@
+import Image from "next/image";
 import { about } from "@/content/site";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, Heading } from "@/components/ui";
 import Reveal from "@/components/Reveal";
-import ScrollRevealText from "@/components/ScrollRevealText";
-import AutomationFlow from "@/components/home/AutomationFlow";
 
 export default function AboutPreview() {
   return (
-    <section className="border-b border-line py-24 sm:py-36">
+    <section className="bg-accent-soft py-24 sm:py-32">
       <Container>
-        <ScrollRevealText
-          text={about.statement}
-          className="mx-auto max-w-5xl text-center font-display text-[clamp(1.45rem,2.8vw,2.25rem)] font-semibold leading-[1.25] tracking-[-0.02em]"
-        />
-
-        <div className="mt-14 grid gap-10 sm:mt-20 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1fr] lg:items-center lg:gap-20">
           <Reveal>
-            <div className="aspect-[3/2] overflow-hidden rounded-card bg-ink">
-              <AutomationFlow />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-paper">
+              <Image
+                src={about.photo.src}
+                alt={about.photo.alt}
+                fill
+                sizes="(max-width: 1024px) 90vw, 540px"
+                className="object-cover object-[54%_center]"
+              />
             </div>
           </Reveal>
 
-          <Reveal delay={0.1} className="lg:pt-2">
-            <p className="text-lg leading-relaxed text-ink/80">{about.body}</p>
+          <Reveal delay={0.1}>
+            <Heading>{about.heading}</Heading>
+            <div className="mt-7 max-w-xl space-y-5 text-base leading-relaxed text-ink/80 sm:text-lg">
+              {about.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-3 gap-x-5 border-t border-ink/15 pt-8">
               {about.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.02em]">
-                      {stat.value}
-                    </span>
-                    <span className="mt-3 block text-sm leading-snug text-muted sm:text-base">
-                      {stat.label}
-                    </span>
+                <div key={stat.label} className="flex flex-col-reverse justify-end">
+                  <dt className="mt-2 text-sm leading-snug text-muted">{stat.label}</dt>
+                  <dd className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-semibold leading-none tracking-[-0.02em]">
+                    {stat.value}
                   </dd>
                 </div>
               ))}
             </dl>
 
-            <div className="mt-12">
+            <div className="mt-10">
               <Button href={about.cta.href}>{about.cta.label}</Button>
             </div>
           </Reveal>

@@ -165,7 +165,7 @@ export function FeatureCarousel({
 
       {/* --------------------------- Right: card stack --------------------------- */}
       <div className="relative flex min-h-[560px] flex-1 items-center justify-center overflow-hidden bg-black px-5 py-14 sm:min-h-[620px] sm:px-12 lg:h-full lg:min-h-0 lg:py-12">
-        <div className="relative aspect-[4/5] w-full max-w-[420px]">
+        <div className="relative aspect-[3/4] w-full max-w-[420px] sm:aspect-[4/5]">
           {items.map((item, index) => {
             const s = status(index);
             const active = s === "active";

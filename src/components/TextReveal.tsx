@@ -70,7 +70,7 @@ export function LinesReveal({
   return (
     <>
       {lines.map((line, i) => (
-        <span key={i} className={`${mask} block`}>
+        <span key={i} className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
           {reduced ? (
             <span className="block">{line}</span>
           ) : (

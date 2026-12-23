@@ -68,14 +68,16 @@ export const socials = [
 export const hero = {
   badge: "Web & Automation Builder · Lahore, working worldwide",
   availability: site.availability,
-  /* Each item is one line of the big heading. The word in `highlight`
-     is shown in the accent colour. */
-  headline: ["I build the store,", "the website and", "the systems behind them."],
-  highlight: "behind them.",
+  /* Each item is one line of the big heading. The `highlight` words at the end
+     of the last line are drawn like selected text on a screen. */
+  headline: ["Your business", "has outgrown"],
+  highlight: "copy-paste.",
   intro:
-    "Shopify stores, custom websites and n8n automations for small businesses that are still doing too much by hand. You get one builder who thinks about how your business runs, not just how it looks.",
+    "You're good at what you sell. But orders still get typed into a sheet, follow-ups wait until evening, and the website isn't one you're proud to share. I build the store or site your customers see, and the automation that does the typing behind it.",
   primaryCta: { label: "Book a free call", href: "/contact" },
   secondaryCta: { label: "See my work", href: "/work" },
+  /* Small line under the buttons */
+  note: "20 minutes. If you don't need me, I'll tell you.",
   socialProof: {
     value: "11+",
     label: "Live projects",
@@ -121,12 +123,16 @@ export const marquee = [
 
 /* --------------------------------- ABOUT --------------------------------- */
 export const about = {
-  eyebrow: "About me",
-  /* This sentence fills in word by word as you scroll */
-  statement:
-    "I'm an operations analyst who builds the store, the website and the automation behind it, for small businesses doing too much by hand.",
-  body: "No account managers and no juniors behind the scenes. I map how your business runs, then build the Shopify store, website or n8n workflow that fixes what's slowing it down, for founders and small teams in Sweden, Estonia, Switzerland, the UK and Pakistan.",
+  heading: "I used to write up the problem. Now I build the fix.",
+  paragraphs: [
+    "I'm Husnain, an operations analyst by background. My work was finding where a business loses time and recommending what to change. Then I started building the changes myself: websites and stores first, then the automations that run behind them.",
+    "So there's no handover between a designer, a developer and someone who looks after the systems. You talk to me, I build it, and I'm the one who answers when you have a question.",
+  ],
   cta: { label: "More about me", href: "/about" },
+  photo: {
+    src: "/images/about/My story-section left bottom side image.jpg",
+    alt: "Husnain Ali standing beside his desk",
+  },
   /* Silent looping video next to the stats. To swap it, drop your own
      .mp4 into public/videos/ and change `src` (and `poster`, a still
      frame shown while the video loads). */
@@ -135,7 +141,7 @@ export const about = {
     poster: "/videos/about-placeholder-poster.jpg",
     label: "[TODO: describe your video] Placeholder stock clip of hands typing on a laptop",
   },
-  /* Animated n8n workflow shown next to the stats (replaces the video).
+  /* Animated n8n workflow shown on the home page under the "Tuesday" comparison.
      Change the words on each box here. */
   automation: {
     title: "New order workflow",
@@ -160,6 +166,84 @@ export const about = {
     { value: "5", label: "Countries served" },
     { value: "5", label: "Services, one builder" },
   ],
+};
+
+/* ------------------------- HOME: THE SECOND JOB -------------------------- */
+/* This paragraph fills in word by word as you scroll */
+export const secondJob = {
+  statement:
+    "You started a business to sell something you're good at. Somewhere along the way you also became the person who copies orders, chases replies and fixes the website. I take that second job off you.",
+};
+
+/* ------------------------ HOME: ONE DAY, TWO WAYS ------------------------ */
+/* An example day, not a client's results. Add or remove rows freely. */
+export const dayCompare = {
+  heading: "The same Tuesday, twice",
+  sub: "An example day in a small online business. First with everything done by hand, then with the right things built.",
+  beforeLabel: "By hand",
+  afterLabel: "Once it's built",
+  rows: [
+    {
+      time: "09:10",
+      event: "An order comes in",
+      before: "You copy it into a sheet, then write the confirmation yourself.",
+      after: "The sheet is filled in and the confirmation is sent. You pack the box.",
+    },
+    {
+      time: "11:30",
+      event: "Someone opens your store on their phone",
+      before: "They pinch, zoom, can't find the size guide and leave.",
+      after: "They find the product, get their questions answered and can check out.",
+    },
+    {
+      time: "15:00",
+      event: "A lead fills in your form",
+      before: "It sits in your inbox until somebody remembers it.",
+      after: "It's saved in your CRM and the first follow-up has already gone out.",
+    },
+    {
+      time: "20:45",
+      event: "Your social feed needs a post",
+      before: "You're on the sofa, trying to think of something to say.",
+      after: "It went out this morning. The month was planned in advance.",
+    },
+  ],
+  /* Text next to the animated workflow */
+  flow: {
+    heading: "This is 09:10, running on its own",
+    text: "One order arrives. The sheet, the customer email and the team message all happen without anyone touching them. I build workflows like this in n8n and connect them to the tools you already use.",
+    cta: { label: "How automation works", href: "/services#automation" },
+  },
+};
+
+/* ------------------------ HOME: AFTER YOU BOOK --------------------------- */
+export const nextSteps = {
+  heading: "What happens after you book",
+  steps: [
+    {
+      title: "We talk for 20 minutes",
+      description:
+        "Show me what's slow, broken or missing. You don't need a brief, and you don't need the technical words.",
+    },
+    {
+      title: "You get a plan and a timeline",
+      description:
+        "What I'd build, in what order, and how long it will take. No work starts until you've agreed to it.",
+    },
+    {
+      title: "I build it, then show you how it runs",
+      description:
+        "We test it with real use before it goes live. The site and the accounts are yours, and I show you how to make everyday changes.",
+    },
+  ],
+};
+
+/* Chat card that closes the home page */
+export const homeChatCta = {
+  headingStart: "What would you stop",
+  headingAccent: "doing by hand?",
+  text: "Bring me the task you're tired of, or the website you avoid sending people to. I'll tell you honestly whether a store, a site, an automation or none of them is the right fix.",
+  secondary: { label: "See my work", href: "/work" },
 };
 
 /* ------------------------------ ABOUT PAGE ------------------------------- */
@@ -402,6 +486,12 @@ export const services = [
   },
 ] as const;
 
+/* Heading above the services carousel on the home page */
+export const homeServices = {
+  heading: "What your customers see, and what keeps it running",
+  sub: "Stores, websites, visuals and social posts on the front. Automation at the back. Start with whichever one is costing you the most, and add the rest only if you need it.",
+};
+
 export const servicesSection = {
   eyebrow: "What I build",
   heading: "Five ways I remove manual work from your business",
@@ -429,10 +519,11 @@ export const servicesPage = {
 
 /* ------------------------------ CASE STUDIES ----------------------------- */
 export const workSection = {
-  eyebrow: "Selected work",
-  heading: "Recent projects",
-  sub: "Six projects that show the range, from a Pakistani hookah retailer to a blog that publishes itself.",
-  cta: { label: "See all 10 projects", href: "/work" },
+  heading: "Don't take my word for it. Click around.",
+  sub: "Every project here is live. Open the site, then read what I built and why.",
+  /* The project shown big at the top (its file name in src/content/projects/) */
+  lead: "soch",
+  cta: { label: "See all projects", href: "/work" },
 };
 
 export const workPage = {
@@ -608,8 +699,7 @@ export const testimonials = [
 
 /* ---------------------------------- FAQ ---------------------------------- */
 export const faqSection = {
-  eyebrow: "FAQ",
-  heading: "Common questions",
+  heading: "Before you book",
 };
 
 export const faqs = [
