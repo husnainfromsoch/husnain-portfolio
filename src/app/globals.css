@@ -6,21 +6,31 @@
    ========================================================= */
 :root {
   /* Colour */
-  --ink: #0C0407;         /* text.primary — main text            */
-  --black: #000000;       /* surface.base — dark sections        */
-  --paper: #F2F3F1;       /* surface.muted — main page background */
-  --card: #FFFFFF;        /* card surfaces                        */
-  --accent: #FC362D;      /* surface.raised — buttons, highlights */
-  --on-accent: #0C0407;   /* text ON accent fills (5.5:1, passes AA; white would fail) */
-  --accent-text: #C81E16; /* accent for SMALL text on light bg (5:1, passes AA) */
-  --accent-soft: #FFE1DE; /* solid soft tint for large blocks     */
-  --muted: #6B6B6B;       /* secondary text (4.7:1 on paper)      */
-  --line: #DADBD7;        /* hairline borders                     */
+  --ink: #14343A;         /* text.primary — main text (deep teal)          */
+  --black: #0B1D21;       /* text.inverse — dark sections (soft teal-black) */
+  --paper: #F5F1E9;       /* text.tertiary — main page background (cream)  */
+  --card: #FFFDF8;        /* card surfaces, a touch lighter than paper      */
+  --accent: #E55E34;      /* surface.muted — buttons, highlights (orange)   */
+  --on-accent: #0B1D21;   /* text ON accent fills (4.9:1, passes AA; white would fail) */
+  --accent-text: #B8441F; /* accent for SMALL text on cream (4.8:1, passes AA) */
+  --accent-soft: #E9E2D4; /* surface.strong — soft blocks, alt sections     */
+  --muted: #3B4C50;       /* text.secondary — secondary text (8:1 on paper) */
+  --line: #DDD5C6;        /* hairline borders                               */
 
   /* Radius */
-  --radius-small: 10px;     /* chips, small cards                   */
-  --radius-large: 40px;     /* large cards, image frames            */
-  --radius-pill: 999px;     /* CTA buttons — fully rounded ends     */
+  --radius-small: 4px;      /* radius.xs — chips, small elements      */
+  --radius-large: 40px;     /* large cards, image frames              */
+  --radius-pill: 999px;     /* radius.sm — buttons, badges            */
+
+  /* Shadow (shadow.1) */
+  --shadow-soft: 0 2px 4px 0 rgba(43, 39, 35, 0.05), 0 30px 60px -30px rgba(43, 39, 35, 0.28);
+
+  /* Motion durations */
+  --dur-instant: 180ms;
+  --dur-fast: 200ms;
+  --dur-normal: 250ms;
+  --dur-slow: 300ms;
+  --dur-slower: 800ms;
 
   /* Focus ring — visible on light, dark and accent surfaces */
   --focus-ring: var(--accent);
@@ -38,15 +48,15 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
 
-  /* Poppins everywhere (change the font in src/app/layout.tsx) */
-  --font-sans: var(--font-poppins);
-  --font-display: var(--font-poppins);
+  /* Hanken Grotesk everywhere (change the font in src/app/layout.tsx) */
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-hanken);
 
   /* Type scale (Design.md font.size.*) */
   --text-xs: 12px;
   --text-sm: 14px;
-  --text-base: 16px;
-  --text-base--line-height: 26px;
+  --text-base: 18.4px;
+  --text-base--line-height: 30.36px;
   --text-lg: 20px;
   --text-xl: 22px;
   --text-2xl: 24px;
@@ -56,6 +66,8 @@
   --radius-btn: var(--radius-small);
   --radius-cta: var(--radius-pill); /* fully rounded pill buttons */
   --radius-card: var(--radius-large);
+
+  --shadow-card: var(--shadow-soft);
 }
 
 html {
@@ -66,9 +78,9 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 18.4px;
   font-weight: 400;
-  line-height: 26px;
+  line-height: 30.36px;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -21,13 +21,14 @@ Target clients: small businesses in Sweden, UAE, US and Estonia.
 - Do NOT copy its text, images, logos or brand name. All copy is written fresh for Husnain.
 
 ## Design rules
-- Bold, eye-catchy SOLID colors. **No gradients anywhere** (backgrounds, text or buttons).
-- Colors live as CSS variables / Tailwind theme tokens in ONE place so they are easy to change.
-  Starting palette (can change later):
-  - `--ink` #0E0E0E (text, dark sections)
-  - `--paper` #F4F1EA (main background)
-  - `--accent` #FF5B1F (buttons, highlights, badges)
-  - `--muted` #6B6B6B (secondary text)
+- Warm, calm SOLID colors. **No gradients anywhere** (backgrounds, text or buttons).
+- Colors live as CSS variables / Tailwind theme tokens in ONE place (`src/app/globals.css`).
+  Full palette, font, radius, shadow and motion tokens are in `Design.md`. Key colors:
+  - `--ink` #14343A (text)  · `--black` #0B1D21 (dark sections)
+  - `--paper` #F5F1E9 (main background) · `--accent-soft` #E9E2D4 (soft blocks)
+  - `--accent` #E55E34 (buttons, highlights, badges)
+  - `--muted` #3B4C50 (secondary text)
+- Font: Hanken Grotesk (set in `src/app/layout.tsx`).
 - Large bold headings, generous whitespace, rounded image cards.
 - Motion: Lenis smooth scroll, scroll-reveal on sections, subtle 3D tilt on hero images,
   infinite marquee strips (client logos / skills), hover lift on cards.

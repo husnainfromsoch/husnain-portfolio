@@ -53,7 +53,7 @@ export default function WorkExplorer({ projects }: { projects: Project[] }) {
     <div>
       {/* ---------- Sticky toolbar ---------- */}
       <div className="sticky top-[84px] z-30 -mx-1 sm:mx-0">
-        <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-card p-2 shadow-[0_12px_30px_rgba(12,4,7,0.06)] xl:flex-row xl:items-center xl:justify-between xl:rounded-full">
+        <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-card p-2 shadow-[0_12px_30px_rgba(20,52,58,0.06)] xl:flex-row xl:items-center xl:justify-between xl:rounded-full">
           <div
             role="tablist"
             aria-label={workPage.filterLabel}
@@ -409,7 +409,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
         style={{ left: sx, top: sy }}
         animate={{ scale: hovered ? 1 : 0.6, opacity: hovered ? 1 : 0 }}
         transition={{ duration: 0.35, ease }}
-        className="pointer-events-none absolute z-20 -ml-[170px] -mt-[128px] hidden h-[256px] w-[340px] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_rgba(12,4,7,0.3)] lg:block"
+        className="pointer-events-none absolute z-20 -ml-[170px] -mt-[128px] hidden h-[256px] w-[340px] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_rgba(20,52,58,0.3)] lg:block"
       >
         <AnimatePresence initial={false}>
           {hovered && (

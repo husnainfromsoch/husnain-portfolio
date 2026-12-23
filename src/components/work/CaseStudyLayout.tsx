@@ -130,7 +130,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                     sizes="(min-width: 1024px) 560px, 100vw"
                     quality={90}
                     priority={i === 0}
-                    className="block h-auto w-full rounded-[10px] border border-line shadow-[0_18px_40px_-20px_rgba(14,14,14,0.3)]"
+                    className="block h-auto w-full rounded-[10px] border border-line shadow-[0_18px_40px_-20px_rgba(20,52,58,0.3)]"
                   />
                 ))}
               </Reveal>

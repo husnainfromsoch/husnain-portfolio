@@ -50,7 +50,7 @@ export default function ServiceJumpNav({ services }: { services: readonly Servic
             aria-selected={isActive}
             className={`group relative flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
               isActive
-                ? "border-ink bg-ink text-paper shadow-[0_8px_20px_rgba(12,4,7,0.18)]"
+                ? "border-ink bg-ink text-paper shadow-[0_8px_20px_rgba(20,52,58,0.18)]"
                 : "border-line bg-card text-ink/70 hover:border-ink/40 hover:text-ink"
             }`}
           >

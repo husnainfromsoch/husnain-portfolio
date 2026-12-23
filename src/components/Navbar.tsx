@@ -71,7 +71,7 @@ function NavLinks() {
       {pill && (
         <motion.span
           aria-hidden="true"
-          className="absolute top-1/2 h-10 -translate-y-1/2 rounded-full bg-accent shadow-[0_6px_16px_rgba(252,54,45,0.3)]"
+          className="absolute top-1/2 h-10 -translate-y-1/2 rounded-full bg-accent shadow-[0_6px_16px_rgba(229,94,52,0.3)]"
           animate={{ left: pill.left, width: pill.width }}
           transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }}
         />
@@ -114,7 +114,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-300 ${
         scrolled || open
-          ? "border-line bg-paper shadow-[0_8px_24px_rgba(12,4,7,0.05)]"
+          ? "border-line bg-paper shadow-[0_8px_24px_rgba(20,52,58,0.05)]"
           : "border-transparent bg-paper"
       }`}
     >

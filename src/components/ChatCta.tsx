@@ -24,7 +24,7 @@ export default function ChatCta({ headingStart, headingAccent, text, secondary, 
     <section className={`py-10 sm:py-14 ${className}`}>
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-card border border-line bg-card shadow-[0_30px_60px_-30px_rgba(12,4,7,0.18)]">
+          <div className="relative overflow-hidden rounded-card border border-line bg-card shadow-[0_30px_60px_-30px_rgba(20,52,58,0.18)]">
             {/* Faint dot grid */}
             <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full text-ink opacity-[0.09]">
               <defs>
@@ -36,7 +36,7 @@ export default function ChatCta({ headingStart, headingAccent, text, secondary, 
             </svg>
 
             <div className="relative flex flex-col items-center gap-6 px-6 py-8 text-center sm:px-10 sm:py-10 md:flex-row md:gap-10 md:text-left lg:px-14 lg:py-11">
-              <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft shadow-[0_14px_30px_-12px_rgba(12,4,7,0.3)] sm:size-32 lg:size-36">
+              <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-[5px] border-card bg-accent-soft shadow-[0_14px_30px_-12px_rgba(20,52,58,0.3)] sm:size-32 lg:size-36">
                 <Image src={photo.src} alt={photo.alt} fill sizes="144px" className="object-cover object-top pt-2" />
               </div>
 

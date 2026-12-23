@@ -51,7 +51,7 @@ export default function Story() {
               className="relative mx-auto mb-8 max-w-[420px] lg:mx-0 lg:ml-auto"
             >
               <TiltCard strength={4} className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-accent-soft shadow-[0_30px_60px_-20px_rgba(12,4,7,0.35)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-accent-soft shadow-[0_30px_60px_-20px_rgba(20,52,58,0.35)]">
                   <Image
                     src={right.src}
                     alt={right.alt}
@@ -62,7 +62,7 @@ export default function Story() {
                 </div>
 
                 {/* Bottom-left print: the wide photo */}
-                <div className="absolute -left-4 bottom-10 w-[58%] overflow-hidden rounded-btn border-4 border-paper bg-card shadow-[0_18px_40px_rgba(12,4,7,0.22)] -rotate-6 sm:-left-12">
+                <div className="absolute -left-4 bottom-10 w-[58%] overflow-hidden rounded-btn border-4 border-paper bg-card shadow-[0_18px_40px_rgba(20,52,58,0.22)] -rotate-6 sm:-left-12">
                   <div className="relative aspect-[16/9]">
                     <Image
                       src={leftBottom.src}
@@ -75,7 +75,7 @@ export default function Story() {
                 </div>
 
                 {/* Top-right print: the square photo */}
-                <div className="absolute -right-3 top-8 w-[42%] overflow-hidden rounded-btn border-4 border-paper bg-card shadow-[0_18px_40px_rgba(12,4,7,0.22)] rotate-6 sm:-right-10">
+                <div className="absolute -right-3 top-8 w-[42%] overflow-hidden rounded-btn border-4 border-paper bg-card shadow-[0_18px_40px_rgba(20,52,58,0.22)] rotate-6 sm:-right-10">
                   <div className="relative aspect-square">
                     <Image
                       src={leftTop.src}
@@ -89,7 +89,7 @@ export default function Story() {
               </TiltCard>
 
               {/* Accent tag, premium finishing detail */}
-              <span className="absolute -bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-paper shadow-[0_12px_28px_rgba(12,4,7,0.3)] sm:left-8 sm:translate-x-0">
+              <span className="absolute -bottom-5 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-paper shadow-[0_12px_28px_rgba(20,52,58,0.3)] sm:left-8 sm:translate-x-0">
                 <span className="size-1.5 rounded-full bg-accent" />
                 My story
               </span>

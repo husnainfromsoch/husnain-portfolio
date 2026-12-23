@@ -70,7 +70,7 @@ export default function HeroMotion({
           </div>
 
           {/* Availability chip */}
-          <p className="absolute left-5 top-5 inline-flex items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-xs font-semibold shadow-[0_8px_24px_rgba(14,14,14,0.08)] sm:text-sm">
+          <p className="absolute left-5 top-5 inline-flex items-center gap-2.5 rounded-full bg-card px-4 py-2.5 text-xs font-semibold shadow-[0_8px_24px_rgba(20,52,58,0.08)] sm:text-sm">
             <span className="relative flex size-2.5">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-70" />
               <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
@@ -82,7 +82,7 @@ export default function HeroMotion({
           {hero.previews.map((img, i) => (
             <div
               key={img.src}
-              className={`absolute overflow-hidden rounded-btn border-4 border-card bg-card shadow-[0_18px_40px_rgba(14,14,14,0.16)] transition-transform duration-500 hover:-translate-y-1.5 ${previewPlacement[i]}`}
+              className={`absolute overflow-hidden rounded-btn border-4 border-card bg-card shadow-[0_18px_40px_rgba(20,52,58,0.16)] transition-transform duration-500 hover:-translate-y-1.5 ${previewPlacement[i]}`}
             >
               <Image
                 src={img.src}

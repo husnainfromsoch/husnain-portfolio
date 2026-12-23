@@ -108,7 +108,7 @@ function Node({
         width={w}
         height={h}
         rx="12"
-        fill="#161616"
+        fill="#132A2F"
         stroke="rgba(255,255,255,0.14)"
         strokeWidth="1.2"
       />

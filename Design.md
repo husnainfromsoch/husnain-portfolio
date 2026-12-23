@@ -1,21 +1,32 @@
-# Elevate
+# Vision Craft by Husnain — Design system
 
 ## Mission
-Create implementation-ready, token-driven UI guidance for Elevate that is optimized for consistency, accessibility, and fast delivery across marketing site.
+Token-driven UI guidance for Husnain's personal portfolio: consistent, accessible and fast to change.
+Visual foundations are taken from a reference site (colours, type, radius, shadow, motion only).
+No text, images or branding from the reference are used.
 
 ## Brand
-- Product/brand: Elevate
-- URL: https://elevate-template.framer.website/
-- Audience: buyers, teams, and decision-makers
-- Product surface: marketing site
+- Product/brand: Vision Craft by Husnain
+- Audience: small business owners in Sweden, UAE, US and Estonia
+- Product surface: personal portfolio / marketing site
 
 ## Style Foundations
-- Visual style: clean, functional, implementation-oriented
-- Main font style: `font.family.primary=Inter Display`, `font.family.stack=Inter Display, Inter Display Placeholder, sans-serif`, `font.size.base=16px`, `font.weight.base=400`, `font.lineHeight.base=26px`
-- Typography scale: `font.size.xs=12px`, `font.size.sm=14px`, `font.size.md=16px`, `font.size.lg=20px`, `font.size.xl=22px`, `font.size.2xl=24px`, `font.size.3xl=28px`, `font.size.4xl=32px`
-- Color palette: `color.text.primary=#0c0407`, `color.surface.base=#000000`, `color.text.tertiary=#0000ee`, `color.text.inverse=#0f0f0f`, `color.surface.muted=#f2f3f1`, `color.surface.raised=#fc362d`
-- Spacing scale: `space.1=4px`, `space.2=8px`, `space.3=10px`, `space.4=12px`, `space.5=20px`, `space.6=32px`
-- Radius/shadow/motion tokens: `radius.xs=10px`, `radius.sm=40px`
+- Visual style: warm, calm, editorial. Solid colours only, no gradients.
+- Main font: `font.family.primary=Hanken Grotesk`, `font.family.stack=Hanken Grotesk, system-ui, -apple-system, Segoe UI, sans-serif`, `font.size.base=18.4px`, `font.weight.base=400`, `font.lineHeight.base=30.36px`
+- Colour palette (CSS variables in `src/app/globals.css`):
+  - `--ink` #14343A — main text (deep teal)
+  - `--muted` #3B4C50 — secondary text
+  - `--paper` #F5F1E9 — page background (cream)
+  - `--card` #FFFDF8 — card surfaces
+  - `--accent-soft` #E9E2D4 — soft blocks, alternate sections
+  - `--accent` #E55E34 — buttons, highlights (orange)
+  - `--on-accent` #0B1D21 — text on orange (white fails contrast)
+  - `--accent-text` #B8441F — small orange text on cream
+  - `--black` #0B1D21 — dark sections
+  - `--line` #DDD5C6 — borders
+- Radius: `radius.xs=4px` (small elements), `radius.pill=999px` (buttons, badges), `radius.large=40px` (image cards)
+- Shadow: `shadow.1=0 2px 4px rgba(43,39,35,.05), 0 30px 60px -30px rgba(43,39,35,.28)`
+- Motion: `instant=180ms`, `fast=200ms`, `normal=250ms`, `slow=300ms`, `slower=800ms`
 
 ## Accessibility
 - Target: WCAG 2.2 AA
@@ -60,9 +71,6 @@ Concise, confident, implementation-focused.
 - Include keyboard, pointer, and touch behavior.
 - Include spacing and typography token requirements.
 - Include long-content, overflow, and empty-state handling.
-- Include known page component density: links (22), buttons (1), lists (1).
-
-- Extraction diagnostics: Audience and product surface inference confidence is low; verify generated brand context.
 
 ## Quality Gates
 - Every non-negotiable rule must use "must".
