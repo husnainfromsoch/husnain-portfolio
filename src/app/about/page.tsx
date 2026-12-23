@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { aboutPage, site } from "@/content/site";
 import {
-  AboutCta,
   AboutIntro,
   ExperienceBand,
   OutsideWork,
@@ -10,6 +9,7 @@ import {
   WaysToWork,
 } from "@/components/about/AboutSections";
 import Process from "@/components/about/Process";
+import ChatCta from "@/components/ChatCta";
 
 export const metadata: Metadata = {
   title: `About — ${site.brandFull}`,
@@ -26,7 +26,12 @@ export default function AboutPage() {
       <OutsideWork />
       <WaysToWork />
       <Process />
-      <AboutCta />
+      <ChatCta
+        headingStart={aboutPage.chatCta.headingStart}
+        headingAccent={aboutPage.chatCta.headingAccent}
+        text={aboutPage.chatCta.text}
+        secondary={aboutPage.chatCta.secondary}
+      />
     </>
   );
 }

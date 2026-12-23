@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { aboutPage, marquee, services } from "@/content/site";
 import { projects } from "@/content/projects";
-import { Button, Container } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { ArrowUpRight } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import { toolLogos } from "@/components/ToolLogos";
@@ -264,28 +264,6 @@ export function WaysToWork() {
           ))}
         </ul>
       </Container>
-    </section>
-  );
-}
-
-/* 7. Final call — dark band, centred */
-export function AboutCta() {
-  const { cta } = aboutPage;
-  return (
-    <section className="px-2.5 sm:px-4">
-      <div className="rounded-[28px] bg-black py-24 text-center text-paper sm:rounded-card sm:py-32">
-      <Container>
-        <Reveal>
-          <h2 className="mx-auto max-w-2xl font-serif text-[clamp(2.6rem,5.8vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-            {cta.heading}
-          </h2>
-          <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-paper/75 sm:text-lg">{cta.sub}</p>
-          <div className="mt-10">
-            <Button href={cta.button.href}>{cta.button.label}</Button>
-          </div>
-        </Reveal>
-      </Container>
-      </div>
     </section>
   );
 }

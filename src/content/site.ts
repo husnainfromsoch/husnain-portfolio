@@ -265,10 +265,12 @@ export const aboutPage = {
       },
     ],
   },
-  cta: {
-    heading: "Not sure what you need?",
-    sub: "Book a free call. Tell me what's slowing your business down, and I'll tell you honestly whether a store, a website, an automation or none of them is the right fix.",
-    button: { label: "Book a free call", href: "/contact" },
+  /* Same chat card as the Work and Services pages (photo + question + two buttons) */
+  chatCta: {
+    headingStart: "Not sure what",
+    headingAccent: "you need?",
+    text: "Book a free call. Tell me what's slowing your business down, and I'll tell you honestly whether a store, a website, an automation or none of them is the right fix.",
+    secondary: { label: "See my work", href: "/work" },
   },
 };
 
