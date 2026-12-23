@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BrandThumb from "@/components/work/BrandThumb";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Project } from "@/content/projects";
@@ -13,7 +13,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 type Stat = { value: number; label: string };
 
 /** Dark stage at the top of /work: giant title, live counts and a
-    moving strip of real project covers. */
+    moving strip of branded project tiles. */
 export default function WorkHero({
   projects,
   stats,
@@ -137,14 +137,7 @@ export default function WorkHero({
                       tabIndex={copy === 1 ? -1 : undefined}
                       className="group relative block h-[150px] w-[200px] overflow-hidden rounded-[18px] bg-paper/10 sm:h-[210px] sm:w-[280px] sm:rounded-[22px]"
                     >
-                      <Image
-                        src={p.cover.src}
-                        alt={copy === 1 ? "" : p.cover.alt}
-                        fill
-                        sizes="280px"
-                        style={{ objectPosition: p.cover.position ?? "center" }}
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                      />
+                      <BrandThumb project={p} sizes="280px" compact />
                       <span className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-full bg-black px-3.5 py-2 text-xs font-semibold text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                         {p.title}
                         <ArrowUpRight className="size-3.5 text-accent" />

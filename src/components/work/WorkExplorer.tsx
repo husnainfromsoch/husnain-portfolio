@@ -2,7 +2,6 @@
 
 import { useMemo, useRef, useState, type PointerEvent, type SVGProps } from "react";
 import BrandThumb from "@/components/work/BrandThumb";
-import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -362,14 +361,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
                 {pad(i + 1)}
               </span>
               <span className="relative block aspect-[4/3] w-16 overflow-hidden rounded-[10px] bg-ink lg:hidden">
-                <Image
-                  src={project.cover.src}
-                  alt=""
-                  fill
-                  sizes="64px"
-                  style={{ objectPosition: project.cover.position ?? "center" }}
-                  className="object-cover"
-                />
+                <BrandThumb project={project} sizes="64px" compact />
               </span>
 
               <span className="relative min-w-0">
@@ -417,14 +409,7 @@ function ProjectIndex({ projects }: { projects: Project[] }) {
               transition={{ duration: 0.45, ease }}
               className="absolute inset-0"
             >
-              <Image
-                src={hovered.cover.src}
-                alt=""
-                fill
-                sizes="340px"
-                style={{ objectPosition: hovered.cover.position ?? "center" }}
-                className="object-cover"
-              />
+              <BrandThumb project={hovered} sizes="340px" compact />
             </motion.div>
           )}
         </AnimatePresence>
