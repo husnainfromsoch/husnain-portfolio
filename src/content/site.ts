@@ -324,11 +324,11 @@ export const aboutPage = {
     toolsLabel: "Platforms and tools I build with",
   },
   outside: {
-    heading: "Outside work",
+    heading: "Who you'll be talking to",
     paragraphs: [
-      "[TODO: where you're from and where you live now]",
-      "[TODO: what you enjoy outside work, like sport, travel or hobbies]",
-      "[TODO: one personal detail clients would like to know about you]",
+      "I live in Lahore, Pakistan, and most of my clients are a few time zones away. When it's early afternoon here, the working day is just starting in Sweden.",
+      "Looking at how businesses run has left me with one habit: when I see someone do the same task twice, I start thinking about how it could do itself.",
+      "There's no account manager and no support desk. You message me, I read it and I reply, usually within a day.",
     ],
     image: {
       src: "/images/Husnain-hero-2.jpg",
