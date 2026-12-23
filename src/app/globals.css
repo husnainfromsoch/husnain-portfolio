@@ -51,6 +51,7 @@
   /* Hanken Grotesk everywhere (change the font in src/app/layout.tsx) */
   --font-sans: var(--font-hanken);
   --font-display: var(--font-hanken);
+  --font-serif: var(--font-source-serif); /* editorial headings, `font-serif` */
 
   /* Type scale (Design.md font.size.*) */
   --text-xs: 12px;

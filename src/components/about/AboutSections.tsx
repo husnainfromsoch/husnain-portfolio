@@ -10,7 +10,7 @@ import { toolLogos } from "@/components/ToolLogos";
 /* All About page sections, top to bottom. Text lives in `aboutPage`
    (src/content/site.ts); nothing is typed in here. */
 
-const h2 = "font-display text-[clamp(1.9rem,3.6vw,2.9rem)] font-semibold leading-[1.08] tracking-[-0.025em]";
+const h2 = "font-serif text-[clamp(2rem,3.8vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.02em]";
 
 /* 1. Hero — big greeting on the left, portrait with a solid colour block behind it */
 export function AboutIntro() {
@@ -19,26 +19,26 @@ export function AboutIntro() {
 
   return (
     <section className="pb-20 pt-12 sm:pb-28 sm:pt-20">
-      <Container className="grid items-center gap-12 md:grid-cols-[1.25fr_1fr] md:gap-16">
-        <Reveal>
-          <h1 className="font-display text-[clamp(2.8rem,7vw,5.4rem)] font-semibold leading-[1] tracking-[-0.035em]">
+      <Container className="grid items-end gap-12 md:grid-cols-[1.3fr_1fr] md:gap-16">
+        <Reveal className="md:pb-10">
+          <h1 className="font-serif text-[clamp(3.2rem,8.2vw,6.4rem)] font-bold leading-[0.95] tracking-[-0.035em]">
             {hero.greeting}
           </h1>
-          <p className="mt-6 max-w-xl text-[clamp(1.25rem,2.2vw,1.65rem)] leading-[1.35] tracking-[-0.01em] text-ink">
+          <p className="mt-7 max-w-[38rem] text-pretty font-serif text-[clamp(1.45rem,2.6vw,2.15rem)] leading-[1.22] tracking-[-0.01em] text-ink">
             {before}
-            <span className="relative whitespace-nowrap">
-              <span className="relative z-10">{hero.highlight}</span>
+            <span className="relative">
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-[0.08em] h-[0.38em] rounded-[2px] bg-accent/30"
+                className="absolute -inset-x-1 bottom-[0.02em] h-[0.48em] rounded-[3px] bg-accent/40"
               />
+              <span className="relative">{hero.highlight}</span>
             </span>
             {after}
           </p>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-muted">{hero.small}</p>
+          <p className="mt-9 max-w-lg text-base leading-relaxed text-muted">{hero.small}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative mx-auto w-full max-w-[420px] pb-5 pr-5">
+        <Reveal delay={0.1} className="relative ml-auto w-full max-w-[460px] pb-8 pr-6">
           {/* Solid block offset behind the photo */}
           <span aria-hidden="true" className="absolute bottom-0 right-0 h-[45%] w-[55%] rounded-btn bg-accent" />
           <div className="relative aspect-[4/5] overflow-hidden rounded-btn shadow-card">
@@ -47,7 +47,7 @@ export function AboutIntro() {
               alt={hero.portrait.alt}
               fill
               priority
-              sizes="(min-width: 768px) 420px, 90vw"
+              sizes="(min-width: 768px) 460px, 90vw"
               className="object-cover"
             />
           </div>
@@ -79,7 +79,7 @@ export function StoryBand() {
                 key={i}
                 className={`break-inside-avoid ${
                   i === 0
-                    ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-display first-letter:text-[3.6rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-accent-text"
+                    ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[3.8rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-accent-text"
                     : ""
                 }`}
               >
@@ -228,7 +228,7 @@ export function WaysToWork() {
                 className="group grid gap-3 py-8 transition-colors duration-300 md:grid-cols-[1fr_1.2fr_auto] md:items-center md:gap-10"
               >
                 <span>
-                  <span className="block font-display text-[clamp(1.4rem,2.2vw,1.75rem)] font-semibold tracking-[-0.02em] text-accent-text">
+                  <span className="block font-serif text-[clamp(1.5rem,2.3vw,1.9rem)] font-semibold tracking-[-0.015em] text-accent-text">
                     {s.title}
                   </span>
                   <span className="mt-2 block max-w-sm text-[15px] leading-relaxed text-ink/80">{s.short}</span>
@@ -254,7 +254,7 @@ export function AboutCta() {
       <div className="rounded-[28px] bg-black py-24 text-center text-paper sm:rounded-card sm:py-32">
       <Container>
         <Reveal>
-          <h2 className="mx-auto max-w-2xl font-display text-[clamp(2.4rem,5.6vw,4.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+          <h2 className="mx-auto max-w-2xl font-serif text-[clamp(2.6rem,5.8vw,4.6rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
             {cta.heading}
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-paper/75 sm:text-lg">{cta.sub}</p>
