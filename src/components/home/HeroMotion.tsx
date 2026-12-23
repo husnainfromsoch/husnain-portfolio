@@ -65,7 +65,7 @@ export default function HeroMotion({
               width={1024}
               height={1024}
               priority
-              quality={95}
+              quality={90}
               sizes="(max-width: 1024px) 90vw, 560px"
               className="h-full w-full origin-top scale-[1.24] object-cover object-top"
             />

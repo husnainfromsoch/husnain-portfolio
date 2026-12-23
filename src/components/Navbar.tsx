@@ -25,23 +25,28 @@ export function Logo() {
   );
 }
 
-/** Desktop nav links with a soft pill that slides between them — sits
-    under the active page by default, and follows the cursor on hover. */
+/** Is this nav link the current page? "/" only matches the home page itself. */
+function isActive(pathname: string, href: string) {
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+/** Desktop nav links. The current page is darker with a thin accent underline;
+    the underline slides to whichever link the cursor is on. */
 function NavLinks() {
   const pathname = usePathname();
   const listRef = useRef<HTMLUListElement>(null);
-  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const [line, setLine] = useState<{ left: number; width: number } | null>(null);
   const [highlighted, setHighlighted] = useState<string | undefined>(undefined);
 
-  const activeHref = nav.find((item) => pathname.startsWith(item.href))?.href;
+  const activeHref = nav.find((item) => isActive(pathname, item.href))?.href;
 
   const moveTo = (href: string) => {
     const list = listRef.current;
-    const el = list?.querySelector<HTMLElement>(`[data-href="${href}"]`);
+    const el = list?.querySelector<HTMLElement>(`[data-href="${href}"] [data-label]`);
     if (el && list) {
       const listRect = list.getBoundingClientRect();
       const elRect = el.getBoundingClientRect();
-      setPill({ left: elRect.left - listRect.left, width: elRect.width });
+      setLine({ left: elRect.left - listRect.left, width: elRect.width });
     }
     setHighlighted(href);
   };
@@ -49,7 +54,7 @@ function NavLinks() {
   useLayoutEffect(() => {
     if (activeHref) moveTo(activeHref);
     else {
-      setPill(null);
+      setLine(null);
       setHighlighted(undefined);
     }
     // re-measure on resize, since widths can shift
@@ -62,19 +67,19 @@ function NavLinks() {
   return (
     <ul
       ref={listRef}
-      onMouseLeave={() => activeHref && moveTo(activeHref)}
+      onMouseLeave={() => (activeHref ? moveTo(activeHref) : (setLine(null), setHighlighted(undefined)))}
       className="relative hidden items-center gap-1 md:flex"
     >
-      {pill && (
+      {line && (
         <motion.span
           aria-hidden="true"
-          className="absolute top-1/2 h-10 -translate-y-1/2 rounded-full bg-accent shadow-[0_6px_16px_rgba(229,94,52,0.3)]"
-          animate={{ left: pill.left, width: pill.width }}
+          className="absolute bottom-1 h-[2px] rounded-full bg-accent"
+          animate={{ left: line.left, width: line.width }}
           transition={{ type: "spring", stiffness: 380, damping: 34, mass: 0.7 }}
         />
       )}
       {nav.map((item) => {
-        const active = pathname.startsWith(item.href);
+        const active = isActive(pathname, item.href);
         const isHighlighted = highlighted === item.href;
         return (
           <li key={item.href}>
@@ -83,11 +88,11 @@ function NavLinks() {
               data-href={item.href}
               onMouseEnter={() => moveTo(item.href)}
               aria-current={active ? "page" : undefined}
-              className={`relative z-10 block rounded-full px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${
-                isHighlighted ? "text-on-accent" : "text-ink/65 hover:text-ink"
+              className={`relative z-10 block px-3.5 py-2.5 text-[15px] font-medium transition-colors duration-200 lg:px-4 ${
+                isHighlighted || active ? "text-ink" : "text-ink/60 hover:text-ink"
               }`}
             >
-              {item.label}
+              <span data-label>{item.label}</span>
             </Link>
           </li>
         );
@@ -159,7 +164,7 @@ export default function Navbar() {
       {open && (
         <div id="mobile-menu" className="border-t border-line bg-paper md:hidden">
           <ul className="mx-auto max-w-[1280px] px-5 py-4 sm:px-8">
-            {[{ label: "Home", href: "/" }, ...nav].map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
