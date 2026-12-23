@@ -78,20 +78,6 @@ export const hero = {
   secondaryCta: { label: "See my work", href: "/work" },
   /* Small line under the buttons */
   note: "20 minutes. If you don't need me, I'll tell you.",
-  socialProof: {
-    value: "10",
-    label: "Live projects",
-    /* Not a star rating — a true line, since no verified rating exists yet */
-    rating: "Sweden · Estonia · Switzerland · Pakistan",
-    /* Small round thumbnails next to the line. Swap any of these for a
-       client logo later: just change the src. */
-    thumbs: [
-      { src: "/images/work/covers/glory-by-laurence-site.jpg" },
-      { src: "/images/work/covers/masala-murten-site.jpg" },
-      { src: "/images/work/covers/soovita-site.jpg" },
-      { src: "/images/work/covers/soch-site.jpg" },
-    ],
-  },
   /* Big photo of you on the right */
   portrait: {
     src: "/images/husnain-hero-office-hd.jpg",

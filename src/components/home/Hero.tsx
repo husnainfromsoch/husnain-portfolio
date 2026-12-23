@@ -3,7 +3,6 @@ import { Button, Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
 import { LinesReveal } from "@/components/TextReveal";
 import HeroMotion from "@/components/home/HeroMotion";
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 /* Where each small preview card floats over the portrait */
@@ -53,31 +52,6 @@ export default function Hero() {
             </div>
 
             <p className="mt-4 text-sm text-muted">{hero.note}</p>
-
-            <div className="mt-9 inline-flex items-center gap-4 rounded-btn border border-line bg-card/60 py-3 pl-3 pr-6">
-              <div className="flex -space-x-3" aria-hidden="true">
-                {hero.socialProof.thumbs.map((t) => (
-                  <span
-                    key={t.src}
-                    className="relative size-11 overflow-hidden rounded-full border-[3px] border-paper bg-card"
-                  >
-                    <Image
-                      src={t.src}
-                      alt=""
-                      fill
-                      sizes="44px"
-                      className="object-cover object-top"
-                    />
-                  </span>
-                ))}
-              </div>
-              <div className="text-sm leading-tight">
-                <p className="font-display text-base font-bold tracking-[-0.02em]">
-                  {hero.socialProof.value} {hero.socialProof.label}
-                </p>
-                <p className="mt-1 text-ink/70">{hero.socialProof.rating}</p>
-              </div>
-            </div>
           </Reveal>
 
           {/* --------------------- Right: portrait + previews -------------------- */}
