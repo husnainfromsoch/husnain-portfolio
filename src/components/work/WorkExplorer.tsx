@@ -163,22 +163,20 @@ export default function WorkExplorer({ projects }: { projects: Project[] }) {
 }
 
 /* =========================================================
-   GRID — editorial rows that alternate wide / narrow
+   GRID — two equal columns, every card the same size and ratio
    ========================================================= */
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
-
 function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
-    <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-y-20">
+    <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-y-20">
       {projects.map((project, i) => {
-        /* A lone last card fills the whole row */
+        /* A lone last card keeps the same size, centred in its row */
         const lone = i === projects.length - 1 && i % 2 === 0;
         return (
           <li
             key={project.slug}
-            className={lone ? "md:col-span-2 lg:col-span-12" : SPANS[i % 4]}
+            className={lone ? "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]" : undefined}
           >
-            <ProjectCard project={project} index={i} wide={lone} />
+            <ProjectCard project={project} index={i} wide={false} />
           </li>
         );
       })}
@@ -206,7 +204,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
       <Link href={`/work/${project.slug}`} className="group block">
         <div
           className={`relative overflow-hidden rounded-[28px] bg-ink sm:rounded-card ${
-            wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[4/3] lg:aspect-auto lg:h-[480px]"
+            wide ? "aspect-[4/3] md:aspect-[21/9]" : "aspect-[10/7]"
           } ${follow && hover ? "lg:cursor-none" : ""}`}
           onPointerEnter={(e) => {
             if (!follow || !isFinePointer(e)) return;
