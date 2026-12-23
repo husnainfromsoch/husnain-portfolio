@@ -94,7 +94,7 @@ export const hero = {
   },
   /* Big photo of you on the right */
   portrait: {
-    src: "/images/husnain-hero-office.jpg",
+    src: "/images/husnain-hero-office-large.jpg",
     alt: "Husnain Ali in a black suit, sitting in an office chair beside a desk",
   },
   /* Two small tilted previews of your work that float over the photo */
