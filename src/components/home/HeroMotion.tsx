@@ -34,7 +34,7 @@ export default function HeroMotion({
   const reduced = useReducedMotionAfterMount();
 
   return (
-    <div className="relative mx-auto max-w-[460px] lg:mr-0">
+    <div className="relative mx-auto max-w-[460px] lg:mr-0 lg:max-w-[550px]">
       {/* Soft glow behind everything — static, no animated blur (cheap) */}
       <span
         aria-hidden="true"
@@ -66,7 +66,7 @@ export default function HeroMotion({
               height={1024}
               priority
               quality={90}
-              sizes="(max-width: 1024px) 90vw, 460px"
+              sizes="(max-width: 1024px) 90vw, 550px"
               className="h-full w-full object-cover object-top"
             />
           </div>

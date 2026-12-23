@@ -7,8 +7,8 @@ import type { ReactNode } from "react";
 
 /* Where each small preview card floats over the portrait */
 const previewPlacement = [
-  "-left-6 bottom-8 w-[52%] rotate-[-7deg] sm:-left-14 lg:-left-24",
-  "-right-3 top-[45%] w-[38%] rotate-[6deg] sm:-right-10",
+  "-left-6 bottom-8 w-[52%] rotate-[-7deg] sm:-left-14 lg:-left-6 lg:w-[44%] xl:-left-14",
+  "-right-3 top-[45%] w-[38%] rotate-[6deg] sm:-right-10 lg:w-[33%]",
 ];
 
 /* Text that looks selected with a cursor: solid block plus the two handles */
