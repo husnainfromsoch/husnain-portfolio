@@ -34,12 +34,8 @@ type Props = {
   interval?: number;
 };
 
-const ITEM_HEIGHT = 72;
-
-const wrap = (min: number, max: number, v: number) => {
-  const range = max - min;
-  return ((((v - min) % range) + range) % range) + min;
-};
+/* Height of one service row in the list, in pixels */
+const ITEM_HEIGHT = 64;
 
 export function FeatureCarousel({
   items,
@@ -93,12 +89,15 @@ export function FeatureCarousel({
       onFocusCapture={() => setHovered(true)}
       onBlurCapture={() => setHovered(false)}
     >
-      {/* ---------------------- Left: rolling list of chips ---------------------- */}
-      <div className="relative z-30 flex min-h-[470px] w-full flex-col justify-center overflow-hidden bg-accent px-5 sm:min-h-[500px] sm:px-12 lg:h-full lg:w-[42%] lg:pl-14">
+      {/* ---------------------- Left: calm, fixed list of services ----------------------
+          Every service stays readable in the same place; a dark pill slides to the
+          active one. Orange is only used for the active icon. */}
+      <div className="relative z-30 flex w-full flex-col justify-center bg-accent-soft px-4 py-8 sm:px-10 lg:h-full lg:w-[42%] lg:px-10 lg:py-0">
         <div
           role="tablist"
           aria-label="Services"
-          className="relative flex h-full w-full items-center justify-center lg:justify-start"
+          aria-orientation="vertical"
+          className="relative"
           onKeyDown={(e) => {
             if (e.key === "ArrowDown" || e.key === "ArrowRight") {
               e.preventDefault();
@@ -110,42 +109,43 @@ export function FeatureCarousel({
             }
           }}
         >
+          <motion.span
+            aria-hidden="true"
+            initial={false}
+            animate={{ y: current * ITEM_HEIGHT }}
+            transition={spring ?? { type: "spring", stiffness: 260, damping: 30 }}
+            style={{ height: ITEM_HEIGHT }}
+            className="absolute inset-x-0 top-0 rounded-full bg-ink"
+          />
           {items.map((item, index) => {
             const active = index === current;
-            const distance = wrap(-(len / 2), len / 2, index - current);
             const Icon = item.icon;
 
             return (
-              <motion.div
+              <button
                 key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-controls={`service-panel-${item.id}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => goTo(index)}
                 style={{ height: ITEM_HEIGHT }}
-                animate={{
-                  y: distance * ITEM_HEIGHT,
-                  opacity: 1 - Math.abs(distance) * 0.3,
-                }}
-                transition={spring ?? { type: "spring", stiffness: 90, damping: 22, mass: 1 }}
-                className="absolute flex w-fit items-center"
+                className={cn(
+                  "group relative flex w-full items-center gap-4 rounded-full pl-3 pr-5 text-left transition-colors duration-300",
+                  active ? "text-paper" : "text-ink/75 hover:text-ink",
+                )}
               >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-controls={`service-panel-${item.id}`}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => goTo(index)}
+                <span
                   className={cn(
-                    "flex items-center gap-3 rounded-full border px-5 py-3 text-left transition-colors duration-500 sm:gap-4 sm:px-8 sm:py-4",
-                    active
-                      ? "border-ink bg-ink text-paper"
-                      : "border-ink/30 bg-transparent text-ink hover:border-ink",
+                    "flex size-10 shrink-0 items-center justify-center rounded-full transition-colors duration-300",
+                    active ? "bg-accent text-on-accent" : "bg-card text-ink group-hover:bg-paper",
                   )}
                 >
-                  <Icon className="size-5 shrink-0" />
-                  <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.08em] sm:text-sm">
-                    {item.label}
-                  </span>
-                </button>
-              </motion.div>
+                  <Icon className="size-[18px]" />
+                </span>
+                <span className="text-base font-semibold leading-tight sm:text-lg">{item.label}</span>
+              </button>
             );
           })}
         </div>
@@ -156,7 +156,7 @@ export function FeatureCarousel({
             type="button"
             onClick={() => setUserPaused((p) => !p)}
             aria-label={userPaused ? playLabel : pauseLabel}
-            className="absolute bottom-5 left-5 z-40 flex size-11 items-center justify-center rounded-full border border-ink/30 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:left-12 lg:left-14"
+            className="ml-3 mt-6 flex size-11 items-center justify-center rounded-full border border-ink/20 text-ink/70 transition-colors hover:border-ink hover:text-ink lg:absolute lg:bottom-8 lg:left-10 lg:mt-0"
           >
             {userPaused ? <Play className="size-4" /> : <Pause className="size-4" />}
           </button>

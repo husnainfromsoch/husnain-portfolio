@@ -6,7 +6,7 @@ import { serviceIcons } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import FeatureCarousel from "@/components/ui/feature-carousel";
 
-/* Intro row on top, then a carousel: service names roll on the left,
+/* Intro row on top, then a carousel: service names listed on the left,
    each service's thumbnail card slides in on the right. */
 export default function Services() {
   const items = services.map((s) => ({
