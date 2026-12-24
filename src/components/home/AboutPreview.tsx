@@ -17,6 +17,7 @@ export default function AboutPreview() {
                 fill
                 sizes="(max-width: 1024px) 90vw, 540px"
                 className="object-cover"
+                style={{ objectPosition: about.photo.position }}
               />
             </div>
           </Reveal>
