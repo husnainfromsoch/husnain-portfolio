@@ -837,8 +837,10 @@ export const footer = {
     sub: "Tell me what's taking up too much of your week. I'll tell you honestly whether a new site, a workflow, or neither is the right fix.",
     primaryCta: { label: "Book a free audit", href: "/contact" },
   },
+  /* Big line on the left of the footer. `highlight` is drawn in orange italics. */
+  statement: { text: "I'm Husnain, an operations analyst", highlight: "who builds." },
   tagline:
-    "I'm Husnain, an operations analyst who builds. I build the automations that run your daily operations, and the stores and websites your customers see. I work with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
+    "I build the automations that run your daily operations, and the stores and websites your customers see. I work with clients in Sweden, Estonia, Switzerland, the UK and Pakistan.",
   socialsHeading: "Say hello",
   sitemapHeading: "Pages",
   copyright: `© ${site.year} ${site.name}`,

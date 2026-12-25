@@ -2,7 +2,6 @@ import Link from "next/link";
 import { FaInstagram, FaLinkedinIn, FaRegEnvelope, FaWhatsapp } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 import { footer, nav, site, socials } from "@/content/site";
-import { Logo } from "@/components/Navbar";
 import { ArrowUpRight } from "@/components/icons";
 import { Container } from "@/components/ui";
 import Reveal from "@/components/Reveal";
@@ -26,14 +25,25 @@ export default function Footer() {
       <Container className="py-8 sm:py-10">
         {/* ---------- Brand / pages / social ---------- */}
         <div className="grid gap-10 pt-4 md:grid-cols-[1.3fr_0.7fr_1.2fr] md:gap-10 md:pt-6">
-          <Reveal>
-            <div className="text-paper">
-              <Logo />
-              <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-paper/70">
-                {footer.tagline}
-              </p>
-              <p className="mt-4 max-w-xs text-sm text-paper/50">{site.location}</p>
-            </div>
+          {/* Sits on the bottom line of the footer: statement, details, then a
+              large wordmark sized to the width of this column (cqw). */}
+          <Reveal className="@container flex flex-col justify-end">
+            <p className="text-balance font-display text-[clamp(1.75rem,2.5vw,2.25rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
+              {footer.statement.text}{" "}
+              <em className="whitespace-nowrap text-accent">{footer.statement.highlight}</em>
+            </p>
+            <p className="mt-4 max-w-md text-pretty font-display text-[17px] italic leading-[1.5] text-paper/75">
+              {footer.tagline}
+            </p>
+            <p className="mt-3 text-sm text-paper/60">{site.location}</p>
+            <Link
+              href="/"
+              aria-label={`${site.brand}, home`}
+              className="mt-5 block w-fit whitespace-nowrap font-display text-[min(19cqw,5.5rem)] leading-[0.95] tracking-[-0.04em] transition-colors duration-300 hover:text-accent"
+            >
+              <span className="font-bold">{site.logo.bold}</span>
+              <span className="italic">{site.logo.italic}</span>
+            </Link>
           </Reveal>
 
           <Reveal delay={0.08}>
