@@ -41,14 +41,14 @@ const toneStyles: Record<
     card: "bg-black text-paper border border-black",
     quote: "text-accent",
     pill: "border-paper/20 text-paper/75",
-    sub: "text-paper/60",
+    sub: "text-paper/75",
     rule: "border-paper/15",
   },
   accent: {
     card: "bg-accent text-on-accent border border-accent",
     quote: "text-ink",
     pill: "border-ink/25 text-ink/80",
-    sub: "text-ink/70",
+    sub: "text-ink/85",
     rule: "border-ink/20",
   },
 };
@@ -63,7 +63,6 @@ function SocialIcon({ url }: { url: string }) {
 function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
   const s = toneStyles[tone];
   const project = t.project ? getProject(t.project) : undefined;
-  const [company, country] = t.jobtitle.split(" · ");
 
   return (
     <li
@@ -104,8 +103,8 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
         )}
 
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 font-display text-[15px] font-semibold">
-            <span className="truncate">{t.name}</span>
+          <p className="flex items-center gap-2 font-display text-[22px] font-bold leading-[1.15] tracking-[-0.02em] sm:text-2xl">
+            <span className="min-w-0 break-words">{t.name}</span>
             {t.social && (
               <a
                 href={t.social}
@@ -118,9 +117,8 @@ function Card({ t, tone }: { t: VoiceTestimonialItem; tone: Tone }) {
               </a>
             )}
           </p>
-          <p className={`mt-0.5 text-xs leading-snug sm:text-[13px] ${s.sub}`}>
-            <span className="block">{company}</span>
-            {country && <span className="block">{country}</span>}
+          <p className={`mt-1.5 text-sm font-semibold leading-snug ${s.sub}`}>
+            {t.jobtitle}
           </p>
         </div>
 

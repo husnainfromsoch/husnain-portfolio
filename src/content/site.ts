@@ -633,7 +633,7 @@ export const testimonialsSection = {
 export const testimonials = [
   {
     name: "Ali Abbas",
-    jobtitle: "Hookah Hub Pakistan · Pakistan",
+    jobtitle: "Hookah Hub Pakistan",
     project: "hookah-hub-pakistan",
     text: "Husnain set up our Shopify store and automated the order updates we used to send by hand. The store looks professional and I spend much less time on admin every day.",
     image: "",
@@ -642,7 +642,7 @@ export const testimonials = [
   },
   {
     name: "Rizwan Mahmood",
-    jobtitle: "Soovita · Estonia",
+    jobtitle: "Soovita",
     project: "soovita",
     text: "He took a rough idea and turned it into a clean website with visuals and social content that all feel like one brand. Communication was quick and he never needed chasing.",
     image: "",
@@ -651,7 +651,7 @@ export const testimonials = [
   },
   {
     name: "Rizwan Mahmood",
-    jobtitle: "Social Catalyst · Estonia",
+    jobtitle: "Social Catalyst",
     project: "social-catalyst",
     text: "Husnain understood what the site needed to do, not just how it should look. He built it fast, kept me updated and made changes without any back and forth.",
     image: "",
@@ -660,7 +660,7 @@ export const testimonials = [
   },
   {
     name: "Umair Shahzad",
-    jobtitle: "With Umair · Pakistan",
+    jobtitle: "With Umair",
     project: "with-umair",
     text: "I needed a simple funnel that gets founders to book an audit. Husnain built it in GoHighLevel, made the visuals and set up the form exactly the way I wanted.",
     image: "",
@@ -669,7 +669,7 @@ export const testimonials = [
   },
   {
     name: "Umair Shahzad",
-    jobtitle: "Soch · Estonia",
+    jobtitle: "Soch",
     project: "soch",
     text: "Husnain built our website and connected the automations behind it. He thinks about how the business actually runs, which is rare. I'd work with him again.",
     image: "",
@@ -678,7 +678,7 @@ export const testimonials = [
   },
   {
     name: "Rahat Ali",
-    jobtitle: "Masala Indian Cuisine · Switzerland",
+    jobtitle: "Masala Indian Cuisine",
     project: "masala-murten",
     text: "Our old site didn't show the menu properly. Now guests can see our dishes and reserve a table easily, on their phone too. Husnain was patient with all my changes.",
     image: "",
@@ -687,7 +687,7 @@ export const testimonials = [
   },
   {
     name: "Haider Ali",
-    jobtitle: "Hermine Hold · Sweden",
+    jobtitle: "Hermine Hold",
     project: "hermine-hold",
     text: "He built our Shopify store and helped with our social media posts. Everything looks consistent now, and he explained things simply so I can manage the store myself.",
     image: "",
@@ -696,7 +696,7 @@ export const testimonials = [
   },
   {
     name: "Haider Ali",
-    jobtitle: "Simply Teen Skin · Sweden",
+    jobtitle: "Simply Teen Skin",
     project: "simply-teen-skin",
     text: "Husnain made our product pages clear and easy to trust, from the routine steps to the FAQ. He delivered what he promised and was easy to work with from start to finish.",
     image: "",
@@ -705,7 +705,7 @@ export const testimonials = [
   },
   {
     name: "Laurence",
-    jobtitle: "GLORY by Laurence · Sweden",
+    jobtitle: "GLORY by Laurence",
     project: "glory-by-laurence",
     text: "My store finally looks like the brand I had in my head. Husnain was careful with every detail, from the product pages to the reviews, and he always replied quickly.",
     image: "",
