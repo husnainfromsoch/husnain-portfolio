@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { aboutPage, marquee, services } from "@/content/site";
+import { FaRegEnvelope, FaWhatsapp } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import { aboutPage, marquee, services, socials } from "@/content/site";
 import { projects } from "@/content/projects";
 import { Container } from "@/components/ui";
 import { ArrowUpRight } from "@/components/icons";
 import Reveal from "@/components/Reveal";
+import { ClientHours, MyTime } from "@/components/about/WorldClock";
 import { toolLogos } from "@/components/ToolLogos";
 
 /* All About page sections, top to bottom. Text lives in `aboutPage`
@@ -210,24 +213,71 @@ export function ExperienceBand() {
   );
 }
 
-/* 5. Outside work — photo on the left, a few personal lines on the right */
+/* 5. Who you'll be talking to — photo with my live time on its corner,
+   then my clients' working hours and direct ways to message me */
+const contactIcons: Record<string, IconType> = { whatsapp: FaWhatsapp, email: FaRegEnvelope };
+
 export function OutsideWork() {
   const { outside } = aboutPage;
+  const [lead, ...rest] = outside.paragraphs;
+
   return (
     <section className="bg-accent-soft py-20 sm:py-28">
-      <Container className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
-        <Reveal>
-          <div className="relative aspect-[4/5] max-w-[460px] overflow-hidden rounded-btn shadow-card">
-            <Image src={outside.image.src} alt={outside.image.alt} fill sizes="(min-width: 768px) 460px, 90vw" className="object-cover" />
+      <Container className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <Reveal className="relative lg:min-h-full">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-btn shadow-card sm:aspect-[4/3] lg:aspect-auto lg:h-full">
+            <Image
+              src={outside.image.src}
+              alt={outside.image.alt}
+              fill
+              quality={90}
+              sizes="(min-width: 1024px) 720px, 100vw"
+              className="object-cover object-[62%_center]"
+            />
+            <div className="absolute bottom-0 left-0 overflow-hidden rounded-tr-btn">
+              <MyTime />
+            </div>
           </div>
         </Reveal>
+
         <Reveal delay={0.08}>
           <h2 className={h2}>{outside.heading}</h2>
-          <div className="mt-6 max-w-md space-y-4 text-base leading-relaxed text-ink/80">
-            {outside.paragraphs.map((p) => (
+          <p className="mt-6 max-w-2xl text-pretty font-serif text-[clamp(1.25rem,1.9vw,1.5rem)] leading-[1.4] text-ink">
+            {lead}
+          </p>
+
+          <div className="mt-8">
+            <ClientHours />
+          </div>
+
+          <div className="mt-8 grid gap-5 text-base leading-relaxed text-ink/80 sm:grid-cols-2 sm:gap-8">
+            {rest.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
+
+          <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            {outside.contact.map((c, i) => {
+              const Icon = contactIcons[c.icon];
+              const href = socials.find((s) => s.icon === c.icon)?.href;
+              return (
+                <li key={c.icon}>
+                  <a
+                    href={href}
+                    {...(href?.startsWith("http") && { target: "_blank", rel: "noreferrer noopener" })}
+                    className={`flex items-center justify-center gap-2.5 rounded-cta border px-7 py-3.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
+                      i === 0
+                        ? "border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink hover:text-paper"
+                        : "border-ink/25 text-ink hover:border-ink hover:bg-card"
+                    }`}
+                  >
+                    <Icon className="size-[18px]" aria-hidden="true" />
+                    {c.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </Reveal>
       </Container>
     </section>

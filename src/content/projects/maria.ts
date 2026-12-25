@@ -2,6 +2,7 @@ import type { Project } from "./types";
 
 const project: Project = {
   slug: "maria",
+  featured: true,
   title: "Maria",
   headline: "A portfolio site that puts a brand designer's work first and makes it easy to start a project",
   client: "Maria (Brand Identity Designer)",

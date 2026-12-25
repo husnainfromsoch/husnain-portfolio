@@ -93,7 +93,6 @@ const project: Project = {
       caption: "Soch Automation Operating System",
     },
   ],
-  featured: true,
 };
 
 export default project;

@@ -67,7 +67,6 @@ export const socials = [
 /* ---------------------------------- HERO --------------------------------- */
 export const hero = {
   badge: "Web & Automation Builder · Working worldwide",
-  availability: site.availability,
   /* Each item is one line of the big heading. The `highlight` words at the end
      of the last line are drawn like selected text on a screen. */
   headline: ["Your business,", "running while"],
@@ -334,6 +333,24 @@ export const aboutPage = {
       src: "/images/Husnain-hero-2.jpg",
       alt: "Husnain Ali working from a cafe",
     },
+    /* Live clocks. The time on the photo is mine; each city below gets a row.
+       To add a city, copy a line and look up its time zone name. */
+    clock: {
+      home: { label: "My time right now, in Pakistan", timeZone: "Asia/Karachi" },
+      heading: "Your working day on my clock",
+      note: "Each bar is 9 to 5 in that city, shown in Pakistan time. It turns orange during those hours, and the dark line is now.",
+      cities: [
+        { name: "Stockholm", timeZone: "Europe/Stockholm" },
+        { name: "Tallinn", timeZone: "Europe/Tallinn" },
+        { name: "Zurich", timeZone: "Europe/Zurich" },
+        { name: "London", timeZone: "Europe/London" },
+      ],
+    },
+    /* Buttons under the clocks. The links come from `socials` near the top of this file. */
+    contact: [
+      { icon: "whatsapp", label: "Message me on WhatsApp" },
+      { icon: "email", label: "Send an email" },
+    ],
   },
   ways: {
     heading: "Five ways to work with me",
@@ -539,7 +556,7 @@ export const workSection = {
   heading: "Don't take my word for it. Click around.",
   sub: "Every project here is live. Open the site, then read what I built and why.",
   /* The project shown big at the top (its file name in src/content/projects/) */
-  lead: "soch",
+  lead: "maria",
   cta: { label: "See all projects", href: "/work" },
 };
 
