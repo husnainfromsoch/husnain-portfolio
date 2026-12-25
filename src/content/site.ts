@@ -108,7 +108,8 @@ export const marquee = [
 
 /* --------------------------------- ABOUT --------------------------------- */
 export const about = {
-  heading: "I used to write up the problem. Now I build the fix.",
+  /* Two lines: before (softer colour) and now (full colour) */
+  heading: ["I used to write up the problem.", "Now I build the fix."],
   paragraphs: [
     "I'm Husnain, an operations analyst by background. My work was finding where a business loses time and recommending what to change. Then I started building the changes myself: websites and stores first, then the automations that run behind them.",
     "So there's no handover between a designer, a developer and someone who looks after the systems. You talk to me, I build it, and I'm the one who answers when you have a question.",
@@ -146,11 +147,17 @@ export const about = {
     src: "/images/about.svg",
     alt: "Husnain Ali, web and automation builder",
   },
-  stats: [
-    { value: "11", label: "Live projects" },
-    { value: "4", label: "Countries" },
-    { value: "5", label: "Services, one builder" },
-  ],
+  /* Dark panel beside the photo. The numbers and the list of countries are
+     counted from the project files and `services` automatically. */
+  stats: {
+    projects: { label: "Live projects", note: "Open any of them and click around", href: "/work" },
+    countries: { label: "Countries" },
+    services: {
+      label: "Services, one builder",
+      note: "Shopify, websites, automation, Claude Code and social media",
+      href: "/services",
+    },
+  },
 };
 
 /* ------------------------- HOME: THE SECOND JOB -------------------------- */
