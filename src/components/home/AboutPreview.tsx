@@ -8,16 +8,16 @@ export default function AboutPreview() {
   return (
     <section className="bg-accent-soft py-24 sm:py-32">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-[0.85fr_1fr] lg:items-center lg:gap-20">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-12">
           <Reveal>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-paper">
+            <div className="relative aspect-[1376/768] overflow-hidden rounded-card bg-paper">
               <Image
                 src={about.photo.src}
                 alt={about.photo.alt}
                 fill
-                sizes="(max-width: 1024px) 90vw, 540px"
+                sizes="(max-width: 1024px) 92vw, 584px"
+                quality={90}
                 className="object-cover"
-                style={{ objectPosition: about.photo.position }}
               />
             </div>
           </Reveal>

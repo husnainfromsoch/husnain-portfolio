@@ -117,9 +117,7 @@ export const about = {
   cta: { label: "More about me", href: "/about" },
   photo: {
     src: "/images/about/husnain-desk-automation.jpg",
-    alt: "Husnain Ali working at his desk with a laptop and monitor",
-    /* Which part of the photo stays visible when it is cropped (left-right, top-bottom) */
-    position: "75% 50%",
+    alt: "Husnain Ali at his desk, with an automation workflow on his monitor and an online store on his laptop",
   },
   /* Silent looping video next to the stats. To swap it, drop your own
      .mp4 into public/videos/ and change `src` (and `poster`, a still
