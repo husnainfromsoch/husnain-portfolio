@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { about, services } from "@/content/site";
 import { projects } from "@/content/projects";
-import { Button, Container, Heading } from "@/components/ui";
+import { Button, Container } from "@/components/ui";
 import { ArrowUpRight } from "@/components/icons";
 import { WordsReveal } from "@/components/TextReveal";
 import Reveal from "@/components/Reveal";
@@ -60,19 +60,24 @@ export default function AboutPreview() {
     <section className="bg-accent-soft py-24 sm:py-32">
       <Container>
         {/* Heading and story */}
-        <div className="grid gap-7 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
-          <Heading className="text-balance xl:text-[3.25rem]">
-            <span className="block text-ink/60">
-              <WordsReveal text={before} />
-            </span>
-            <span className="block">
-              <WordsReveal text={now} delay={0.35} />
-            </span>
-          </Heading>
-          <Reveal>
-            <p className="max-w-xl text-pretty text-base leading-relaxed text-ink/80">{story}</p>
-          </Reveal>
-        </div>
+        <h2 className="text-balance font-display text-[clamp(2.5rem,6.6vw,5.25rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+          <span className="block text-ink/60">
+            <WordsReveal text={before} />
+          </span>
+          <span className="relative isolate mt-1 inline-block sm:mt-2">
+            {/* Solid marker stroke behind the words, same as the About page hero */}
+            <span
+              aria-hidden="true"
+              className="absolute -inset-x-1 bottom-[0.06em] -z-10 h-[0.4em] rounded-small bg-accent/45 sm:-inset-x-2"
+            />
+            <WordsReveal text={now} delay={0.35} />
+          </span>
+        </h2>
+        <Reveal>
+          <p className="mt-7 max-w-[54rem] text-pretty text-lg leading-relaxed text-ink sm:mt-9 sm:text-[22px] sm:leading-[1.6]">
+            {story}
+          </p>
+        </Reveal>
 
         {/* Photo and numbers, joined as one block */}
         <Reveal delay={0.05} className="mt-12 sm:mt-14">
