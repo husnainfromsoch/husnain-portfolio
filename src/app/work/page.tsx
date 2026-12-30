@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { projects } from "@/content/projects";
-import { workPage, site, services } from "@/content/site";
+import { workPage, services } from "@/content/site";
 import { Container } from "@/components/ui";
 import WorkHero from "@/components/work/WorkHero";
 import WorkExplorer from "@/components/work/WorkExplorer";
 
 export const metadata: Metadata = {
-  title: `Work — ${site.brandFull}`,
+  title: "Work",
   description: workPage.sub,
 };
 

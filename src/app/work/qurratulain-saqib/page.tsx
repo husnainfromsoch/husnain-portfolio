@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import project from "@/content/projects/qurratulain-saqib";
 import nextProject from "@/content/projects/smart-make";
-import { site } from "@/content/site";
 import CaseStudyLayout from "@/components/work/CaseStudyLayout";
 
 export const metadata: Metadata = {
-  title: `${project.title} — ${site.brandFull}`,
+  title: project.title,
   description: project.summary,
 };
 

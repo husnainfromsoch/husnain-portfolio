@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { services, servicesPage, servicesSection, site } from "@/content/site";
+import { services, servicesPage, servicesSection } from "@/content/site";
 import { Container, Heading } from "@/components/ui";
 import ChatCta from "@/components/ChatCta";
 import Reveal from "@/components/Reveal";
@@ -9,7 +9,7 @@ import ServiceBlock from "@/components/services/ServiceBlock";
 import ServicesOrbit from "@/components/services/ServicesOrbit";
 
 export const metadata: Metadata = {
-  title: `Services — ${site.brandFull}`,
+  title: "Services",
   description: servicesSection.sub,
 };
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { aboutPage, site } from "@/content/site";
+import { aboutPage } from "@/content/site";
 import {
   AboutIntro,
   ExperienceBand,
@@ -12,7 +12,7 @@ import Process from "@/components/about/Process";
 import ChatCta from "@/components/ChatCta";
 
 export const metadata: Metadata = {
-  title: `About — ${site.brandFull}`,
+  title: "About",
   description: aboutPage.hero.intro,
 };
 
