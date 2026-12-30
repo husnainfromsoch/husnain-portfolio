@@ -7,22 +7,24 @@ import { ArrowRight, Check, Mail, Plus } from "@/components/icons";
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-xl border border-line bg-card px-4 py-3 text-base text-ink placeholder:text-muted/70 transition-colors hover:border-ink/40 focus:border-ink";
+  "w-full rounded-xl border border-line bg-card px-4 py-2.5 text-base leading-6 text-ink placeholder:text-muted/70 transition-colors hover:border-ink/40 focus:border-ink";
 
 function Field({
   id,
   label,
   required,
+  className,
   children,
 }: {
   id: string;
   label: string;
   required?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
   return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
+    <div className={className}>
+      <label htmlFor={id} className="mb-1 block text-sm font-semibold leading-5 text-ink">
         {label}
         {required && (
           <span className="text-accent-text" aria-hidden="true">
@@ -93,14 +95,15 @@ export default function AuditForm() {
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className="m-auto max-h-[calc(100dvh-24px)] w-[calc(100%-24px)] max-w-[560px] overflow-y-auto overscroll-contain rounded-[24px] bg-card text-ink shadow-card backdrop:bg-black/70"
+      className="m-auto max-h-none w-[calc(100%-24px)] max-w-[680px] overflow-hidden rounded-[24px] bg-card text-ink shadow-card backdrop:bg-black/70"
     >
-      <div className="relative p-6 sm:p-9">
+      {/* Scrolls inside the card, so the rounded corners stay clean on short screens */}
+      <div className="relative max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain p-5 [scrollbar-width:thin] sm:p-8">
         <button
           type="button"
           onClick={close}
           aria-label={auditForm.close}
-          className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-accent-soft text-ink transition-colors hover:bg-ink hover:text-paper sm:right-6 sm:top-6"
+          className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-accent-soft text-ink transition-colors hover:bg-ink hover:text-paper sm:right-5 sm:top-5"
         >
           <Plus className="size-5 rotate-45" />
         </button>
@@ -126,13 +129,13 @@ export default function AuditForm() {
           <>
             <h2
               id="audit-title"
-              className="pr-14 font-display text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2.1rem]"
+              className="pr-14 font-display text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2rem]"
             >
               {auditForm.headingStart} <span className="text-accent">{auditForm.headingAccent}</span>
             </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-muted">{auditForm.intro}</p>
+            <p className="mt-2 text-[15px] leading-normal text-muted sm:pr-10">{auditForm.intro}</p>
 
-            <form onSubmit={submit} className="mt-6 flex flex-col gap-4">
+            <form onSubmit={submit} className="mt-5 grid gap-3.5 sm:grid-cols-2 sm:gap-x-4">
               <Field id="audit-name" label={fields.name.label} required>
                 <input
                   id="audit-name"
@@ -184,12 +187,12 @@ export default function AuditForm() {
                 />
               </Field>
 
-              <Field id="audit-message" label={fields.message.label} required>
+              <Field id="audit-message" label={fields.message.label} required className="sm:col-span-2">
                 <textarea
                   id="audit-message"
                   name="message"
                   required
-                  rows={4}
+                  rows={3}
                   maxLength={3000}
                   placeholder={fields.message.placeholder}
                   className={`${field} block resize-y`}
@@ -205,18 +208,18 @@ export default function AuditForm() {
                 className="hidden"
               />
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-paper p-4 text-sm leading-relaxed text-muted">
+              <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-paper px-4 py-3 text-sm leading-normal text-muted sm:col-span-2">
                 <input
                   type="checkbox"
                   name="consent"
                   required
-                  className="mt-0.5 size-5 shrink-0 cursor-pointer accent-accent"
+                  className="size-5 shrink-0 cursor-pointer accent-accent"
                 />
                 <span>{auditForm.consent}</span>
               </label>
 
               {status === "error" && (
-                <p role="alert" className="rounded-xl border border-accent p-4 text-sm leading-relaxed text-ink">
+                <p role="alert" className="rounded-xl border border-accent px-4 py-3 text-sm leading-normal text-ink sm:col-span-2">
                   {auditForm.error}{" "}
                   <a href={`mailto:${site.email}`} className="font-semibold underline">
                     {site.email}
@@ -235,7 +238,7 @@ export default function AuditForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group mt-1 flex w-full items-center justify-center gap-2 rounded-cta bg-accent px-7 py-4 text-base font-semibold text-on-accent transition-colors duration-300 hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-70"
+                className="group flex w-full items-center justify-center gap-2 rounded-cta bg-accent px-7 py-3 sm:col-span-2 text-base font-semibold text-on-accent transition-colors duration-300 hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-70"
               >
                 {status === "sending" ? auditForm.sending : auditForm.submit}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
