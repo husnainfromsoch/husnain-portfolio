@@ -88,7 +88,7 @@ function NavLinks() {
               data-href={item.href}
               onMouseEnter={() => moveTo(item.href)}
               aria-current={active ? "page" : undefined}
-              className={`relative z-10 block px-2.5 py-2.5 text-base font-medium transition-colors duration-200 lg:px-4 ${
+              className={`relative z-10 block px-2.5 py-2.5 text-[15px] font-medium transition-colors duration-200 lg:px-4 ${
                 isHighlighted || active ? "text-ink" : "text-ink/60 hover:text-ink"
               }`}
             >
@@ -132,10 +132,10 @@ export default function Navbar() {
           <Link
             href={navCta.href}
             data-audit
-            className="group hidden min-h-[50px] items-center gap-3 whitespace-nowrap rounded-cta bg-accent px-5 text-[15px] font-bold text-on-accent transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-paper active:translate-y-0 active:scale-[0.98] sm:inline-flex lg:pl-6 lg:pr-2 lg:text-[17px]"
+            className="group hidden min-h-[44px] items-center gap-2.5 whitespace-nowrap rounded-cta bg-accent px-5 text-[14.5px] font-semibold text-on-accent transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-paper active:translate-y-0 active:scale-[0.98] sm:inline-flex lg:pl-5 lg:pr-1.5"
           >
             <RollingLabel>{navCta.label}</RollingLabel>
-            <ArrowBadge className="hidden size-[34px] lg:flex" />
+            <ArrowBadge className="hidden size-8 lg:flex" />
           </Link>
 
           <button
@@ -182,7 +182,7 @@ export default function Navbar() {
                 href={navCta.href}
                 data-audit
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-cta bg-accent px-5 py-4 text-lg font-bold text-on-accent"
+                className="flex items-center justify-center gap-2 rounded-cta bg-accent px-5 py-3.5 text-base font-semibold text-on-accent"
               >
                 {navCta.label}
                 <ArrowRight className="size-5" />

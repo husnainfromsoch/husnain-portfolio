@@ -111,7 +111,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                     className={buttonClass("outline")}
                   >
                     {workPage.liveCta}
-                    <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}
               </div>

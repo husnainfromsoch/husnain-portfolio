@@ -265,7 +265,7 @@ export function OutsideWork() {
                   <a
                     href={href}
                     {...(href?.startsWith("http") && { target: "_blank", rel: "noreferrer noopener" })}
-                    className={`flex items-center justify-center gap-2.5 rounded-cta border-2 px-8 py-4 text-[17px] font-bold leading-6 transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
+                    className={`flex items-center justify-center gap-2.5 rounded-cta border-[1.5px] px-6 py-3 text-[15.5px] font-semibold leading-6 transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
                       i === 0
                         ? "border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink hover:text-paper"
                         : "border-ink/25 text-ink hover:border-ink hover:bg-card"

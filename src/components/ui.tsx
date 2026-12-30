@@ -68,12 +68,12 @@ type ButtonVariant = "accent" | "ink" | "outline";
 export function buttonClass(variant: ButtonVariant = "accent", badge = false) {
   const colors = {
     accent:
-      "bg-accent text-on-accent shadow-[0_16px_30px_-14px_rgba(229,94,52,0.7)] hover:bg-ink hover:text-paper",
-    ink: "bg-ink text-paper shadow-[0_16px_30px_-14px_rgba(20,52,58,0.6)] hover:bg-accent hover:text-on-accent",
-    outline: "border-2 border-ink bg-card text-ink hover:bg-ink hover:text-paper",
+      "bg-accent text-on-accent shadow-[0_10px_20px_-12px_rgba(229,94,52,0.6)] hover:bg-ink hover:text-paper",
+    ink: "bg-ink text-paper shadow-[0_10px_20px_-12px_rgba(20,52,58,0.5)] hover:bg-accent hover:text-on-accent",
+    outline: "border-[1.5px] border-ink/70 bg-card text-ink hover:bg-ink hover:text-paper",
   }[variant];
-  return `group inline-flex min-h-[64px] items-center justify-center gap-4 rounded-cta py-2 text-[19px] font-bold leading-6 tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
-    badge ? "pl-7 pr-2.5" : "px-8"
+  return `group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-cta py-1.5 text-[15.5px] font-semibold leading-6 tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
+    badge ? "pl-6 pr-2" : "px-6"
   } ${colors}`;
 }
 
@@ -81,7 +81,7 @@ export function buttonClass(variant: ButtonVariant = "accent", badge = false) {
 export function ArrowBadge({
   variant = "accent",
   children,
-  className = "size-11",
+  className = "size-[34px]",
 }: {
   variant?: ButtonVariant;
   children?: ReactNode;
@@ -98,7 +98,7 @@ export function ArrowBadge({
       className={`flex shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${colors} ${className}`}
     >
       {children ?? (
-        <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
       )}
     </span>
   );

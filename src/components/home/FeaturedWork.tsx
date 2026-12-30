@@ -35,17 +35,17 @@ function ProjectCard({ project, lead = false }: { project: Project; lead?: boole
           >
             {project.title}
           </h3>
-          <span className="shrink-0 text-base font-medium text-muted">{project.country}</span>
+          <span className="shrink-0 text-[15px] font-medium text-muted">{project.country}</span>
         </div>
         <p
           className={`mt-1.5 font-semibold leading-6 text-accent-text ${
-            lead ? "text-lg" : "text-base sm:max-xl:min-h-12 xl:text-[16.5px]"
+            lead ? "text-base" : "text-[15px] sm:max-xl:min-h-12"
           }`}
         >
           {project.serviceLabel}
         </p>
         <p
-          className={`leading-relaxed text-muted ${lead ? "mt-3 text-base sm:text-lg" : "mt-2.5 text-base text-pretty"}`}
+          className={`leading-relaxed text-muted ${lead ? "mt-3 text-base sm:text-lg" : "mt-2 text-[16.5px] text-pretty"}`}
         >
           {lead ? project.summary : (project.cardSummary ?? project.summary)}
         </p>
