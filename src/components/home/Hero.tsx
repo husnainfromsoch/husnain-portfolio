@@ -45,7 +45,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              <Button href={hero.primaryCta.href}>{hero.primaryCta.label}</Button>
+              <Button href={hero.primaryCta.href} audit>{hero.primaryCta.label}</Button>
               <Button href={hero.secondaryCta.href} variant="outline" arrow={false}>
                 {hero.secondaryCta.label}
               </Button>

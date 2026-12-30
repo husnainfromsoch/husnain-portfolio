@@ -50,7 +50,7 @@ export default function ContactCta() {
               </p>
 
               <div className="mt-10 flex flex-wrap justify-center gap-3">
-                <Button href={contactCta.primaryCta.href}>
+                <Button href={contactCta.primaryCta.href} audit>
                   {contactCta.primaryCta.label}
                 </Button>
                 <Button href={contactCta.secondaryCta.href} variant="outline" arrow={false}>

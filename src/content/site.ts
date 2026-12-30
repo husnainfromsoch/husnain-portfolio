@@ -837,6 +837,40 @@ export const contactPage = {
   },
 };
 
+/* ---------------- "BOOK A FREE AUDIT" POP-UP FORM ----------------
+   Opens from every "Book a free audit" button. Requests are emailed
+   to `site.email` at the top of this file. */
+export const auditForm = {
+  headingStart: "Get your",
+  headingAccent: "free audit",
+  intro:
+    "Tell me a little about your business. I read every request myself and reply with next steps, usually within a day.",
+  fields: {
+    name: { label: "Your name", placeholder: "Your name" },
+    email: { label: "Email", placeholder: "you@company.com" },
+    service: {
+      label: "What do you need help with?",
+      placeholder: "Choose one",
+      notSure: "Not sure yet",
+    },
+    website: { label: "Website or social link (optional)", placeholder: "yourbusiness.com" },
+    message: {
+      label: "What's slowing you down?",
+      placeholder: "For example: my store is slow on phones, or I copy every order into a sheet by hand",
+    },
+  },
+  consent: "I agree that Husnain can use these details to reply to my request.",
+  submit: "Send my request",
+  sending: "Sending...",
+  success: {
+    heading: "Got it, thank you!",
+    text: "Your request is on its way to me. I'll reply to your email, usually within a day.",
+    button: "Close",
+  },
+  error: "Sorry, that didn't send. Your answers are still here, so please try again, or contact me directly:",
+  close: "Close form",
+};
+
 export const footer = {
   /* Closing call to action that sits at the top of the footer block */
   cta: {

@@ -3,6 +3,7 @@ import { Gochi_Hand, Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import AuditForm from "@/components/AuditForm";
 import SmoothScroll from "@/components/SmoothScroll";
 import { a11y, site } from "@/content/site";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <AuditForm />
       </body>
     </html>
   );

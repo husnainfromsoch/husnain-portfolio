@@ -47,7 +47,7 @@ export default function ChatCta({ headingStart, headingAccent, text, secondary, 
                 <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">{text}</p>
 
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                  <Button href="/contact" variant="ink">
+                  <Button href="/contact" variant="ink" audit>
                     {primary}
                   </Button>
                   {secondary.external ? (

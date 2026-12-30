@@ -66,6 +66,8 @@ type ButtonProps = {
   children: ReactNode;
   variant?: "accent" | "ink" | "outline";
   arrow?: boolean;
+  /** Opens the free audit pop-up form instead of following the link */
+  audit?: boolean;
   className?: string;
 };
 
@@ -74,6 +76,7 @@ export function Button({
   children,
   variant = "accent",
   arrow = true,
+  audit = false,
   className = "",
 }: ButtonProps) {
   const styles = {
@@ -85,6 +88,7 @@ export function Button({
   return (
     <Link
       href={href}
+      data-audit={audit || undefined}
       className={`group inline-flex items-center justify-center gap-2 rounded-cta px-7 py-3.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${styles} ${className}`}
     >
       <RollingLabel>{children}</RollingLabel>

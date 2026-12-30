@@ -131,6 +131,7 @@ export default function Navbar() {
         <div className="flex items-center justify-end gap-3">
           <Link
             href={navCta.href}
+            data-audit
             className="group hidden items-center gap-2 rounded-cta bg-accent px-6 py-3 text-sm font-semibold text-on-accent transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-paper active:translate-y-0 active:scale-[0.98] sm:inline-flex"
           >
             <RollingLabel>{navCta.label}</RollingLabel>
@@ -179,6 +180,7 @@ export default function Navbar() {
             <li className="pt-5 pb-2">
               <Link
                 href={navCta.href}
+                data-audit
                 onClick={() => setOpen(false)}
                 className="flex items-center justify-center gap-2 rounded-cta bg-accent px-5 py-4 font-semibold text-on-accent"
               >

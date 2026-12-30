@@ -102,7 +102,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
               </dl>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button href="/contact">{workPage.bookCta}</Button>
+                <Button href="/contact" audit>{workPage.bookCta}</Button>
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
