@@ -70,6 +70,20 @@ const project: Project = {
       caption: "Full catalogue with filters",
     },
     {
+      src: "/images/work/smart-make-quick-order.jpg",
+      alt: "Featured product on the Smart Make.pk homepage with photos, price, saving, Order now and Add to cart",
+      width: 2000,
+      height: 1013,
+      caption: "Order straight from the homepage",
+    },
+    {
+      src: "/images/work/smart-make-videos.jpg",
+      alt: "Watch before you buy: a row of short product videos, each with a Shop now button",
+      width: 2000,
+      height: 1045,
+      caption: "Shoppable product videos",
+    },
+    {
       src: "/images/work/smart-make-trending.jpg",
       alt: "Trending products grid on the Smart Make.pk homepage, with Add to cart and Order now on each card",
       width: 1800,
