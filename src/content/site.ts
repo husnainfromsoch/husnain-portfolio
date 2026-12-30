@@ -862,10 +862,19 @@ export const auditForm = {
   consent: "I agree that Husnain can use these details to reply to my request.",
   submit: "Send my request",
   sending: "Sending...",
+  /* Thank-you screen. The customer's first name is added after `headingStart`. */
   success: {
-    heading: "Got it, thank you!",
+    headingStart: "Thank you,",
+    nameFallback: "friend",
     text: "Your request is on its way to me. I'll reply to your email, usually within a day.",
-    button: "Close",
+    nextLabel: "What happens next",
+    steps: [
+      { title: "I read it myself", text: "Every word, no bots." },
+      { title: "I look at your setup", text: "What works and what slows you down." },
+      { title: "You get my reply", text: "Honest next steps, by email." },
+    ],
+    work: { label: "See my work", href: "/work" },
+    whatsapp: "Message me on WhatsApp",
   },
   error: "Sorry, that didn't send. Your answers are still here, so please try again, or contact me directly:",
   close: "Close form",

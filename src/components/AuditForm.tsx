@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { auditForm, services, site, socials } from "@/content/site";
-import { ArrowRight, Check, Mail, Plus } from "@/components/icons";
+import { ArrowRight, Mail, Plus } from "@/components/icons";
 import { buttonClass } from "@/components/ui";
+import AuditSuccess from "@/components/AuditSuccess";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -43,7 +44,9 @@ function Field({
     simply go to the Contact page. All wording is in site.ts (`auditForm`). */
 export default function AuditForm() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("idle");
+  const [firstName, setFirstName] = useState("");
   const { fields } = auditForm;
   const whatsapp = socials.find((s) => s.icon === "whatsapp");
 
@@ -65,12 +68,18 @@ export default function AuditForm() {
     };
   }, []);
 
+  // On phones the form is scrolled down when it is sent: show the thank-you from the top
+  useEffect(() => {
+    if (status === "sent") scroller.current?.scrollTo(0, 0);
+  }, [status]);
+
   const close = () => dialog.current?.close();
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
     const data = new FormData(e.currentTarget);
+    setFirstName(String(data.get("name") ?? "").trim().split(/\s+/)[0]);
     setStatus("sending");
     try {
       const res = await fetch("/api/audit", {
@@ -99,7 +108,7 @@ export default function AuditForm() {
       className="m-auto max-h-none w-[calc(100%-24px)] max-w-[680px] overflow-hidden rounded-[24px] bg-card text-ink shadow-card backdrop:bg-black/70"
     >
       {/* Scrolls inside the card, so the rounded corners stay clean on short screens */}
-      <div className="relative max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain p-5 [scrollbar-width:thin] sm:p-8">
+      <div ref={scroller} className="relative max-h-[calc(100dvh-24px)] overflow-y-auto overflow-x-hidden overscroll-contain p-5 [scrollbar-width:thin] sm:p-8">
         <button
           type="button"
           onClick={close}
@@ -110,22 +119,7 @@ export default function AuditForm() {
         </button>
 
         {status === "sent" ? (
-          <div role="status" className="flex flex-col items-center py-10 text-center">
-            <span className="flex size-16 items-center justify-center rounded-full bg-accent text-on-accent">
-              <Check className="size-8" />
-            </span>
-            <h2 id="audit-title" className="mt-6 font-display text-3xl font-bold tracking-[-0.02em]">
-              {auditForm.success.heading}
-            </h2>
-            <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">{auditForm.success.text}</p>
-            <button
-              type="button"
-              onClick={close}
-              className={`mt-7 ${buttonClass("ink")}`}
-            >
-              {auditForm.success.button}
-            </button>
-          </div>
+          <AuditSuccess name={firstName} onClose={close} />
         ) : (
           <>
             <h2
