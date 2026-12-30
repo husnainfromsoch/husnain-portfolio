@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { auditForm, services, site, socials } from "@/content/site";
 import { ArrowRight, Check, Mail, Plus } from "@/components/icons";
+import { buttonClass } from "@/components/ui";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -120,7 +121,7 @@ export default function AuditForm() {
             <button
               type="button"
               onClick={close}
-              className="mt-7 rounded-cta bg-ink px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-accent hover:text-on-accent"
+              className={`mt-7 ${buttonClass("ink")}`}
             >
               {auditForm.success.button}
             </button>
@@ -238,10 +239,10 @@ export default function AuditForm() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="group flex w-full items-center justify-center gap-2 rounded-cta bg-accent px-7 py-3 sm:col-span-2 text-base font-semibold text-on-accent transition-colors duration-300 hover:bg-ink hover:text-paper disabled:cursor-wait disabled:opacity-70"
+                className={`${buttonClass("accent")} w-full disabled:cursor-wait disabled:opacity-70 sm:col-span-2`}
               >
                 {status === "sending" ? auditForm.sending : auditForm.submit}
-                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </form>
           </>

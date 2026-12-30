@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { workPage } from "@/content/site";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, buttonClass } from "@/components/ui";
 import { ArrowUpRight } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 
@@ -55,10 +55,10 @@ export default function ChatCta({ headingStart, headingAccent, text, secondary, 
                       href={secondary.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-2 rounded-cta border border-line bg-card px-7 py-3.5 text-sm font-semibold text-ink shadow-sm transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
+                      className={buttonClass("outline")}
                     >
                       {secondary.label}
-                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </a>
                   ) : (
                     <Button href={secondary.href} variant="outline">

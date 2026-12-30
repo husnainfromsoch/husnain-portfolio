@@ -113,7 +113,7 @@ export default function WorkExplorer({ projects }: { projects: Project[] }) {
                   type="button"
                   aria-pressed={view === v}
                   onClick={() => setView(v)}
-                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
+                  className={`relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs sm:px-3.5 font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
                     view === v ? "text-paper" : "text-ink/55 hover:text-ink"
                   }`}
                 >

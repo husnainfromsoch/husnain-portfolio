@@ -61,10 +61,53 @@ export function SectionIntro({
   );
 }
 
+type ButtonVariant = "accent" | "ink" | "outline";
+
+/** The look of every big button. Shared, so links and form buttons always match.
+    `badge` leaves room for the round arrow on the right (see ArrowBadge). */
+export function buttonClass(variant: ButtonVariant = "accent", badge = false) {
+  const colors = {
+    accent:
+      "bg-accent text-on-accent shadow-[0_16px_30px_-14px_rgba(229,94,52,0.7)] hover:bg-ink hover:text-paper",
+    ink: "bg-ink text-paper shadow-[0_16px_30px_-14px_rgba(20,52,58,0.6)] hover:bg-accent hover:text-on-accent",
+    outline: "border-2 border-ink bg-card text-ink hover:bg-ink hover:text-paper",
+  }[variant];
+  return `group inline-flex min-h-[64px] items-center justify-center gap-4 rounded-cta py-2 text-[19px] font-bold leading-6 tracking-[-0.01em] transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${
+    badge ? "pl-7 pr-2.5" : "px-8"
+  } ${colors}`;
+}
+
+/** Round arrow at the end of a button. Its colours swap with the button on hover. */
+export function ArrowBadge({
+  variant = "accent",
+  children,
+  className = "size-11",
+}: {
+  variant?: ButtonVariant;
+  children?: ReactNode;
+  className?: string;
+}) {
+  const colors = {
+    accent: "bg-ink text-paper group-hover:bg-accent group-hover:text-on-accent",
+    ink: "bg-accent text-on-accent group-hover:bg-ink group-hover:text-paper",
+    outline: "bg-ink text-paper group-hover:bg-accent group-hover:text-on-accent",
+  }[variant];
+  return (
+    <span
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${colors} ${className}`}
+    >
+      {children ?? (
+        <ArrowRight className="size-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+      )}
+    </span>
+  );
+}
+
 type ButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "accent" | "ink" | "outline";
+  variant?: ButtonVariant;
   arrow?: boolean;
   /** Opens the free audit pop-up form instead of following the link */
   audit?: boolean;
@@ -79,22 +122,14 @@ export function Button({
   audit = false,
   className = "",
 }: ButtonProps) {
-  const styles = {
-    accent: "bg-accent text-on-accent hover:bg-ink hover:text-paper",
-    ink: "bg-ink text-paper hover:bg-accent hover:text-on-accent",
-    outline: "border border-ink/15 bg-card text-ink hover:border-ink",
-  }[variant];
-
   return (
     <Link
       href={href}
       data-audit={audit || undefined}
-      className={`group inline-flex items-center justify-center gap-2 rounded-cta px-7 py-3.5 text-sm font-semibold transition-[background-color,border-color,color,transform] duration-300 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] ${styles} ${className}`}
+      className={`${buttonClass(variant, arrow)} ${className}`}
     >
       <RollingLabel>{children}</RollingLabel>
-      {arrow && (
-        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-      )}
+      {arrow && <ArrowBadge variant={variant} />}
     </Link>
   );
 }

@@ -7,7 +7,7 @@ import type { Project } from "@/content/projects/types";
 import { projects } from "@/content/projects";
 import { primaryService, projectStats } from "@/content/projects/stats";
 import { workPage } from "@/content/site";
-import { Button, Container } from "@/components/ui";
+import { Button, Container, buttonClass } from "@/components/ui";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/about/CountUp";
@@ -108,10 +108,10 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                     href={project.liveUrl}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group inline-flex items-center gap-2 rounded-cta border border-ink/15 bg-card px-7 py-3.5 text-sm font-semibold text-ink transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-ink"
+                    className={buttonClass("outline")}
                   >
                     {workPage.liveCta}
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}
               </div>
@@ -185,7 +185,7 @@ export default function CaseStudyLayout({ project }: { project: Project; next?: 
                     <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-accent group-hover:text-accent-text">
                       {domainOf(project.liveUrl)}
                     </span>
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 )}
               </Reveal>
