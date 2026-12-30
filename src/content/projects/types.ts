@@ -20,6 +20,9 @@ export type Project = {
   /** External URL to the live client site, opened in a new tab */
   liveUrl?: string;
   summary: string;
+  /** Short text for the small home page cards. Keep it around 90-95 characters
+      so all three cards take the same number of lines. Falls back to `summary`. */
+  cardSummary?: string;
   problem: string;
   solution: string;
   keyFeatures: string[];

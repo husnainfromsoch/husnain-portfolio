@@ -16,6 +16,8 @@ const project: Project = {
   liveUrl: "https://simplyteenskin.se",
   summary:
     "A Swedish-language Shopify store for a teen skincare brand, designed to make a four-step routine easy to understand and buy, plus ongoing social content.",
+  cardSummary:
+    "A Swedish Shopify store that makes a four-step teen skincare routine easy to understand and buy.",
   problem:
     "Teens and their parents need to understand quickly which product does what and in which order, in Swedish, with proof that it works on real skin.",
   solution:

@@ -16,6 +16,8 @@ const project: Project = {
   liveUrl: "https://hookahubpakistan.com",
   summary:
     "A full Shopify store for one of Pakistan's online hookah retailers, with an n8n workflow that answers customers and confirms orders on WhatsApp.",
+  cardSummary:
+    "A full Shopify store for hookah buyers, with an n8n workflow that confirms orders on WhatsApp.",
   problem:
     "A catalogue that runs from a budget accessory to a premium hookah has to stay easy to browse. And in Pakistan, much of the buying conversation happens on WhatsApp, which takes staff time on every order.",
   solution:

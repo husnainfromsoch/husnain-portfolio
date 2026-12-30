@@ -27,20 +27,27 @@ function ProjectCard({ project, lead = false }: { project: Project; lead?: boole
       </div>
 
       <div className={lead ? "mt-6 lg:mt-0" : "mt-5"}>
-        <h3
-          className={`font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent-text ${
-            lead ? "text-[clamp(1.6rem,3vw,2.5rem)] leading-tight" : "text-xl sm:text-2xl"
+        <div className="flex items-baseline justify-between gap-4">
+          <h3
+            className={`font-semibold tracking-[-0.02em] transition-colors group-hover:text-accent-text ${
+              lead ? "text-[clamp(1.6rem,3vw,2.5rem)] leading-tight" : "text-xl sm:text-2xl lg:max-xl:text-xl"
+            }`}
+          >
+            {project.title}
+          </h3>
+          <span className="shrink-0 text-base font-medium text-muted">{project.country}</span>
+        </div>
+        <p
+          className={`mt-1.5 font-semibold leading-6 text-accent-text ${
+            lead ? "text-lg" : "text-base sm:max-xl:min-h-12 xl:text-[16.5px]"
           }`}
         >
-          {project.title}
-        </h3>
-        <p className="mt-1 text-sm font-medium text-accent-text">
-          {project.serviceLabel} · {project.country}
+          {project.serviceLabel}
         </p>
         <p
-          className={`mt-3 leading-relaxed text-muted ${lead ? "text-base sm:text-lg" : "text-base"}`}
+          className={`leading-relaxed text-muted ${lead ? "mt-3 text-base sm:text-lg" : "mt-2.5 text-base text-pretty"}`}
         >
-          {project.summary}
+          {lead ? project.summary : (project.cardSummary ?? project.summary)}
         </p>
       </div>
     </Link>

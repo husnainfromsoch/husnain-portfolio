@@ -16,6 +16,8 @@ const project: Project = {
   liveUrl: "https://glorybylaurence.se",
   summary:
     "A Swedish-language Shopify store for at-home beauty devices, built around results, simple how-to videos and clear answers.",
+  cardSummary:
+    "A Swedish Shopify store for at-home beauty devices, built around results and how-to videos.",
   problem:
     "Beauty devices are bought on trust. Shoppers want to see results, know how hard the device is to use, and get answers before paying, in Swedish.",
   solution:
