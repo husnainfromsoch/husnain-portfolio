@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import project from "@/content/projects/hookah-hub-pakistan";
-import nextProject from "@/content/projects/soch";
+import nextProject from "@/content/projects/smart-make";
 import { site } from "@/content/site";
 import CaseStudyLayout from "@/components/work/CaseStudyLayout";
 
