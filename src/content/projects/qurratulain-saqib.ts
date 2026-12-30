@@ -86,6 +86,20 @@ const project: Project = {
       caption: "Product page with sizes and WhatsApp ordering",
     },
     {
+      src: "/images/work/qurratulain-saqib-mahgul.jpg",
+      alt: "Mahgul product page with age sizes, size chart, saving, WhatsApp ordering and a free matching bag",
+      width: 2000,
+      height: 1188,
+      caption: "Product page with free gift offer",
+    },
+    {
+      src: "/images/work/qurratulain-saqib-craft.jpg",
+      alt: "Crafted to be remembered: three arched photos showing fabric, embellishment and handmade finishing",
+      width: 2000,
+      height: 1024,
+      caption: "Fabric and handwork close-ups",
+    },
+    {
       src: "/images/work/qurratulain-saqib-royal.jpg",
       alt: "The Royal Collection row with party frocks, sizes and sale prices",
       width: 1800,
