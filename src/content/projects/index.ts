@@ -1,5 +1,6 @@
 import type { Project } from "./types";
 import hookahHubPakistan from "./hookah-hub-pakistan";
+import qurratulainSaqib from "./qurratulain-saqib";
 import smartMake from "./smart-make";
 import simplyTeenSkin from "./simply-teen-skin";
 import hermineHold from "./hermine-hold";
@@ -17,6 +18,7 @@ import maria from "./maria";
 export const projects: Project[] = [
   maria,
   hookahHubPakistan,
+  qurratulainSaqib,
   smartMake,
   soch,
   gloryByLaurence,
