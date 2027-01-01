@@ -2,170 +2,28 @@
 
 import { useReducedMotionAfterMount } from "@/components/useReducedMotionAfterMount";
 
-import { useMemo, useRef, useState, type PointerEvent, type SVGProps } from "react";
+import { useState, type PointerEvent } from "react";
 import BrandThumb from "@/components/work/BrandThumb";
 import Link from "next/link";
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
 } from "framer-motion";
 import type { Project } from "@/content/projects";
 import { services, workPage } from "@/content/site";
-import { ArrowUpRight, Grid, serviceIcons } from "@/components/icons";
-import { primaryService } from "@/content/projects/stats";
+import { ArrowUpRight } from "@/components/icons";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-type View = "grid" | "index";
-
-const pad = (n: number) => String(n).padStart(2, "0");
 const isFinePointer = (e: PointerEvent) => e.pointerType === "mouse" || e.pointerType === "pen";
 
-/* Short service names for chips and the index table */
+/* Short service names for the chips */
 const shortService = Object.fromEntries(
   services.map((s) => [s.slug, s.title.replace(/ Development$/, "")]),
 ) as Record<string, string>;
 
+/* Two equal columns, every card the same size and ratio */
 export default function WorkExplorer({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<string>("all");
-  const [view, setView] = useState<View>("grid");
-  const reduced = useReducedMotionAfterMount();
-
-  const filters = useMemo(
-    () => [
-      { slug: "all", title: workPage.filterAll, icon: null as string | null, count: projects.length },
-      ...services.map((s) => ({
-        slug: s.slug,
-        title: shortService[s.slug],
-        icon: s.icon as string | null,
-        count: projects.filter((p) => (p.services as string[]).includes(s.slug)).length,
-      })).filter((f) => f.count > 0), // hide services with no case study yet
-    ],
-    [projects],
-  );
-
-  const filtered =
-    active === "all"
-      ? projects
-      : projects.filter((p) => (p.services as string[]).includes(active));
-
-  return (
-    <div>
-      {/* ---------- Sticky toolbar ---------- */}
-      <div className="sticky top-[84px] z-30 -mx-1 sm:mx-0">
-        <div className="flex flex-col gap-3 rounded-[24px] border border-line bg-card p-2 shadow-[0_12px_30px_rgba(20,52,58,0.06)] xl:flex-row xl:items-center xl:justify-between xl:rounded-full">
-          <div
-            role="tablist"
-            aria-label={workPage.filterLabel}
-            className="flex min-w-0 gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {filters.map((f) => {
-              const isActive = active === f.slug;
-              const Icon = f.icon ? serviceIcons[f.icon as keyof typeof serviceIcons] : null;
-              return (
-                <button
-                  key={f.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  disabled={f.count === 0}
-                  onClick={() => setActive(f.slug)}
-                  className={`relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-35 ${
-                    isActive ? "text-on-accent" : "text-ink/65 hover:text-ink"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="work-filter-pill"
-                      className="absolute inset-0 rounded-full bg-accent"
-                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    />
-                  )}
-                  {Icon && <Icon className="relative size-4 xl:hidden" />}
-                  <span className="relative">{f.title}</span>
-                  <span
-                    className={`relative text-[11px] font-bold tabular-nums ${
-                      isActive ? "text-on-accent/70" : "text-ink/35"
-                    }`}
-                  >
-                    {pad(f.count)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex shrink-0 items-center justify-between gap-4 px-2 xl:justify-end xl:px-0">
-            <p className="whitespace-nowrap text-sm text-muted xl:sr-only" aria-live="polite">
-              {workPage.showing}{" "}
-              <span className="font-semibold tabular-nums text-ink">{pad(filtered.length)}</span>{" "}
-              {workPage.projectsWord}
-            </p>
-            <div
-              role="group"
-              aria-label={workPage.viewLabel}
-              className="flex rounded-full bg-paper p-1"
-            >
-              {(["grid", "index"] as const).map((v) => (
-                <button
-                  key={v}
-                  type="button"
-                  aria-pressed={view === v}
-                  onClick={() => setView(v)}
-                  className={`relative flex items-center gap-1.5 rounded-full px-2.5 py-2 text-xs sm:px-3.5 font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${
-                    view === v ? "text-paper" : "text-ink/55 hover:text-ink"
-                  }`}
-                >
-                  {view === v && (
-                    <motion.span
-                      layoutId="work-view-pill"
-                      className="absolute inset-0 rounded-full bg-ink"
-                      transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                    />
-                  )}
-                  {v === "grid" ? (
-                    <Grid className="relative size-3.5" />
-                  ) : (
-                    <ListIcon className="relative size-3.5" />
-                  )}
-                  <span className="relative">
-                    {v === "grid" ? workPage.viewGrid : workPage.viewIndex}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ---------- Results ---------- */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={`${view}-${active}`}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={reduced ? { duration: 0 } : { duration: 0.45, ease }}
-          className="mt-12 sm:mt-16"
-        >
-          {filtered.length === 0 ? (
-            <p className="py-24 text-center text-muted">{workPage.empty}</p>
-          ) : view === "grid" ? (
-            <ProjectGrid projects={filtered} />
-          ) : (
-            <ProjectIndex projects={filtered} />
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
-
-/* =========================================================
-   GRID — two equal columns, every card the same size and ratio
-   ========================================================= */
-function ProjectGrid({ projects }: { projects: Project[] }) {
   return (
     <ul className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:gap-y-20">
       {projects.map((project, i) => {
@@ -277,144 +135,5 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
         </ul>
       </Link>
     </motion.div>
-  );
-}
-
-/* =========================================================
-   INDEX — big type list with a floating preview on hover
-   ========================================================= */
-function ProjectIndex({ projects }: { projects: Project[] }) {
-  const reduced = useReducedMotionAfterMount();
-  const listRef = useRef<HTMLDivElement>(null);
-  const [hovered, setHovered] = useState<Project | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 26, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 220, damping: 26, mass: 0.6 });
-  const cols = workPage.indexColumns;
-
-  const track = (e: PointerEvent) => {
-    const box = listRef.current?.getBoundingClientRect();
-    if (!box) return;
-    x.set(e.clientX - box.left);
-    y.set(e.clientY - box.top);
-  };
-
-  return (
-    <div
-      ref={listRef}
-      className="relative"
-      onPointerMove={(e) => isFinePointer(e) && track(e)}
-      onPointerLeave={() => setHovered(null)}
-    >
-      {/* Column headings */}
-      <div className="hidden grid-cols-[72px_1.7fr_1fr_0.7fr_0.4fr_56px] gap-6 border-b border-ink pb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted lg:grid">
-        <span>{cols.no}</span>
-        <span>{cols.project}</span>
-        <span>{cols.service}</span>
-        <span>{cols.country}</span>
-        <span>{cols.year}</span>
-        <span />
-      </div>
-
-      <ul>
-        {projects.map((project, i) => (
-          <motion.li
-            key={project.slug}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduced ? { duration: 0 } : { duration: 0.6, delay: i * 0.04, ease }}
-          >
-            <Link
-              href={`/work/${project.slug}`}
-              onPointerEnter={(e) => {
-                if (reduced || !isFinePointer(e)) return;
-                if (!hovered) {
-                  const box = listRef.current?.getBoundingClientRect();
-                  if (box) {
-                    x.jump(e.clientX - box.left);
-                    y.jump(e.clientY - box.top);
-                  }
-                }
-                setHovered(project);
-              }}
-              className={`group relative grid grid-cols-[64px_1fr_40px] items-center gap-4 overflow-hidden border-b border-line py-5 sm:gap-6 sm:py-7 lg:grid-cols-[72px_1.7fr_1fr_0.7fr_0.4fr_56px] ${hovered ? "lg:cursor-none" : ""}`}
-            >
-              {/* Accent fill that rises on hover */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 origin-bottom scale-y-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100"
-              />
-
-              {/* Number on desktop, thumbnail on smaller screens */}
-              <span className="relative hidden font-sans text-sm font-bold tabular-nums text-muted transition-colors group-hover:text-on-accent lg:block lg:pl-3">
-                {pad(i + 1)}
-              </span>
-              <span className="relative block aspect-[4/3] w-16 overflow-hidden rounded-[10px] bg-ink lg:hidden">
-                <BrandThumb project={project} sizes="64px" compact />
-              </span>
-
-              <span className="relative min-w-0">
-                <span className="block text-balance font-display text-[clamp(1.3rem,2.6vw,2.2rem)] font-semibold leading-[1.1] tracking-[-0.02em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 lg:group-hover:translate-x-4">
-                  {project.title}
-                </span>
-                <span className="mt-1.5 block text-xs text-muted transition-colors group-hover:text-on-accent/75 lg:hidden">
-                  {primaryService(project)} · {project.country} · {project.year}
-                </span>
-              </span>
-
-              <span className="relative hidden text-sm font-medium text-ink/75 transition-colors group-hover:text-on-accent lg:block">
-                {project.services.map((s) => shortService[s] ?? s).join(", ")}
-              </span>
-              <span className="relative hidden text-sm font-medium text-ink/75 transition-colors group-hover:text-on-accent lg:block">
-                {project.country}
-              </span>
-              <span className="relative hidden text-sm font-medium tabular-nums text-ink/75 transition-colors group-hover:text-on-accent lg:block">
-                {project.year}
-              </span>
-
-              <span className="relative flex size-10 items-center justify-center justify-self-end rounded-full border border-line transition-[background-color,border-color,color,transform] duration-300 group-hover:rotate-45 group-hover:border-ink group-hover:bg-ink group-hover:text-paper lg:mr-3 lg:size-12">
-                <ArrowUpRight className="size-4 lg:size-5" />
-              </span>
-            </Link>
-          </motion.li>
-        ))}
-      </ul>
-
-      {/* Floating preview that follows the cursor (desktop, motion allowed) */}
-      <motion.div
-        aria-hidden="true"
-        style={{ left: sx, top: sy }}
-        animate={{ scale: hovered ? 1 : 0.6, opacity: hovered ? 1 : 0 }}
-        transition={{ duration: 0.35, ease }}
-        className="pointer-events-none absolute z-20 -ml-[170px] -mt-[128px] hidden h-[256px] w-[340px] overflow-hidden rounded-[22px] bg-ink shadow-[0_30px_60px_rgba(20,52,58,0.3)] lg:block"
-      >
-        <AnimatePresence initial={false}>
-          {hovered && (
-            <motion.div
-              key={hovered.slug}
-              initial={{ opacity: 0, scale: 1.12 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.45, ease }}
-              className="absolute inset-0"
-            >
-              <BrandThumb project={hovered} sizes="340px" compact />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <span className="absolute bottom-3 left-3 rounded-full bg-black px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-paper">
-          {workPage.cardHover}
-        </span>
-      </motion.div>
-    </div>
-  );
-}
-
-function ListIcon(props: SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true" {...props}>
-      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
-    </svg>
   );
 }
